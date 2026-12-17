@@ -601,7 +601,7 @@
     </section>
 
     <!-- ==================== VIVID HIGHLIGHTED PNG UPLOAD BANNER ==================== -->
-    <div class="rounded-2xl bg-gradient-to-r from-[#FFF7ED] via-[#FEF3C7] to-[#FFEDD5] border-2 border-[#FB923C] px-5 py-3.5 shadow-sm text-center">
+    <div id="pngUploadBanner" class="rounded-2xl bg-gradient-to-r from-[#FFF7ED] via-[#FEF3C7] to-[#FFEDD5] border-2 border-[#FB923C] px-5 py-3.5 shadow-sm text-center">
       <p class="font-round text-[15px] sm:text-[16.5px] font-bold text-[#9A3412] break-keep">
         📸✨ 활동 후 PNG 이미지로 저장해 우리 반 공유 보드(패들렛 · 띵커벨)에 올려 주세요! 🚀
       </p>
@@ -931,6 +931,10 @@
         const btn = document.getElementById(`tabBtn${i}`);
         btn.classList.remove(`active-${i}`);
         if (i === n) btn.classList.add(`active-${i}`);
+      }
+      const banner = document.getElementById('pngUploadBanner');
+      if (banner) {
+        banner.classList.toggle('hidden', n === 4);
       }
     }
 
