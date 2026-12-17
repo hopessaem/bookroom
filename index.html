@@ -5,217 +5,272 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>10분 에듀테크 독서 활동실</title>
 
-  <!-- Pretendard Variable Font -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <!-- Fallback Korean Font -->
+  <!-- Fonts: Gowun Batang (Serif Titles), Gowun Dodum (Warm Accents), Pretendard (Body/UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Gowun Batang"', 'Georgia', 'serif'],
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            accent: ['"Gowun Dodum"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    /* Heading Font: NanumSquareRound */
-    @font-face {
-      font-family: 'NanumSquareRound';
-      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumSquareRound.woff') format('woff');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'NanumSquareRound';
-      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumSquareRoundB.woff') format('woff');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
+    /* ==================== Bookshop Editorial Archive Tokens ==================== */
     :root {
-      --bg-cream: #FCFBF7;
-      --surface: #FFFFFF;
-      --border: #E5E7EB;
-      --ink-title: #1F2937;
-      --ink-body: #374151;
-      --ink-muted: #6B7280;
+      --bg-paper: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3EDE3;
+      --border-paper: #E8DFD3;
+      --ink-deep: #1E2B25;
+      --ink-mid: #4B5751;
+      --ink-muted: #6F7A74;
+
+      /* Harmonious 4-Tab Editorial Accents */
+      --t1-main: #2E5A4C; --t1-soft: #E6F0EC; --t1-border: #A7C7BC;
+      --t2-main: #B85D3B; --t2-soft: #F9EAE3; --t2-border: #E7B7A2;
+      --t3-main: #2F6F4E; --t3-soft: #E7F4EC; --t3-border: #9FD0B5;
+      --t4-main: #6B4E71; --t4-soft: #F3ECF5; --t4-border: #CBB5D1;
+
+      --shadow-card: 0 4px 18px rgba(30, 43, 37, 0.05);
     }
 
-    html, body {
+    /* Multi-Device Root Typography Scaling (Phone / PC / Wide Monitor) */
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
       overflow-x: hidden;
       max-width: 100%;
+      transition: font-size 0.18s ease;
+    }
+    @media (min-width: 1024px) {
+      html { font-size: 16.5px; }
+    }
+    @media (min-width: 1536px) {
+      html { font-size: 17.5px; }
+    }
+    html.tv-scale {
+      font-size: 18px;
+    }
+    @media (min-width: 1024px) {
+      html.tv-scale { font-size: 18.5px; }
+    }
+    @media (min-width: 1536px) {
+      html.tv-scale { font-size: 19.6px; }
     }
 
     body {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-cream);
-      background-image: radial-gradient(#E5E1D6 1px, transparent 1px);
-      background-size: 20px 20px;
-      color: var(--ink-body);
-      font-size: 15px;
-      line-height: 1.55;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(rgba(30, 43, 37, 0.045) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink-mid);
+      line-height: 1.6;
+      max-width: 100%;
+      overflow-x: hidden;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
     }
 
-    .font-round {
-      font-family: 'NanumSquareRound', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+    .font-editorial {
+      font-family: 'Gowun Batang', Georgia, serif;
       letter-spacing: -0.015em;
+    }
+
+    .font-accent {
+      font-family: 'Gowun Dodum', sans-serif;
     }
 
     .font-num {
       font-variant-numeric: tabular-nums;
     }
 
-    /* Crisp Stationery Card */
+    /* Refined Stationery Card */
     .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-paper);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
     }
 
-    /* Prevent Mobile Auto-Zoom (min 16px on inputs/textareas) */
+    /* Inputs & Textareas (16px+ prevents iOS auto-zoom, >=46px touch height) */
     .field {
       background-color: #FFFFFF;
-      border: 1.5px solid #D1D5DB;
-      border-radius: 12px;
-      color: var(--ink-title);
+      border: 1.5px solid #DDD2C3;
+      border-radius: 14px;
+      color: var(--ink-deep);
       font-size: 16px;
-      line-height: 1.45;
-      min-height: 44px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      line-height: 1.5;
+      min-height: 46px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
     .field:focus {
       outline: none;
-      border-color: #0284C7;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+      border-color: var(--t1-main);
+      box-shadow: 0 0 0 3px rgba(46, 90, 76, 0.14);
     }
 
-    /* Touch-friendly minimum target */
+    /* Touch-friendly minimum target (>=46px) */
     .touch-btn {
-      min-height: 44px;
+      min-height: 46px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      word-break: keep-all;
     }
 
     /* 4 Activity Tabs */
     .act-tab {
       background-color: #FFFFFF;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      color: #4B5563;
-      min-height: 54px;
-      transition: all 0.15s ease;
+      border: 1.5px solid var(--border-paper);
+      border-radius: 18px;
+      color: var(--ink-mid);
+      min-height: 68px;
+      box-shadow: 0 2px 10px rgba(30, 43, 37, 0.03);
+      transition: all 0.18s ease;
     }
     .act-tab:hover {
-      background-color: #F9FAFB;
-      color: var(--ink-title);
+      background-color: #FCF9F4;
+      color: var(--ink-deep);
+      transform: translateY(-1px);
     }
     .act-tab.active-1 {
-      background-color: #F0F9FF;
-      border-color: #38BDF8;
-      color: #0284C7;
-      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.12);
+      background-color: var(--t1-soft);
+      border-color: var(--t1-border);
+      color: var(--t1-main);
+      box-shadow: 0 6px 16px rgba(46, 90, 76, 0.12);
     }
     .act-tab.active-2 {
-      background-color: #FFFBEB;
-      border-color: #FBBF24;
-      color: #B45309;
-      box-shadow: 0 2px 10px rgba(217, 119, 6, 0.12);
+      background-color: var(--t2-soft);
+      border-color: var(--t2-border);
+      color: var(--t2-main);
+      box-shadow: 0 6px 16px rgba(184, 93, 59, 0.12);
     }
     .act-tab.active-3 {
-      background-color: #ECFDF5;
-      border-color: #34D399;
-      color: #047857;
-      box-shadow: 0 2px 10px rgba(5, 150, 105, 0.12);
+      background-color: var(--t3-soft);
+      border-color: var(--t3-border);
+      color: var(--t3-main);
+      box-shadow: 0 6px 16px rgba(47, 111, 78, 0.12);
     }
     .act-tab.active-4 {
-      background-color: #F5F3FF;
-      border-color: #A78BFA;
-      color: #6D28D9;
-      box-shadow: 0 2px 10px rgba(124, 58, 237, 0.12);
+      background-color: var(--t4-soft);
+      border-color: var(--t4-border);
+      color: var(--t4-main);
+      box-shadow: 0 6px 16px rgba(107, 78, 113, 0.12);
     }
 
     /* KakaoTalk-style Messenger Bubbles */
     .chat-left {
       background-color: #FFFFFF;
-      border: 1px solid #E5E7EB;
-      border-radius: 14px;
+      border: 1px solid #D9E2EA;
+      border-radius: 16px;
       border-top-left-radius: 4px;
     }
     .chat-right {
       background-color: #FEE500;
-      border: 1px solid #FACC15;
-      border-radius: 14px;
+      border: 1px solid #F2D100;
+      border-radius: 16px;
       border-top-right-radius: 4px;
     }
 
-    /* High-Contrast Focus Overlay */
+    /* High-Contrast Deep Forest Focus Overlay */
     #focusOverlay {
-      background-color: rgba(15, 23, 42, 0.98);
-      background-image: radial-gradient(circle at 50% 35%, rgba(30, 58, 138, 0.45) 0%, rgba(15, 23, 42, 0.99) 70%);
+      background-color: #14211C;
+      background-image: radial-gradient(circle at 50% 35%, rgba(46, 90, 76, 0.42) 0%, #14211C 72%);
       z-index: 9999;
     }
 
+    /* Hide scrollbar for mobile horizontal tool strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade {
-      animation: fadeIn 0.18s ease-out forwards;
+      animation: fadeIn 0.2s ease-out forwards;
     }
 
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: #D7CCBC; border-radius: 999px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ==================== RESPONSIVE STICKY HEADER ==================== -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E5E7EB]">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
-      <!-- Desktop: 1 Row | Mobile: Stacked cleanly -->
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+  <!-- ==================== 1. TOP EDITORIAL RIBBON ==================== -->
+  <div class="bg-[#1E2B25] text-[#FAF7F2] px-4 py-2 text-center">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2.5 text-[13px] sm:text-[13.5px] font-medium tracking-wide">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#C66642] shrink-0" aria-hidden="true"></span>
+      <span>종이책 25분 · 디지털 10분 · 마무리 대화 5분</span>
+      <span class="w-1.5 h-1.5 rounded-full bg-[#C66642] shrink-0" aria-hidden="true"></span>
+    </div>
+  </div>
 
-        <!-- Brand Title & Subtitle -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <svg width="34" height="34" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
-            <rect width="32" height="32" rx="9" fill="#F0F9FF"/>
-            <path d="M6 21.5C6 18.8 10 17.8 16 20C22 17.8 26 18.8 26 21.5V24.5C22 22.8 19 23.2 16 25C13 23.2 10 22.8 6 24.5V21.5Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M16 20V25" stroke="#0284C7" stroke-width="1.4"/>
-            <circle cx="16" cy="11.5" r="3" fill="#F59E0B"/>
+  <!-- ==================== 2. STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white/92 backdrop-blur-md border-b border-[#E8DFD3]">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+
+        <!-- Brand: Warm Book SVG + Title + Subtitle -->
+        <div class="flex items-center gap-3 min-w-0">
+          <svg width="40" height="40" viewBox="0 0 36 36" fill="none" class="shrink-0" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#E6F0EC"/>
+            <path d="M7.5 23.5C7.5 20.5 11.8 19.3 18 21.8C24.2 19.3 28.5 20.5 28.5 23.5V27C24.2 25.1 21 25.6 18 27.6C15 25.6 11.8 25.1 7.5 27V23.5Z" fill="#FFFFFF" stroke="#2E5A4C" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M18 21.8V27.6" stroke="#2E5A4C" stroke-width="1.5"/>
+            <circle cx="18" cy="12.5" r="3.4" fill="#C66642"/>
           </svg>
           <div class="leading-tight min-w-0">
-            <h1 class="font-round font-bold text-[#1F2937] truncate" style="font-size: clamp(1rem, 2.2vw, 1.2rem);">10분 에듀테크 독서 활동실</h1>
-            <p class="text-[11.5px] sm:text-[12px] font-medium text-[#6B7280] truncate">종이책 25분 · 디지털 10분 · 마무리 대화 5분</p>
+            <h1 class="font-editorial font-bold text-[#1E2B25] truncate" style="font-size: clamp(1.15rem, 2.2vw, 1.4rem);">
+              10분 에듀테크 독서 활동실
+            </h1>
+            <p class="font-accent text-[13px] text-[#6F7A74] truncate mt-0.5">
+              생각이 자라는 교실 속 작은 서재
+            </p>
           </div>
         </div>
 
-        <!-- Timer + Focus + Rules Controls -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-          <!-- Timer Pill Bar -->
-          <div class="flex items-center justify-center gap-1 bg-[#FCFBF7] border border-[#E5E7EB] rounded-xl px-2 py-1 min-h-[44px]">
-            <span id="timerDisplay" class="font-num text-[15px] font-bold text-[#1F2937] min-w-[48px] text-center">10:00</span>
-            <div class="flex items-center gap-0.5 border-l border-[#E5E7EB] pl-1">
-              <button type="button" onclick="setTimer(300)" class="px-2 py-1.5 rounded-lg hover:bg-white text-[12px] font-semibold text-[#4B5563] transition">5분</button>
-              <button type="button" onclick="setTimer(600)" class="px-2 py-1.5 rounded-lg hover:bg-white text-[12px] font-semibold text-[#4B5563] transition">10분</button>
-              <button type="button" onclick="addOneMinute()" class="px-2 py-1.5 rounded-lg hover:bg-white text-[12px] font-semibold text-[#0284C7] transition">+1분</button>
+        <!-- Timer Pill + Header Action Buttons -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <!-- Classroom Timer Pill -->
+          <div class="flex items-center justify-center gap-1.5 bg-[#FAF7F2] border border-[#E8DFD3] rounded-2xl px-2.5 py-1 min-h-[46px]">
+            <span id="timerDisplay" class="font-num text-[17px] font-bold text-[#1E2B25] min-w-[54px] text-center">10:00</span>
+            <div class="flex items-center gap-0.5 border-l border-[#E8DFD3] pl-1.5">
+              <button type="button" onclick="setTimer(300)" class="px-2.5 py-1.5 rounded-xl hover:bg-white text-[13px] font-semibold text-[#4B5751] transition">5분</button>
+              <button type="button" onclick="setTimer(600)" class="px-2.5 py-1.5 rounded-xl hover:bg-white text-[13px] font-semibold text-[#4B5751] transition">10분</button>
+              <button type="button" onclick="addOneMinute()" class="px-2.5 py-1.5 rounded-xl hover:bg-white text-[13px] font-bold text-[#2E5A4C] transition">+1분</button>
             </div>
-            <div class="flex items-center gap-1 border-l border-[#E5E7EB] pl-1">
-              <button type="button" id="timerBtn" onclick="toggleTimer()" class="px-2.5 py-1.5 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white text-[12px] font-semibold transition whitespace-nowrap">▶ 시작</button>
-              <button type="button" onclick="resetTimer()" class="w-8 h-8 rounded-lg hover:bg-white text-[#6B7280] text-[14px] flex items-center justify-center transition" title="초기화" aria-label="타이머 초기화">↺</button>
-              <button type="button" id="soundBtn" onclick="toggleSound()" class="w-8 h-8 rounded-lg hover:bg-white text-[14px] flex items-center justify-center transition" title="알림음 켜기/끄기" aria-label="알림음 토글">🔊</button>
+            <div class="flex items-center gap-1 border-l border-[#E8DFD3] pl-1.5">
+              <button type="button" id="timerBtn" onclick="toggleTimer()" class="px-3 py-1.5 rounded-xl bg-[#2E5A4C] hover:bg-[#23473C] text-white text-[13px] font-semibold transition whitespace-nowrap">▶ 시작</button>
+              <button type="button" onclick="resetTimer()" class="w-9 h-9 rounded-xl hover:bg-white text-[#6F7A74] text-[15px] flex items-center justify-center transition" title="타이머 초기화" aria-label="타이머 초기화">↺</button>
+              <button type="button" id="soundBtn" onclick="toggleSound()" class="w-9 h-9 rounded-xl hover:bg-white text-[15px] flex items-center justify-center transition" title="알림음 켜기/끄기" aria-label="알림음 토글">🔊</button>
             </div>
           </div>
 
-          <!-- Action Buttons: 2-column grid on Mobile, flex on SM+ -->
-          <div class="grid grid-cols-2 sm:flex items-center gap-2">
-            <button type="button" onclick="openFocus(false, true)" class="touch-btn px-3 py-1.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-[13px] font-semibold transition gap-1.5 whitespace-nowrap">
+          <!-- Action Buttons: 가+ | 화면 덮기 | 학급 약속 3가지 -->
+          <div class="flex items-center gap-2">
+            <button type="button" id="tvScaleBtn" onclick="toggleTvScale()" class="touch-btn px-3.5 py-2 rounded-2xl bg-[#F3EDE3] hover:bg-[#EAE1D3] border border-[#E8DFD3] text-[#1E2B25] text-[14px] font-bold transition whitespace-nowrap" title="큰 화면/모니터용 글자 크기 전환" aria-label="크게 보기 전환">
+              가+
+            </button>
+            <button type="button" onclick="openFocus(false, true)" class="touch-btn flex-1 sm:flex-none px-4 py-2 rounded-2xl bg-[#1E2B25] hover:bg-[#2A3B33] text-[#FAF7F2] text-[14px] font-semibold transition gap-1.5 whitespace-nowrap">
               <span>👀</span><span>화면 덮기</span>
             </button>
-            <button type="button" onclick="openModal('rulesModal')" class="touch-btn px-3 py-1.5 rounded-xl bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#FCD34D] text-[#B45309] text-[13px] font-semibold transition whitespace-nowrap">
+            <button type="button" onclick="openModal('rulesModal')" class="touch-btn flex-1 sm:flex-none px-4 py-2 rounded-2xl bg-[#FBF3E2] hover:bg-[#F6E8CA] border border-[#E6CE9A] text-[#8E621C] text-[14px] font-semibold transition whitespace-nowrap">
               ✨ 학급 약속 3가지
             </button>
           </div>
@@ -223,20 +278,20 @@
       </div>
     </div>
 
-    <!-- Quick Tool Bar: Student Tools vs Teacher-Only Suno -->
-    <div class="bg-[#FCFBF7] border-t border-[#E5E7EB]">
-      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <a href="https://www.canva.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[#374151] text-[12px] font-medium transition">캔바(Canva) ↗</a>
-          <a href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[#374151] text-[12px] font-medium transition">카카오맵 ↗</a>
-          <a href="https://earth.google.com/web/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[#374151] text-[12px] font-medium transition">구글 어스 ↗</a>
-          <a href="https://www.tkbell.co.kr" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[#374151] text-[12px] font-medium transition">띵커벨 ↗</a>
-          <a href="https://padlet.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[#374151] text-[12px] font-medium transition">패들렛 ↗</a>
-          <a href="https://read365.edunet.net" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[#374151] text-[12px] font-medium transition">독서로(read365) ↗</a>
+    <!-- Quick External Tool Bar (Horizontal scroll on mobile, wrap on PC) -->
+    <div class="bg-[#FAF7F2]/95 border-t border-[#E8DFD3]">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3">
+        <div class="flex items-center sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <a href="https://www.canva.com" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-full bg-white hover:bg-[#F3EDE3] border border-[#E8DFD3] text-[#4B5751] text-[13px] font-medium transition">캔바(Canva) ↗</a>
+          <a href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-full bg-white hover:bg-[#F3EDE3] border border-[#E8DFD3] text-[#4B5751] text-[13px] font-medium transition">카카오맵 ↗</a>
+          <a href="https://earth.google.com/web/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-full bg-white hover:bg-[#F3EDE3] border border-[#E8DFD3] text-[#4B5751] text-[13px] font-medium transition">구글 어스 ↗</a>
+          <a href="https://www.tkbell.co.kr" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-full bg-white hover:bg-[#F3EDE3] border border-[#E8DFD3] text-[#4B5751] text-[13px] font-medium transition">띵커벨 ↗</a>
+          <a href="https://padlet.com" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-full bg-white hover:bg-[#F3EDE3] border border-[#E8DFD3] text-[#4B5751] text-[13px] font-medium transition">패들렛 ↗</a>
+          <a href="https://read365.edunet.net" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-full bg-white hover:bg-[#F3EDE3] border border-[#E8DFD3] text-[#4B5751] text-[13px] font-medium transition">독서로(read365) ↗</a>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:pl-3 sm:border-l sm:border-[#D1D5DB]">
-          <a href="https://suno.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-[#F5F3FF] hover:bg-[#EDE9FE] border border-[#C4B5FD] text-[#6D28D9] text-[12px] font-semibold transition">
+        <div class="shrink-0 pl-2.5 border-l border-[#E8DFD3]">
+          <a href="https://suno.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#F3ECF5] hover:bg-[#E9DDF0] border border-[#CBB5D1] text-[#6B4E71] text-[13px] font-semibold transition whitespace-nowrap">
             👩‍🏫 교사 전용 수노(Suno) ↗
           </a>
         </div>
@@ -244,140 +299,143 @@
     </div>
   </header>
 
-  <!-- ==================== 4 ACTIVITY TABS (2x2 MOBILE / 4-COL PC) ==================== -->
-  <nav class="max-w-6xl w-full mx-auto px-3 sm:px-6 pt-4 pb-2" aria-label="독서 활동 선택">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
-      <button type="button" id="tabBtn1" onclick="switchTab(1)" class="act-tab active-1 px-2.5 py-2.5 flex flex-col items-center justify-center gap-0.5 text-center">
-        <span class="font-round text-[13.5px] sm:text-[15px] font-bold leading-snug break-keep">① 로드뷰 책 속 탐방</span>
-        <span class="px-2 py-0.5 rounded-full bg-[#E0F2FE] text-[#0369A1] text-[10.5px] font-semibold">학생 기기</span>
+  <!-- ==================== 3. 4 ACTIVITY TABS ==================== -->
+  <nav class="max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 pb-2" aria-label="독서 활동 선택">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+      <button type="button" id="tabBtn1" onclick="switchTab(1)" class="act-tab active-1 px-3 py-3 flex flex-col items-center justify-center gap-1 text-center">
+        <span class="font-editorial text-[15px] sm:text-[16.5px] font-bold leading-snug">① 로드뷰 책 속 탐방</span>
+        <span class="font-accent px-2.5 py-0.5 rounded-full bg-[#E6F0EC] text-[#2E5A4C] text-[11.5px] font-semibold">학생 기기</span>
       </button>
 
-      <button type="button" id="tabBtn2" onclick="switchTab(2)" class="act-tab px-2.5 py-2.5 flex flex-col items-center justify-center gap-0.5 text-center">
-        <span class="font-round text-[13.5px] sm:text-[15px] font-bold leading-snug break-keep">② 책 속 인물 단톡방 4마디</span>
-        <span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] text-[10.5px] font-semibold">학생 기기</span>
+      <button type="button" id="tabBtn2" onclick="switchTab(2)" class="act-tab px-3 py-3 flex flex-col items-center justify-center gap-1 text-center">
+        <span class="font-editorial text-[15px] sm:text-[16.5px] font-bold leading-snug">② 책 속 인물 단톡방 4마디</span>
+        <span class="font-accent px-2.5 py-0.5 rounded-full bg-[#F9EAE3] text-[#B85D3B] text-[11.5px] font-semibold">학생 기기</span>
       </button>
 
-      <button type="button" id="tabBtn3" onclick="switchTab(3)" class="act-tab px-2.5 py-2.5 flex flex-col items-center justify-center gap-0.5 text-center">
-        <span class="font-round text-[13.5px] sm:text-[15px] font-bold leading-snug break-keep">③ 내가 출제자! 책 퀴즈쇼</span>
-        <span class="px-2 py-0.5 rounded-full bg-[#D1FAE5] text-[#047857] text-[10.5px] font-semibold">학생 기기</span>
+      <button type="button" id="tabBtn3" onclick="switchTab(3)" class="act-tab px-3 py-3 flex flex-col items-center justify-center gap-1 text-center">
+        <span class="font-editorial text-[15px] sm:text-[16.5px] font-bold leading-snug">③ 내가 출제자! 책 퀴즈쇼</span>
+        <span class="font-accent px-2.5 py-0.5 rounded-full bg-[#E7F4EC] text-[#2F6F4E] text-[11.5px] font-semibold">학생 기기</span>
       </button>
 
-      <button type="button" id="tabBtn4" onclick="switchTab(4)" class="act-tab px-2.5 py-2.5 flex flex-col items-center justify-center gap-0.5 text-center">
-        <span class="font-round text-[13.5px] sm:text-[15px] font-bold leading-snug break-keep">④ 우리 반 책 주제가(OST)</span>
-        <span class="px-2 py-0.5 rounded-full bg-[#EDE9FE] text-[#6D28D9] text-[10.5px] font-semibold">교사 TV 전용</span>
+      <button type="button" id="tabBtn4" onclick="switchTab(4)" class="act-tab px-3 py-3 flex flex-col items-center justify-center gap-1 text-center">
+        <span class="font-editorial text-[15px] sm:text-[16.5px] font-bold leading-snug">④ 우리 반 책 주제가(OST)</span>
+        <span class="font-accent px-2.5 py-0.5 rounded-full bg-[#F3ECF5] text-[#6B4E71] text-[11.5px] font-semibold">교사 TV 전용</span>
       </button>
     </div>
   </nav>
 
   <!-- ==================== MAIN WORKSPACE ==================== -->
-  <main class="max-w-6xl w-full mx-auto px-3 sm:px-6 py-3 flex-1 space-y-5">
+  <main class="max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 flex-1 space-y-6">
 
     <!-- ============================================================ -->
     <!-- TAB 1: ① 로드뷰 책 속 탐방                                     -->
     <!-- ============================================================ -->
-    <section id="panel1" class="activity-panel space-y-4 animate-fade">
+    <section id="panel1" class="activity-panel space-y-5 animate-fade">
       <!-- Direct Place Search Bar -->
-      <div class="card p-3 sm:p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-        <input id="t1Search" type="text" placeholder="책 속 장소 직접 검색 (예: 불국사, 독도, 한라산)" class="field flex-1 px-3.5 py-2" />
+      <div class="card p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <input id="t1Search" type="text" placeholder="책 속 장소 직접 검색 (예: 불국사, 독도, 한라산)" class="field flex-1 px-4 py-2.5" />
         <div class="grid grid-cols-2 sm:flex gap-2 shrink-0">
-          <button type="button" onclick="openPlaceSearch('kakao')" class="touch-btn px-3.5 py-2 rounded-xl bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#FDE68A] text-[#B45309] text-[13.5px] font-semibold transition">카카오맵 검색 ↗</button>
-          <button type="button" onclick="openPlaceSearch('earth')" class="touch-btn px-3.5 py-2 rounded-xl bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-[#A7F3D0] text-[#047857] text-[13.5px] font-semibold transition">구글 어스 ↗</button>
+          <button type="button" onclick="openPlaceSearch('kakao')" class="touch-btn px-4 py-2 rounded-2xl bg-[#FBF3E2] hover:bg-[#F5E6C5] border border-[#E6CE9A] text-[#8E621C] text-[14px] font-semibold transition">카카오맵 검색 ↗</button>
+          <button type="button" onclick="openPlaceSearch('earth')" class="touch-btn px-4 py-2 rounded-2xl bg-[#E6F0EC] hover:bg-[#D5E6DF] border border-[#A7C7BC] text-[#2E5A4C] text-[14px] font-semibold transition">구글 어스 ↗</button>
         </div>
       </div>
 
       <!-- Collapsible 12 Landmarks Grid -->
-      <div class="card p-3.5 sm:p-4 space-y-3">
+      <div class="card p-4 sm:p-5 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="font-round text-[15px] sm:text-[16px] font-bold text-[#1F2937]">🗺️ 초등 사회·과학 대표 장소 12곳 <span class="text-[12px] font-normal text-[#6B7280] hidden sm:inline">(카드 클릭 시 활동지에 자동 입력)</span></h2>
-          <button type="button" id="togglePlacesBtn" onclick="togglePlacesList()" class="px-3 py-1.5 rounded-lg bg-[#F3F4F6] hover:bg-[#E5E7EB] text-[12.5px] font-semibold text-[#374151] transition whitespace-nowrap">목록 접기 ▴</button>
+          <h2 class="font-editorial text-[17px] sm:text-[18.5px] font-bold text-[#1E2B25]">
+            🗺️ 초등 사회·과학 대표 장소 12곳
+            <span class="font-sans text-[13px] font-normal text-[#6F7A74] hidden md:inline ml-1">(카드 클릭 시 활동지에 자동 입력)</span>
+          </h2>
+          <button type="button" id="togglePlacesBtn" onclick="togglePlacesList()" class="touch-btn px-3.5 py-1.5 rounded-xl bg-[#F3EDE3] hover:bg-[#EAE1D3] text-[13.5px] font-semibold text-[#1E2B25] transition whitespace-nowrap">목록 접기 ▴</button>
         </div>
-        <div id="placesGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-2.5"></div>
+        <div id="placesGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
       </div>
 
       <!-- 2-Column Workspace: Editor Left / Live Preview & Export Right -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <!-- Left: Worksheet Form -->
-        <div class="lg:col-span-6 card p-4 sm:p-5 space-y-3.5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-round text-[16px] font-bold text-[#1F2937]">탐방 활동지 작성</h3>
-            <button type="button" onclick="resetTab1()" class="px-2.5 py-1 rounded-lg hover:bg-[#F3F4F6] text-[12.5px] font-medium text-[#6B7280]">초기화</button>
+        <div class="lg:col-span-6 card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between pb-2 border-b border-[#F3EDE3]">
+            <h3 class="font-editorial text-[18px] font-bold text-[#1E2B25]">탐방 활동지 작성</h3>
+            <button type="button" onclick="resetTab1()" class="px-3 py-1.5 rounded-xl hover:bg-[#F3EDE3] text-[13.5px] font-medium text-[#6F7A74] transition">초기화</button>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label for="t1Book" class="block text-[12.5px] font-semibold text-[#4B5563] mb-1">책 제목</label>
-              <input id="t1Book" type="text" oninput="renderTab1Preview()" placeholder="예: 조선 궁궐 이야기" class="field w-full px-3 py-2" />
+              <label for="t1Book" class="block text-[13.5px] font-semibold text-[#4B5751] mb-1.5">책 제목</label>
+              <input id="t1Book" type="text" oninput="renderTab1Preview()" placeholder="예: 조선 궁궐 이야기" class="field w-full px-3.5 py-2" />
             </div>
             <div>
-              <label for="t1Place" class="block text-[12.5px] font-semibold text-[#0284C7] mb-1">탐방 장소</label>
-              <input id="t1Place" type="text" oninput="renderTab1Preview()" placeholder="위 카드 클릭 또는 입력" class="field w-full px-3 py-2 font-semibold text-[#0284C7]" />
+              <label for="t1Place" class="block text-[13.5px] font-semibold text-[#2E5A4C] mb-1.5">탐방 장소</label>
+              <input id="t1Place" type="text" oninput="renderTab1Preview()" placeholder="위 카드 클릭/입력" class="field w-full px-3.5 py-2 font-semibold text-[#2E5A4C]" />
             </div>
             <div>
-              <label for="t1Name" class="block text-[12.5px] font-semibold text-[#4B5563] mb-1">이름 / 번호</label>
-              <input id="t1Name" type="text" oninput="renderTab1Preview()" placeholder="예: 5-1 김하늘" class="field w-full px-3 py-2" />
+              <label for="t1Name" class="block text-[13.5px] font-semibold text-[#4B5751] mb-1.5">이름 / 번호</label>
+              <input id="t1Name" type="text" oninput="renderTab1Preview()" placeholder="예: 5-1 김하늘" class="field w-full px-3.5 py-2" />
             </div>
           </div>
 
           <!-- Photo Upload + Ctrl+V -->
           <div class="space-y-2">
-            <label class="block text-[12.5px] font-semibold text-[#4B5563]">장면 사진 불러오기</label>
-            <div id="t1Dropzone" class="rounded-xl border-2 border-dashed border-[#D1D5DB] hover:border-[#0284C7] bg-[#FCFBF7] p-3.5 text-center transition">
+            <label class="block text-[13.5px] font-semibold text-[#4B5751]">장면 사진 불러오기</label>
+            <div id="t1Dropzone" class="rounded-2xl border-2 border-dashed border-[#DDD2C3] hover:border-[#2E5A4C] bg-[#FAF7F2] p-4 text-center transition">
               <input id="t1FileInput" type="file" accept="image/*" class="hidden" onchange="handleT1File(this.files[0])" />
-              <div class="flex flex-wrap items-center justify-center gap-2">
-                <button type="button" onclick="document.getElementById('t1FileInput').click()" class="touch-btn px-4 py-2 rounded-xl bg-white hover:bg-[#F0F9FF] border border-[#D1D5DB] text-[#1F2937] text-[13.5px] font-semibold shadow-2xs transition">
+              <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <button type="button" onclick="document.getElementById('t1FileInput').click()" class="touch-btn px-4 py-2 rounded-xl bg-white hover:bg-[#E6F0EC] border border-[#DDD2C3] text-[#1E2B25] text-[14.5px] font-semibold transition">
                   📷 사진 불러오기 (앨범)
                 </button>
-                <button type="button" id="t1RemovePhotoBtn" onclick="clearT1Image()" class="hidden touch-btn px-3.5 py-2 rounded-xl bg-[#FEF2F2] hover:bg-[#FEE2E2] border border-[#FECACA] text-[#DC2626] text-[13px] font-semibold transition">
+                <button type="button" id="t1RemovePhotoBtn" onclick="clearT1Image()" class="hidden touch-btn px-4 py-2 rounded-xl bg-[#F9EAE3] hover:bg-[#F4DCD0] border border-[#E7B7A2] text-[#B85D3B] text-[14px] font-semibold transition">
                   사진 삭제
                 </button>
               </div>
-              <p class="text-[12px] text-[#6B7280] mt-2">PC에서는 <kbd class="px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] text-[11px]">Ctrl+V</kbd>로 캡처 화면을 바로 붙여 넣을 수 있어요.</p>
+              <p class="text-[13px] text-[#6F7A74] mt-2.5">PC에서는 <kbd class="px-1.5 py-0.5 rounded bg-white border border-[#E8DFD3] text-[12px] font-semibold">Ctrl+V</kbd>로 캡처 화면을 바로 붙여 넣을 수 있어요.</p>
             </div>
           </div>
 
           <!-- 5 Emotion Chips -->
-          <div class="space-y-1.5">
-            <span class="block text-[12.5px] font-semibold text-[#4B5563]">감정 칩 (누르면 소감에 들어가요)</span>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="appendT1Emotion('😮 생각보다 웅장해요.')" class="px-3 py-1.5 rounded-full bg-[#FCFBF7] hover:bg-[#F0F9FF] border border-[#E5E7EB] text-[#374151] text-[12.5px] font-medium transition">😮 생각보다 웅장해요</button>
-              <button type="button" onclick="appendT1Emotion('🤔 책 속 장면이 떠올라요.')" class="px-3 py-1.5 rounded-full bg-[#FCFBF7] hover:bg-[#F0F9FF] border border-[#E5E7EB] text-[#374151] text-[12.5px] font-medium transition">🤔 책 속 장면이 떠올라요</button>
-              <button type="button" onclick="appendT1Emotion('🌿 직접 가 보고 싶어요.')" class="px-3 py-1.5 rounded-full bg-[#FCFBF7] hover:bg-[#F0F9FF] border border-[#E5E7EB] text-[#374151] text-[12.5px] font-medium transition">🌿 직접 가 보고 싶어요</button>
-              <button type="button" onclick="appendT1Emotion('✨ 숨은 이야기가 궁금해요.')" class="px-3 py-1.5 rounded-full bg-[#FCFBF7] hover:bg-[#F0F9FF] border border-[#E5E7EB] text-[#374151] text-[12.5px] font-medium transition">✨ 숨은 이야기가 궁금해요</button>
-              <button type="button" onclick="appendT1Emotion('🧭 지도로 보니 이해돼요.')" class="px-3 py-1.5 rounded-full bg-[#FCFBF7] hover:bg-[#F0F9FF] border border-[#E5E7EB] text-[#374151] text-[12.5px] font-medium transition">🧭 지도로 보니 이해돼요</button>
+          <div class="space-y-2">
+            <span class="block text-[13.5px] font-semibold text-[#4B5751]">감정 칩 (누르면 소감에 들어가요)</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="appendT1Emotion('😮 생각보다 웅장해요.')" class="px-3.5 py-2 rounded-full bg-[#FAF7F2] hover:bg-[#E6F0EC] border border-[#E8DFD3] text-[#4B5751] text-[13.5px] font-medium transition">😮 생각보다 웅장해요</button>
+              <button type="button" onclick="appendT1Emotion('🤔 책 속 장면이 떠올라요.')" class="px-3.5 py-2 rounded-full bg-[#FAF7F2] hover:bg-[#E6F0EC] border border-[#E8DFD3] text-[#4B5751] text-[13.5px] font-medium transition">🤔 책 속 장면이 떠올라요</button>
+              <button type="button" onclick="appendT1Emotion('🌿 직접 가 보고 싶어요.')" class="px-3.5 py-2 rounded-full bg-[#FAF7F2] hover:bg-[#E6F0EC] border border-[#E8DFD3] text-[#4B5751] text-[13.5px] font-medium transition">🌿 직접 가 보고 싶어요</button>
+              <button type="button" onclick="appendT1Emotion('✨ 숨은 이야기가 궁금해요.')" class="px-3.5 py-2 rounded-full bg-[#FAF7F2] hover:bg-[#E6F0EC] border border-[#E8DFD3] text-[#4B5751] text-[13.5px] font-medium transition">✨ 숨은 이야기가 궁금해요</button>
+              <button type="button" onclick="appendT1Emotion('🧭 지도로 보니 이해돼요.')" class="px-3.5 py-2 rounded-full bg-[#FAF7F2] hover:bg-[#E6F0EC] border border-[#E8DFD3] text-[#4B5751] text-[13.5px] font-medium transition">🧭 지도로 보니 이해돼요</button>
             </div>
           </div>
 
           <!-- One-line Reflection -->
           <div>
-            <label for="t1Reflection" class="block text-[12.5px] font-semibold text-[#4B5563] mb-1">한 줄 소감</label>
-            <textarea id="t1Reflection" rows="3" oninput="renderTab1Preview()" placeholder="책 속 장소를 직접 둘러보니 어떤 느낌이었나요?" class="field w-full px-3.5 py-2.5 resize-none"></textarea>
+            <label for="t1Reflection" class="block text-[13.5px] font-semibold text-[#4B5751] mb-1.5">한 줄 소감</label>
+            <textarea id="t1Reflection" rows="3" oninput="renderTab1Preview()" placeholder="책 속 장소를 직접 둘러보니 어떤 느낌이었나요?" class="field w-full px-4 py-3 resize-none"></textarea>
           </div>
         </div>
 
         <!-- Right: Live Preview & PNG Export -->
-        <div class="lg:col-span-6 space-y-3">
-          <div class="card p-4 sm:p-5 space-y-3.5">
-            <div class="flex items-center justify-between border-b border-[#F3F4F6] pb-2.5">
-              <span class="font-round text-[14.5px] font-bold text-[#0284C7]">🗺️ 로드뷰 책 속 탐방 카드 미리보기</span>
-              <span id="t1PrevName" class="text-[12px] font-medium text-[#6B7280]">이름 / 번호</span>
+        <div class="lg:col-span-6 space-y-3.5">
+          <div class="card p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#F3EDE3] pb-3">
+              <span class="font-editorial text-[16px] font-bold text-[#2E5A4C]">🗺️ 로드뷰 책 속 탐방 카드 미리보기</span>
+              <span id="t1PrevName" class="text-[13px] font-medium text-[#6F7A74]">이름 / 번호</span>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 text-[13px]">
-              <span id="t1PrevPlace" class="px-2.5 py-1 rounded-lg bg-[#F0F9FF] text-[#0284C7] font-bold">탐방 장소</span>
-              <span id="t1PrevBook" class="text-[#4B5563] font-medium">📖 책 제목</span>
+            <div class="flex flex-wrap items-center gap-2.5 text-[14px]">
+              <span id="t1PrevPlace" class="px-3 py-1 rounded-full bg-[#E6F0EC] text-[#2E5A4C] font-bold">탐방 장소</span>
+              <span id="t1PrevBook" class="text-[#4B5751] font-medium">📖 책 제목</span>
             </div>
 
-            <div class="rounded-xl bg-[#FCFBF7] border border-[#E5E7EB] aspect-[16/10] flex items-center justify-center overflow-hidden p-2">
-              <span id="t1PrevPlaceholder" class="text-[13px] text-[#9CA3AF]">장면 사진을 불러오면 여기에 표시됩니다</span>
-              <img id="t1PrevImg" alt="장면 미리보기" class="hidden w-full h-full object-contain rounded-lg" />
+            <div class="rounded-2xl bg-[#FAF7F2] border border-[#E8DFD3] aspect-[16/10] flex items-center justify-center overflow-hidden p-2.5">
+              <span id="t1PrevPlaceholder" class="text-[14px] text-[#6F7A74]">장면 사진을 불러오면 여기에 표시됩니다</span>
+              <img id="t1PrevImg" alt="장면 미리보기" class="hidden w-full h-full object-contain rounded-xl" />
             </div>
 
-            <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5">
-              <p id="t1PrevRef" class="text-[14.5px] font-medium text-[#1F2937] leading-relaxed break-keep">한 줄 소감을 입력하면 여기에 표시됩니다.</p>
+            <div class="rounded-2xl bg-[#FAF7F2] border border-[#E8DFD3] p-4">
+              <p id="t1PrevRef" class="text-[15.5px] font-medium text-[#1E2B25] leading-relaxed">한 줄 소감을 입력하면 여기에 표시됩니다.</p>
             </div>
           </div>
 
-          <button type="button" onclick="exportTab1PNG()" class="touch-btn w-full py-3 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-[15px] font-bold shadow-sm transition">
+          <button type="button" onclick="exportTab1PNG()" class="touch-btn w-full py-3.5 rounded-2xl bg-[#2E5A4C] hover:bg-[#23473C] text-white text-[16px] font-bold shadow-sm transition">
             📸 활동지 이미지(PNG) 저장
           </button>
         </div>
@@ -387,63 +445,63 @@
     <!-- ============================================================ -->
     <!-- TAB 2: ② 책 속 인물 단톡방 4마디                               -->
     <!-- ============================================================ -->
-    <section id="panel2" class="activity-panel hidden space-y-4 animate-fade">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-round text-[17px] font-bold text-[#1F2937]">💬 책 속 인물 단톡방 4마디</h2>
+    <section id="panel2" class="activity-panel hidden space-y-5 animate-fade">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <h2 class="font-editorial text-[19px] sm:text-[21px] font-bold text-[#1E2B25]">💬 책 속 인물 단톡방 4마디</h2>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="loadTab2Example()" class="touch-btn px-3.5 py-1.5 rounded-xl bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#FDE68A] text-[#B45309] text-[13px] font-semibold transition">📖 흥부와 놀부 예시</button>
-          <button type="button" onclick="resetTab2()" class="touch-btn px-3 py-1.5 rounded-xl bg-white hover:bg-[#F9FAFB] border border-[#E5E7EB] text-[#6B7280] text-[13px] font-medium transition">초기화</button>
+          <button type="button" onclick="loadTab2Example()" class="touch-btn px-4 py-2 rounded-2xl bg-[#F9EAE3] hover:bg-[#F3D9CC] border border-[#E7B7A2] text-[#B85D3B] text-[14px] font-semibold transition">📖 흥부와 놀부 예시</button>
+          <button type="button" onclick="resetTab2()" class="touch-btn px-4 py-2 rounded-2xl bg-white hover:bg-[#F3EDE3] border border-[#E8DFD3] text-[#6F7A74] text-[14px] font-medium transition">초기화</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <!-- Left: Editor -->
-        <div class="lg:col-span-7 card p-4 sm:p-5 space-y-3.5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="lg:col-span-7 card p-5 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="t2Book" class="block text-[12.5px] font-semibold text-[#4B5563] mb-1">책 제목</label>
-              <input id="t2Book" type="text" oninput="renderTab2Preview()" placeholder="예: 흥부와 놀부" class="field w-full px-3 py-2" />
+              <label for="t2Book" class="block text-[13.5px] font-semibold text-[#4B5751] mb-1.5">책 제목</label>
+              <input id="t2Book" type="text" oninput="renderTab2Preview()" placeholder="예: 흥부와 놀부" class="field w-full px-3.5 py-2" />
             </div>
             <div>
-              <label for="t2Room" class="block text-[12.5px] font-semibold text-[#4B5563] mb-1">단톡방 이름</label>
-              <input id="t2Room" type="text" oninput="renderTab2Preview()" placeholder="예: 밤 10시 제비 다리 단톡방" class="field w-full px-3 py-2" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label for="t2CharA" class="block text-[12px] font-semibold text-[#4B5563] mb-1">왼쪽 인물</label>
-              <input id="t2CharA" type="text" value="놀부" oninput="renderTab2Preview()" class="field w-full px-2.5 py-2" />
-            </div>
-            <div>
-              <label for="t2CharB" class="block text-[12px] font-semibold text-[#4B5563] mb-1">오른쪽 인물</label>
-              <input id="t2CharB" type="text" value="흥부" oninput="renderTab2Preview()" class="field w-full px-2.5 py-2" />
-            </div>
-            <div>
-              <label for="t2Author" class="block text-[12px] font-semibold text-[#4B5563] mb-1">작성자</label>
-              <input id="t2Author" type="text" oninput="renderTab2Preview()" placeholder="5-1 홍길동" class="field w-full px-2.5 py-2" />
+              <label for="t2Room" class="block text-[13.5px] font-semibold text-[#4B5751] mb-1.5">단톡방 이름</label>
+              <input id="t2Room" type="text" oninput="renderTab2Preview()" placeholder="예: 밤 10시 제비 다리 단톡방" class="field w-full px-3.5 py-2" />
             </div>
           </div>
 
-          <!-- 4 Message Editors (Each with individual yellow '1 안읽음' toggle) -->
-          <div id="t2Rows" class="space-y-2.5"></div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label for="t2CharA" class="block text-[13px] font-semibold text-[#4B5751] mb-1.5">왼쪽 인물</label>
+              <input id="t2CharA" type="text" value="놀부" oninput="renderTab2Rows(); renderTab2Preview();" class="field w-full px-3 py-2" />
+            </div>
+            <div>
+              <label for="t2CharB" class="block text-[13px] font-semibold text-[#4B5751] mb-1.5">오른쪽 인물</label>
+              <input id="t2CharB" type="text" value="흥부" oninput="renderTab2Rows(); renderTab2Preview();" class="field w-full px-3 py-2" />
+            </div>
+            <div>
+              <label for="t2Author" class="block text-[13px] font-semibold text-[#4B5751] mb-1.5">작성자</label>
+              <input id="t2Author" type="text" oninput="renderTab2Preview()" placeholder="5-1 홍길동" class="field w-full px-3 py-2" />
+            </div>
+          </div>
+
+          <!-- 4 Message Editors -->
+          <div id="t2Rows" class="space-y-3"></div>
         </div>
 
         <!-- Right: Live KakaoTalk-style Preview & Export -->
-        <div class="lg:col-span-5 space-y-3">
-          <div class="rounded-2xl border border-[#CBD5E1] bg-[#BACEE0]/55 overflow-hidden shadow-sm">
-            <div class="bg-white/95 px-4 py-3 border-b border-[#DCE7F2] flex items-center justify-between gap-2">
-              <span id="t2PrevTitle" class="font-round text-[14.5px] font-bold text-[#1F2937] truncate">책 속 인물 단톡방</span>
-              <span id="t2PrevMeta" class="text-[11.5px] font-medium text-[#6B7280] shrink-0"></span>
+        <div class="lg:col-span-5 space-y-3.5">
+          <div class="rounded-[20px] border border-[#C9D6E2] bg-[#DCE6EE] overflow-hidden shadow-sm">
+            <div class="bg-white/95 px-4 py-3.5 border-b border-[#D2DDE7] flex items-center justify-between gap-2">
+              <span id="t2PrevTitle" class="font-editorial text-[15.5px] font-bold text-[#1E2B25] truncate">책 속 인물 단톡방</span>
+              <span id="t2PrevMeta" class="text-[12.5px] font-medium text-[#6F7A74] shrink-0"></span>
             </div>
-            <div id="t2PreviewBody" class="p-4 space-y-3 min-h-[340px]"></div>
+            <div id="t2PreviewBody" class="p-4 sm:p-5 space-y-3.5 min-h-[360px]"></div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button type="button" onclick="exportTab2PNG()" class="touch-btn py-3 px-4 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-[14px] font-bold shadow-sm transition">
+            <button type="button" onclick="exportTab2PNG()" class="touch-btn py-3 px-4 rounded-2xl bg-[#B85D3B] hover:bg-[#9E4E30] text-white text-[14.5px] font-bold shadow-sm transition">
               📸 단톡방 이미지(PNG) 저장
             </button>
-            <button type="button" onclick="openRoleplay()" class="touch-btn py-3 px-4 rounded-xl bg-[#1F2937] hover:bg-[#111827] text-white text-[14px] font-bold shadow-sm transition">
+            <button type="button" onclick="openRoleplay()" class="touch-btn py-3 px-4 rounded-2xl bg-[#1E2B25] hover:bg-[#2A3B33] text-white text-[14.5px] font-bold shadow-sm transition">
               📺 교사 TV · 역할극 발표 모드
             </button>
           </div>
@@ -454,86 +512,86 @@
     <!-- ============================================================ -->
     <!-- TAB 3: ③ 내가 출제자! 책 퀴즈쇼                                -->
     <!-- ============================================================ -->
-    <section id="panel3" class="activity-panel hidden space-y-4 animate-fade">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-round text-[17px] font-bold text-[#1F2937]">⭕ 내가 출제자! 책 퀴즈쇼</h2>
+    <section id="panel3" class="activity-panel hidden space-y-5 animate-fade">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <h2 class="font-editorial text-[19px] sm:text-[21px] font-bold text-[#1E2B25]">⭕ 내가 출제자! 책 퀴즈쇼</h2>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="loadTab3Example()" class="touch-btn px-3.5 py-1.5 rounded-xl bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-[#A7F3D0] text-[#047857] text-[13px] font-semibold transition">📖 예시 문제 불러오기</button>
-          <button type="button" onclick="resetTab3()" class="touch-btn px-3 py-1.5 rounded-xl bg-white hover:bg-[#F9FAFB] border border-[#E5E7EB] text-[#6B7280] text-[13px] font-medium transition">초기화</button>
+          <button type="button" onclick="loadTab3Example()" class="touch-btn px-4 py-2 rounded-2xl bg-[#E7F4EC] hover:bg-[#D5EBDD] border border-[#9FD0B5] text-[#2F6F4E] text-[14px] font-semibold transition">📖 예시 문제 불러오기</button>
+          <button type="button" onclick="resetTab3()" class="touch-btn px-4 py-2 rounded-2xl bg-white hover:bg-[#F3EDE3] border border-[#E8DFD3] text-[#6F7A74] text-[14px] font-medium transition">초기화</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <!-- Left: Quiz Form -->
-        <div class="lg:col-span-6 card p-4 sm:p-5 space-y-3.5">
-          <div class="grid grid-cols-2 gap-2.5">
+        <div class="lg:col-span-6 card p-5 sm:p-6 space-y-4">
+          <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="t3Book" class="block text-[12.5px] font-semibold text-[#4B5563] mb-1">책 제목</label>
-              <input id="t3Book" type="text" oninput="renderTab3Preview()" placeholder="예: 만복이네 떡집" class="field w-full px-3 py-2" />
+              <label for="t3Book" class="block text-[13.5px] font-semibold text-[#4B5751] mb-1.5">책 제목</label>
+              <input id="t3Book" type="text" oninput="renderTab3Preview()" placeholder="예: 만복이네 떡집" class="field w-full px-3.5 py-2" />
             </div>
             <div>
-              <label for="t3Author" class="block text-[12.5px] font-semibold text-[#4B5563] mb-1">출제자 이름</label>
-              <input id="t3Author" type="text" oninput="renderTab3Preview()" placeholder="예: 5번 박지훈" class="field w-full px-3 py-2" />
+              <label for="t3Author" class="block text-[13.5px] font-semibold text-[#4B5751] mb-1.5">출제자 이름</label>
+              <input id="t3Author" type="text" oninput="renderTab3Preview()" placeholder="예: 5번 박지훈" class="field w-full px-3.5 py-2" />
             </div>
           </div>
 
           <div>
-            <label for="t3Question" class="block text-[12.5px] font-semibold text-[#4B5563] mb-1">OX 퀴즈 문제</label>
-            <textarea id="t3Question" rows="3" oninput="renderTab3Preview()" placeholder="예: 만복이가 신비한 떡집에서 맨 처음 먹은 떡은 '꿀떡'이다." class="field w-full px-3.5 py-2.5 resize-none"></textarea>
+            <label for="t3Question" class="block text-[13.5px] font-semibold text-[#4B5751] mb-1.5">OX 퀴즈 문제</label>
+            <textarea id="t3Question" rows="3" oninput="renderTab3Preview()" placeholder="예: 만복이가 신비한 떡집에서 맨 처음 먹은 떡은 '꿀떡'이다." class="field w-full px-4 py-3 resize-none"></textarea>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <span class="block text-[12.5px] font-semibold text-[#4B5563] mb-1">정답 선택</span>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" id="t3BtnO" onclick="setT3Answer('O')" class="touch-btn rounded-xl border-2 border-[#059669] bg-[#ECFDF5] text-[#059669] text-[16px] font-bold transition">⭕ O</button>
-                <button type="button" id="t3BtnX" onclick="setT3Answer('X')" class="touch-btn rounded-xl border-2 border-[#D1D5DB] bg-white text-[#6B7280] text-[16px] font-bold transition">❌ X</button>
+              <span class="block text-[13.5px] font-semibold text-[#4B5751] mb-1.5">정답 선택</span>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="t3BtnO" onclick="setT3Answer('O')" class="touch-btn rounded-2xl border-2 border-[#2F6F4E] bg-[#E7F4EC] text-[#2F6F4E] text-[17px] font-bold transition">⭕ O</button>
+                <button type="button" id="t3BtnX" onclick="setT3Answer('X')" class="touch-btn rounded-2xl border-2 border-[#DDD2C3] bg-white text-[#6F7A74] text-[17px] font-bold transition">❌ X</button>
               </div>
             </div>
             <div>
-              <label for="t3Page" class="block text-[12.5px] font-semibold text-[#047857] mb-1">증거 책 쪽수</label>
-              <input id="t3Page" type="text" oninput="renderTab3Preview()" placeholder="예: 42쪽" class="field w-full px-3 py-2 font-semibold" />
+              <label for="t3Page" class="block text-[13.5px] font-semibold text-[#2F6F4E] mb-1.5">증거 책 쪽수</label>
+              <input id="t3Page" type="text" oninput="renderTab3Preview()" placeholder="예: 42쪽" class="field w-full px-3.5 py-2 font-semibold" />
             </div>
           </div>
 
           <div>
-            <label for="t3Note" class="block text-[12.5px] font-semibold text-[#4B5563] mb-1">한 줄 해설 (선택)</label>
-            <input id="t3Note" type="text" oninput="renderTab3Preview()" placeholder="예: 처음 먹은 떡은 쑥떡이에요." class="field w-full px-3 py-2" />
+            <label for="t3Note" class="block text-[13.5px] font-semibold text-[#4B5751] mb-1.5">한 줄 해설 (선택)</label>
+            <input id="t3Note" type="text" oninput="renderTab3Preview()" placeholder="예: 처음 먹은 떡은 쑥떡이에요." class="field w-full px-3.5 py-2" />
           </div>
         </div>
 
         <!-- Right: Live Quiz Card Preview & Export -->
-        <div class="lg:col-span-6 space-y-3">
-          <div class="card p-4 sm:p-5 space-y-3.5">
+        <div class="lg:col-span-6 space-y-3.5">
+          <div class="card p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-round text-[14.5px] font-bold text-[#047857]">⭕ 퀴즈 카드 미리보기</span>
-              <div class="inline-flex bg-[#F3F4F6] p-0.5 rounded-lg text-[12px]">
-                <button type="button" id="t3PrevHideBtn" onclick="setT3PreviewMode(true)" class="px-2.5 py-1 rounded-md bg-white text-[#1F2937] font-semibold shadow-2xs transition">정답 숨김</button>
-                <button type="button" id="t3PrevShowBtn" onclick="setT3PreviewMode(false)" class="px-2.5 py-1 rounded-md text-[#6B7280] font-medium transition">정답 포함</button>
+              <span class="font-editorial text-[16px] font-bold text-[#2F6F4E]">⭕ 퀴즈 카드 미리보기</span>
+              <div class="inline-flex bg-[#F3EDE3] p-1 rounded-xl text-[13px]">
+                <button type="button" id="t3PrevHideBtn" onclick="setT3PreviewMode(true)" class="px-3 py-1 rounded-lg bg-white text-[#1E2B25] font-semibold shadow-2xs transition">정답 숨김</button>
+                <button type="button" id="t3PrevShowBtn" onclick="setT3PreviewMode(false)" class="px-3 py-1 rounded-lg text-[#6F7A74] font-medium transition">정답 포함</button>
               </div>
             </div>
 
-            <div class="rounded-xl bg-[#FCFBF7] border border-[#E5E7EB] p-5 space-y-4 min-h-[210px] flex flex-col justify-between">
-              <div class="flex items-center justify-between text-[12.5px] text-[#6B7280]">
-                <span id="t3PrevBook" class="font-bold text-[#059669]">📖 책 제목</span>
+            <div class="rounded-2xl bg-[#FAF7F2] border border-[#E8DFD3] p-5 sm:p-6 space-y-5 min-h-[225px] flex flex-col justify-between">
+              <div class="flex items-center justify-between text-[13.5px] text-[#6F7A74]">
+                <span id="t3PrevBook" class="font-bold text-[#2F6F4E]">📖 책 제목</span>
                 <span id="t3PrevAuthor">출제자</span>
               </div>
-              <p id="t3PrevQ" class="font-round text-[17px] sm:text-[18px] font-bold text-[#1F2937] leading-relaxed break-keep">OX 문제를 입력하면 여기에 표시됩니다.</p>
-              <div id="t3PrevFooter" class="rounded-xl bg-[#FFFBEB] border border-[#FCD34D] px-4 py-2.5 text-center text-[13.5px] font-bold text-[#B45309]">
+              <p id="t3PrevQ" class="font-editorial text-[19px] sm:text-[21px] font-bold text-[#1E2B25] leading-relaxed">OX 문제를 입력하면 여기에 표시됩니다.</p>
+              <div id="t3PrevFooter" class="rounded-xl bg-[#FBF3E2] border border-[#E6CE9A] px-4 py-3 text-center text-[14.5px] font-bold text-[#8E621C]">
                 ❓ 정답은 무엇일까요? (증거 쪽수를 찾아보세요!)
               </div>
             </div>
           </div>
 
-          <div class="space-y-2">
-            <button type="button" onclick="exportTab3PNG(true)" class="touch-btn w-full py-3 px-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-[15px] font-bold shadow-sm transition">
+          <div class="space-y-2.5">
+            <button type="button" onclick="exportTab3PNG(true)" class="touch-btn w-full py-3.5 px-4 rounded-2xl bg-[#2F6F4E] hover:bg-[#24593E] text-white text-[15.5px] font-bold shadow-sm transition">
               🙈 정답 숨김 · 문제 카드 PNG 저장
             </button>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button type="button" onclick="exportTab3PNG(false)" class="touch-btn py-2.5 px-3 rounded-xl bg-white hover:bg-[#F9FAFB] border border-[#D1D5DB] text-[#374151] text-[13.5px] font-semibold transition">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" onclick="exportTab3PNG(false)" class="touch-btn py-3 px-4 rounded-2xl bg-white hover:bg-[#F3EDE3] border border-[#DDD2C3] text-[#1E2B25] text-[14px] font-semibold transition">
                 👀 정답 포함 · 카드 PNG 저장
               </button>
-              <button type="button" onclick="openQuizShow()" class="touch-btn py-2.5 px-3 rounded-xl bg-[#1F2937] hover:bg-[#111827] text-white text-[13.5px] font-semibold transition">
+              <button type="button" onclick="openQuizShow()" class="touch-btn py-3 px-4 rounded-2xl bg-[#1E2B25] hover:bg-[#2A3B33] text-white text-[14px] font-semibold transition">
                 📺 교실 TV · 손머리 OX 퀴즈쇼
               </button>
             </div>
@@ -547,107 +605,107 @@
     <!-- ============================================================ -->
     <section id="panel4" class="activity-panel hidden animate-fade">
       <!-- Safety Lock Gate -->
-      <div id="t4Lock" class="card max-w-lg mx-auto my-6 sm:my-10 p-6 sm:p-8 text-center space-y-4 border-[#DDD6FE]">
+      <div id="t4Lock" class="card max-w-xl mx-auto my-8 sm:my-12 p-7 sm:p-10 text-center space-y-5 border-[#CBB5D1]">
         <div class="text-5xl">👩‍🏫</div>
-        <div class="space-y-2">
-          <span class="inline-block px-3 py-1 rounded-full bg-[#F5F3FF] text-[#6D28D9] text-[12px] font-bold">선생님 화면 전용</span>
-          <h2 class="font-round text-[20px] sm:text-[22px] font-bold text-[#1F2937]">선생님과 함께 만드는 책 주제가</h2>
-          <p class="text-[14px] text-[#4B5563] break-keep leading-relaxed">
+        <div class="space-y-2.5">
+          <span class="font-accent inline-block px-3.5 py-1 rounded-full bg-[#F3ECF5] text-[#6B4E71] text-[13px] font-bold">선생님 화면 전용</span>
+          <h2 class="font-editorial text-[22px] sm:text-[25px] font-bold text-[#1E2B25]">선생님과 함께 만드는 책 주제가</h2>
+          <p class="text-[15px] text-[#4B5751] leading-relaxed">
             초등학생은 개별 기기에서 음악 AI에 접속하지 않고,<br class="hidden sm:inline" />
             교실 앞 대형 TV에서 선생님과 함께 우리 반 노래를 만들어요.
           </p>
         </div>
-        <button type="button" onclick="unlockTab4()" class="touch-btn w-full sm:w-auto px-6 py-3 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-[15px] font-bold shadow-sm transition">
+        <button type="button" onclick="unlockTab4()" class="touch-btn w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-[#6B4E71] hover:bg-[#583F5D] text-white text-[15.5px] font-bold shadow-sm transition">
           선생님 확인 · 교실 TV에서 열기
         </button>
       </div>
 
       <!-- Unlocked Teacher Studio -->
-      <div id="t4Studio" class="hidden space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="font-round text-[17px] font-bold text-[#1F2937]">🎵 우리 반 책 주제가(OST) 스튜디오</h2>
+      <div id="t4Studio" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <h2 class="font-editorial text-[19px] sm:text-[21px] font-bold text-[#1E2B25]">🎵 우리 반 책 주제가(OST) 스튜디오</h2>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="loadTab4Example()" class="touch-btn px-3.5 py-1.5 rounded-xl bg-[#F5F3FF] hover:bg-[#EDE9FE] border border-[#DDD6FE] text-[#6D28D9] text-[13px] font-semibold transition">🐢 예시 가사 불러오기 (수퍼거북)</button>
-            <button type="button" onclick="lockTab4()" class="touch-btn px-3 py-1.5 rounded-xl bg-white hover:bg-[#F9FAFB] border border-[#E5E7EB] text-[#4B5563] text-[13px] font-medium transition">🔒 다시 잠그기</button>
-            <button type="button" onclick="resetTab4()" class="touch-btn px-3 py-1.5 rounded-xl bg-white hover:bg-[#F9FAFB] border border-[#E5E7EB] text-[#6B7280] text-[13px] font-medium transition">초기화</button>
+            <button type="button" onclick="loadTab4Example()" class="touch-btn px-4 py-2 rounded-2xl bg-[#F3ECF5] hover:bg-[#E7DAEC] border border-[#CBB5D1] text-[#6B4E71] text-[14px] font-semibold transition">🐢 예시 가사 불러오기 (수퍼거북)</button>
+            <button type="button" onclick="lockTab4()" class="touch-btn px-4 py-2 rounded-2xl bg-white hover:bg-[#F3EDE3] border border-[#E8DFD3] text-[#4B5751] text-[14px] font-medium transition">🔒 다시 잠그기</button>
+            <button type="button" onclick="resetTab4()" class="touch-btn px-4 py-2 rounded-2xl bg-white hover:bg-[#F3EDE3] border border-[#E8DFD3] text-[#6F7A74] text-[14px] font-medium transition">초기화</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <!-- Left: Song Builder Form -->
-          <div class="lg:col-span-6 card p-4 sm:p-5 space-y-3.5">
-            <div class="grid grid-cols-2 gap-2.5">
+          <div class="lg:col-span-6 card p-5 sm:p-6 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="t4Book" class="block text-[12.5px] font-semibold text-[#4B5563] mb-1">책 제목</label>
-                <input id="t4Book" type="text" oninput="updateTab4Output()" placeholder="예: 수퍼거북" class="field w-full px-3 py-2" />
+                <label for="t4Book" class="block text-[13.5px] font-semibold text-[#4B5751] mb-1.5">책 제목</label>
+                <input id="t4Book" type="text" oninput="updateTab4Output()" placeholder="예: 수퍼거북" class="field w-full px-3.5 py-2" />
               </div>
               <div>
-                <label for="t4Class" class="block text-[12.5px] font-semibold text-[#4B5563] mb-1">우리 반 이름</label>
-                <input id="t4Class" type="text" oninput="updateTab4Output()" placeholder="예: 5학년 1반" class="field w-full px-3 py-2" />
+                <label for="t4Class" class="block text-[13.5px] font-semibold text-[#4B5751] mb-1.5">우리 반 이름</label>
+                <input id="t4Class" type="text" oninput="updateTab4Output()" placeholder="예: 5학년 1반" class="field w-full px-3.5 py-2" />
               </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <span class="block text-[13.5px] font-semibold text-[#4B5751]">가사 4줄 만들기</span>
+              <input id="t4L1" type="text" oninput="updateTab4Output()" placeholder="1줄: 이야기 시작 / 주인공 모습" class="field w-full px-3.5 py-2" />
+              <input id="t4L2" type="text" oninput="updateTab4Output()" placeholder="2줄: 힘들었던 순간 / 고민" class="field w-full px-3.5 py-2" />
+              <input id="t4L3" type="text" oninput="updateTab4Output()" placeholder="3줄: 용기를 낸 장면 / 변화" class="field w-full px-3.5 py-2" />
+              <input id="t4L4" type="text" oninput="updateTab4Output()" placeholder="4줄: 주인공에게 하고 싶은 말" class="field w-full px-3.5 py-2" />
             </div>
 
             <div class="space-y-2">
-              <span class="block text-[12.5px] font-semibold text-[#4B5563]">가사 4줄 만들기</span>
-              <input id="t4L1" type="text" oninput="updateTab4Output()" placeholder="1줄: 이야기 시작 / 주인공 모습" class="field w-full px-3 py-2" />
-              <input id="t4L2" type="text" oninput="updateTab4Output()" placeholder="2줄: 힘들었던 순간 / 고민" class="field w-full px-3 py-2" />
-              <input id="t4L3" type="text" oninput="updateTab4Output()" placeholder="3줄: 용기를 낸 장면 / 변화" class="field w-full px-3 py-2" />
-              <input id="t4L4" type="text" oninput="updateTab4Output()" placeholder="4줄: 주인공에게 하고 싶은 말" class="field w-full px-3 py-2" />
-            </div>
-
-            <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
-                <label for="t4Chorus" class="text-[12.5px] font-semibold text-[#6D28D9]">후렴구 (2번 반복)</label>
-                <button type="button" onclick="autoChorus()" class="px-2.5 py-1 rounded-lg bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[12px] font-bold text-[#6D28D9] transition">✨ 후렴구 자동 추천</button>
+                <label for="t4Chorus" class="text-[13.5px] font-semibold text-[#6B4E71]">후렴구 (2번 반복)</label>
+                <button type="button" onclick="autoChorus()" class="px-3 py-1.5 rounded-xl bg-[#F3ECF5] hover:bg-[#E7DAEC] text-[13px] font-bold text-[#6B4E71] transition">✨ 후렴구 자동 추천</button>
               </div>
-              <input id="t4Chorus" type="text" oninput="updateTab4Output()" placeholder="예: 괜찮아 천천히 가도 돼, 우리 반이 응원해!" class="field w-full px-3 py-2" />
+              <input id="t4Chorus" type="text" oninput="updateTab4Output()" placeholder="예: 괜찮아 천천히 가도 돼, 우리 반이 응원해!" class="field w-full px-3.5 py-2" />
             </div>
 
             <!-- Genre / Vocal / Tempo Chips -->
-            <div class="space-y-2.5 pt-2 border-t border-[#F3F4F6]">
+            <div class="space-y-3 pt-3 border-t border-[#F3EDE3]">
               <div>
-                <span class="block text-[12px] font-semibold text-[#6B7280] mb-1.5">장르</span>
-                <div id="t4GenrePills" class="flex flex-wrap gap-1.5"></div>
+                <span class="block text-[13px] font-semibold text-[#6F7A74] mb-1.5">장르</span>
+                <div id="t4GenrePills" class="flex flex-wrap gap-2"></div>
               </div>
               <div>
-                <span class="block text-[12px] font-semibold text-[#6B7280] mb-1.5">보컬</span>
-                <div id="t4VocalPills" class="flex flex-wrap gap-1.5"></div>
+                <span class="block text-[13px] font-semibold text-[#6F7A74] mb-1.5">보컬</span>
+                <div id="t4VocalPills" class="flex flex-wrap gap-2"></div>
               </div>
               <div>
-                <span class="block text-[12px] font-semibold text-[#6B7280] mb-1.5">템포</span>
-                <div id="t4TempoPills" class="flex flex-wrap gap-1.5"></div>
+                <span class="block text-[13px] font-semibold text-[#6F7A74] mb-1.5">템포</span>
+                <div id="t4TempoPills" class="flex flex-wrap gap-2"></div>
               </div>
             </div>
           </div>
 
           <!-- Right: Live Poster Preview + Suno Prompt + Actions -->
-          <div class="lg:col-span-6 space-y-3.5">
+          <div class="lg:col-span-6 space-y-4">
             <!-- Lyrics Poster Preview -->
-            <div class="card p-4 sm:p-5 bg-gradient-to-br from-[#F5F3FF] to-[#FFFFFF] border-[#DDD6FE] space-y-3">
+            <div class="card p-5 sm:p-6 bg-gradient-to-br from-[#F3ECF5] to-[#FFFFFF] border-[#CBB5D1] space-y-3.5">
               <div class="flex items-center justify-between gap-2">
-                <span id="t4PosterTitle" class="font-round text-[16px] font-bold text-[#6D28D9]">🎵 우리 반 책 주제가</span>
-                <span id="t4PosterMeta" class="text-[12px] font-medium text-[#6B7280]">장르 · 보컬</span>
+                <span id="t4PosterTitle" class="font-editorial text-[17.5px] font-bold text-[#6B4E71]">🎵 우리 반 책 주제가</span>
+                <span id="t4PosterMeta" class="text-[13px] font-medium text-[#6F7A74]">장르 · 보컬</span>
               </div>
-              <div id="t4PosterLines" class="space-y-1.5 text-[14px] text-[#1F2937] leading-relaxed bg-white/85 rounded-xl p-3.5 border border-[#EDE9FE]"></div>
+              <div id="t4PosterLines" class="space-y-2 text-[15px] text-[#1E2B25] leading-relaxed bg-white/90 rounded-2xl p-4 border border-[#E6D9EA]"></div>
             </div>
 
             <!-- Suno Prompt Preview -->
-            <div class="card p-4 space-y-2.5">
-              <div class="text-[12px] font-semibold text-[#6B7280]">수노(Suno) 스타일 & 가사 미리보기</div>
-              <div id="t4StyleOut" class="p-2.5 rounded-lg bg-[#FCFBF7] border border-[#E5E7EB] text-[12px] font-mono text-[#374151] break-words"></div>
-              <textarea id="t4LyricsOut" rows="6" readonly class="field w-full px-3 py-2 bg-[#FCFBF7] text-[13px] leading-relaxed resize-none"></textarea>
+            <div class="card p-4 sm:p-5 space-y-3">
+              <div class="text-[13px] font-semibold text-[#6F7A74]">수노(Suno) 스타일 & 가사 미리보기</div>
+              <div id="t4StyleOut" class="p-3 rounded-xl bg-[#FAF7F2] border border-[#E8DFD3] text-[13px] font-mono text-[#4B5751] break-words"></div>
+              <textarea id="t4LyricsOut" rows="6" readonly class="field w-full px-3.5 py-2.5 bg-[#FAF7F2] text-[14px] leading-relaxed resize-none"></textarea>
             </div>
 
             <!-- Action Buttons -->
-            <div class="space-y-2">
-              <button type="button" onclick="copyAllSuno()" class="touch-btn w-full py-3 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-[15px] font-bold shadow-sm transition">
+            <div class="space-y-2.5">
+              <button type="button" onclick="copyAllSuno()" class="touch-btn w-full py-3.5 rounded-2xl bg-[#6B4E71] hover:bg-[#583F5D] text-white text-[15.5px] font-bold shadow-sm transition">
                 📋 수노용 한 번에 복사
               </button>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <button type="button" onclick="exportTab4PNG()" class="touch-btn py-2.5 px-3 rounded-xl bg-white hover:bg-[#F9FAFB] border border-[#D1D5DB] text-[#374151] text-[13.5px] font-semibold transition">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="exportTab4PNG()" class="touch-btn py-3 px-4 rounded-2xl bg-white hover:bg-[#F3EDE3] border border-[#DDD2C3] text-[#1E2B25] text-[14px] font-semibold transition">
                   🎨 가사 포스터 PNG 저장
                 </button>
-                <a href="https://suno.com" target="_blank" rel="noopener noreferrer" class="touch-btn py-2.5 px-3 rounded-xl bg-[#F5F3FF] hover:bg-[#EDE9FE] border border-[#C4B5FD] text-[#6D28D9] text-[13.5px] font-semibold transition">
+                <a href="https://suno.com" target="_blank" rel="noopener noreferrer" class="touch-btn py-3 px-4 rounded-2xl bg-[#F3ECF5] hover:bg-[#E7DAEC] border border-[#CBB5D1] text-[#6B4E71] text-[14px] font-semibold transition">
                   🎵 수노(Suno) 바로가기 ↗
                 </a>
               </div>
@@ -657,23 +715,23 @@
       </div>
     </section>
 
-    <!-- ==================== STUDENT UPLOAD EMPHASIS BANNER (AUTO-HIDDEN ON TAB 4) ==================== -->
-    <div id="pngUploadBanner" class="rounded-2xl bg-gradient-to-r from-[#FFF7ED] via-[#FEF3C7] to-[#FFEDD5] border-2 border-[#FB923C] px-4 sm:px-6 py-3.5 shadow-xs text-center">
-      <p class="font-round text-[14.5px] sm:text-[16px] font-bold text-[#9A3412] break-keep leading-snug">
+    <!-- ==================== 8. STUDENT UPLOAD BANNER (HIDDEN ON TAB 4) ==================== -->
+    <div id="pngUploadBanner" class="rounded-2xl bg-gradient-to-r from-[#F9EAE3] via-[#FBF3E2] to-[#F9EAE3] border border-[#E7B7A2] px-5 sm:px-7 py-4 text-center shadow-2xs">
+      <p class="font-editorial text-[15.5px] sm:text-[17px] font-bold text-[#8E3F22] leading-snug">
         📸✨ 활동 후 PNG 이미지로 저장해 우리 반 공유 보드(패들렛 · 띵커벨 · 캔바 · 독서로)에 올려 주세요! 🚀
       </p>
     </div>
 
   </main>
 
-  <!-- ==================== CLEAN PRIVACY FOOTER ==================== -->
-  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 text-center border-t border-[#E5E7EB]/80">
-    <p class="text-[12px] sm:text-[12.5px] text-[#6B7280] break-keep">
+  <!-- ==================== 9. CLEAN PRIVACY FOOTER ==================== -->
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center border-t border-[#E8DFD3]">
+    <p class="text-[13px] sm:text-[13.5px] text-[#6F7A74]">
       🔒 학생 입력 내용은 외부 서버에 저장되지 않고 사용 중인 기기 안에서만 작동합니다 · 교육 목적 무료 배포 · 제작 희망쌤
     </p>
   </footer>
 
-  <!-- ==================== MODALS & FULLSCREEN OVERLAYS ==================== -->
+  <!-- ==================== 10. MODALS & FULLSCREEN OVERLAYS ==================== -->
 
   <!-- 1. HIGH-CONTRAST "👀 화면 덮기" FOCUS OVERLAY -->
   <div id="focusOverlay" class="hidden fixed inset-0 flex flex-col items-center justify-center p-6 text-center animate-fade">
@@ -681,25 +739,25 @@
       <div class="text-6xl sm:text-7xl drop-shadow-md">👀</div>
 
       <div class="flex justify-center">
-        <span id="focusBadge" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#FDE047] text-[#0F172A] font-round text-[15px] sm:text-[17px] font-bold shadow-lg">
+        <span id="focusBadge" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#F5D061] text-[#14211C] font-editorial text-[16px] sm:text-[18px] font-bold shadow-lg">
           👀 화면 덮기 · 집중 시간!
         </span>
       </div>
 
-      <div class="space-y-3">
-        <h2 class="font-round font-bold text-[#FDE047] leading-tight break-keep drop-shadow-md" style="font-size: clamp(1.85rem, 5.2vw, 3.6rem);">
+      <div class="space-y-3.5">
+        <h2 class="font-editorial font-bold text-[#F5D061] leading-tight drop-shadow-md" style="font-size: clamp(2rem, 5.2vw, 3.6rem);">
           화면을 덮고 선생님을 바라봐 주세요!
         </h2>
-        <p class="text-[#FFFFFF] font-medium break-keep" style="font-size: clamp(1.05rem, 2.4vw, 1.45rem);">
+        <p class="text-[#FAF7F2] font-medium" style="font-size: clamp(1.1rem, 2.4vw, 1.5rem);">
           디지털 10분 끝! 이제 얼굴을 보며 마무리 대화 5분을 나눠요.
         </p>
       </div>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
-        <button type="button" onclick="playChime()" class="touch-btn w-full sm:w-auto px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-[15px] font-semibold transition">
+        <button type="button" onclick="playChime()" class="touch-btn w-full sm:w-auto px-6 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-[15.5px] font-semibold transition">
           🔔 알림음 다시 듣기
         </button>
-        <button type="button" onclick="closeModal('focusOverlay')" class="touch-btn w-full sm:w-auto px-7 py-3 rounded-xl bg-[#FDE047] hover:bg-[#FACC15] text-[#0F172A] text-[15px] font-bold shadow-lg transition">
+        <button type="button" onclick="closeModal('focusOverlay')" class="touch-btn w-full sm:w-auto px-7 py-3 rounded-2xl bg-[#F5D061] hover:bg-[#EBC24C] text-[#14211C] text-[15.5px] font-bold shadow-lg transition">
           활동실로 돌아가기
         </button>
       </div>
@@ -707,104 +765,104 @@
   </div>
 
   <!-- 2. "✨ 학급 약속 3가지" MODAL (WITH 가- / 가+ SCALING) -->
-  <div id="rulesModal" class="hidden fixed inset-0 z-40 bg-[#0F172A]/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-    <div class="card w-full max-w-[760px] p-5 sm:p-8 space-y-5 animate-fade max-h-[92vh] overflow-y-auto">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5E7EB]">
-        <h3 class="font-round font-bold text-[#1F2937] break-keep" style="font-size: clamp(1.25rem, 3vw, 1.85rem);">✨ 학급 약속 3가지</h3>
+  <div id="rulesModal" class="hidden fixed inset-0 z-40 bg-[#14211C]/65 backdrop-blur-xs flex items-center justify-center p-3.5 sm:p-6">
+    <div class="card w-full max-w-[780px] p-6 sm:p-8 space-y-5 animate-fade max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#E8DFD3]">
+        <h3 class="font-editorial font-bold text-[#1E2B25]" style="font-size: clamp(1.3rem, 3vw, 1.85rem);">✨ 학급 약속 3가지</h3>
         <div class="flex items-center gap-1.5">
-          <button type="button" onclick="scaleRulesFont(-0.15)" class="touch-btn px-3.5 py-1.5 rounded-xl bg-[#F3F4F6] hover:bg-[#E5E7EB] text-[#1F2937] text-[14px] font-bold transition" title="글자 작게">가-</button>
-          <button type="button" onclick="scaleRulesFont(0.15)" class="touch-btn px-3.5 py-1.5 rounded-xl bg-[#F3F4F6] hover:bg-[#E5E7EB] text-[#1F2937] text-[14px] font-bold transition" title="글자 크게">가+</button>
-          <button type="button" onclick="closeModal('rulesModal')" class="touch-btn w-11 rounded-xl hover:bg-[#F3F4F6] text-[#6B7280] hover:text-[#1F2937] text-lg font-bold" aria-label="닫기">✕</button>
+          <button type="button" onclick="scaleRulesFont(-0.15)" class="touch-btn px-3.5 py-1.5 rounded-xl bg-[#F3EDE3] hover:bg-[#EAE1D3] text-[#1E2B25] text-[14.5px] font-bold transition" title="글자 작게">가-</button>
+          <button type="button" onclick="scaleRulesFont(0.15)" class="touch-btn px-3.5 py-1.5 rounded-xl bg-[#F3EDE3] hover:bg-[#EAE1D3] text-[#1E2B25] text-[14.5px] font-bold transition" title="글자 크게">가+</button>
+          <button type="button" onclick="closeModal('rulesModal')" class="touch-btn w-11 rounded-xl hover:bg-[#F3EDE3] text-[#6F7A74] hover:text-[#1E2B25] text-lg font-bold" aria-label="닫기">✕</button>
         </div>
       </div>
 
       <ol class="space-y-3.5">
-        <li class="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-[#FFFBEB] border-2 border-[#FDE68A]">
-          <span class="shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#F59E0B] text-white font-round text-[18px] sm:text-[22px] font-bold flex items-center justify-center">①</span>
-          <p class="rules-text font-round font-bold text-[#1F2937] break-keep" style="font-size: 1.25rem; line-height: 1.55;">
+        <li class="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-[#FBF3E2] border border-[#E6CE9A]">
+          <span class="shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#C8963E] text-white font-editorial text-[18px] sm:text-[22px] font-bold flex items-center justify-center">①</span>
+          <p class="rules-text font-editorial font-bold text-[#1E2B25]" style="font-size: 1.25rem; line-height: 1.6;">
             10분 타이머와 집중 약속: 정해진 시간 안에 입력을 마친 뒤 기기를 덮고 얼굴을 보며 대화해요.
           </p>
         </li>
-        <li class="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-[#F0F9FF] border-2 border-[#BAE6FD]">
-          <span class="shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#0284C7] text-white font-round text-[18px] sm:text-[22px] font-bold flex items-center justify-center">②</span>
-          <p class="rules-text font-round font-bold text-[#1F2937] break-keep" style="font-size: 1.25rem; line-height: 1.55;">
+        <li class="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-[#E6F0EC] border border-[#A7C7BC]">
+          <span class="shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#2E5A4C] text-white font-editorial text-[18px] sm:text-[22px] font-bold flex items-center justify-center">②</span>
+          <p class="rules-text font-editorial font-bold text-[#1E2B25]" style="font-size: 1.25rem; line-height: 1.6;">
             1인 1역 '태블릿 도우미': 기기 배부와 충전 확인, 접속 지원을 서로 도우며 질서를 지켜요.
           </p>
         </li>
-        <li class="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-[#ECFDF5] border-2 border-[#A7F3D0]">
-          <span class="shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#059669] text-white font-round text-[18px] sm:text-[22px] font-bold flex items-center justify-center">③</span>
-          <p class="rules-text font-round font-bold text-[#1F2937] break-keep" style="font-size: 1.25rem; line-height: 1.55;">
+        <li class="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-[#F9EAE3] border border-[#E7B7A2]">
+          <span class="shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#B85D3B] text-white font-editorial text-[18px] sm:text-[22px] font-bold flex items-center justify-center">③</span>
+          <p class="rules-text font-editorial font-bold text-[#1E2B25]" style="font-size: 1.25rem; line-height: 1.6;">
             따뜻한 댓글 한 줄 규칙: 장난과 비난은 멈추고, 친구의 생각에 공감하는 따뜻한 댓글을 남겨요.
           </p>
         </li>
       </ol>
 
-      <button type="button" onclick="closeModal('rulesModal')" class="touch-btn w-full py-3 rounded-xl bg-[#1F2937] hover:bg-[#111827] text-white text-[15px] font-bold transition">
+      <button type="button" onclick="closeModal('rulesModal')" class="touch-btn w-full py-3.5 rounded-2xl bg-[#1E2B25] hover:bg-[#2A3B33] text-white text-[15.5px] font-bold transition">
         약속 확인했어요!
       </button>
     </div>
   </div>
 
   <!-- 3. TAB 2: ROLEPLAY PRESENTATION MODAL -->
-  <div id="roleplayModal" class="hidden fixed inset-0 z-50 bg-[#0F172A]/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-[#E8F1F8] rounded-2xl max-w-3xl w-full overflow-hidden border border-white/80 shadow-2xl animate-fade flex flex-col max-h-[92vh]">
-      <div class="bg-white px-4 sm:px-6 py-3.5 border-b border-[#DCE7F2] flex items-center justify-between gap-2">
-        <h3 id="rpTitle" class="font-round text-[16px] sm:text-[18px] font-bold text-[#1F2937] truncate">🎭 역할극 발표 모드</h3>
-        <button type="button" onclick="closeModal('roleplayModal')" class="px-3 py-1.5 rounded-lg bg-[#F3F4F6] text-[13px] font-semibold text-[#374151]">닫기 (ESC)</button>
+  <div id="roleplayModal" class="hidden fixed inset-0 z-50 bg-[#14211C]/85 backdrop-blur-xs flex items-center justify-center p-3.5 sm:p-6">
+    <div class="bg-[#DCE6EE] rounded-[24px] max-w-3xl w-full overflow-hidden border border-white/80 shadow-2xl animate-fade flex flex-col max-h-[92vh]">
+      <div class="bg-white px-5 sm:px-6 py-4 border-b border-[#D2DDE7] flex items-center justify-between gap-2">
+        <h3 id="rpTitle" class="font-editorial text-[18px] sm:text-[20px] font-bold text-[#1E2B25] truncate">🎭 역할극 발표 모드</h3>
+        <button type="button" onclick="closeModal('roleplayModal')" class="px-3.5 py-2 rounded-xl bg-[#F3EDE3] text-[13.5px] font-semibold text-[#1E2B25]">닫기 (ESC)</button>
       </div>
-      <div id="rpBody" onclick="stepRoleplay(1)" class="p-4 sm:p-7 space-y-4 flex-1 overflow-y-auto cursor-pointer min-h-[300px]"></div>
-      <div class="bg-white px-4 sm:px-6 py-3 border-t border-[#DCE7F2] flex flex-wrap items-center justify-between gap-2">
-        <span id="rpCounter" class="text-[13px] font-semibold text-[#6B7280]">1 / 4</span>
-        <div class="flex flex-wrap gap-1.5">
-          <button type="button" onclick="rpStep=1; renderRoleplay();" class="touch-btn px-3 py-1.5 rounded-xl bg-[#F3F4F6] text-[#374151] text-[13px] font-semibold">처음부터</button>
-          <button type="button" onclick="rpStep=4; renderRoleplay();" class="touch-btn px-3 py-1.5 rounded-xl bg-[#F3F4F6] text-[#374151] text-[13px] font-semibold">모두 보기</button>
-          <button type="button" onclick="stepRoleplay(1)" class="touch-btn px-4 py-1.5 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-[13px] font-bold">다음 대사 ▶</button>
+      <div id="rpBody" onclick="stepRoleplay(1)" class="p-5 sm:p-7 space-y-4 flex-1 overflow-y-auto cursor-pointer min-h-[320px]"></div>
+      <div class="bg-white px-5 sm:px-6 py-3.5 border-t border-[#D2DDE7] flex flex-wrap items-center justify-between gap-2">
+        <span id="rpCounter" class="text-[14px] font-semibold text-[#6F7A74]">1 / 4</span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="rpStep=1; renderRoleplay();" class="touch-btn px-3.5 py-2 rounded-xl bg-[#F3EDE3] text-[#1E2B25] text-[13.5px] font-semibold">처음부터</button>
+          <button type="button" onclick="rpStep=4; renderRoleplay();" class="touch-btn px-3.5 py-2 rounded-xl bg-[#F3EDE3] text-[#1E2B25] text-[13.5px] font-semibold">모두 보기</button>
+          <button type="button" onclick="stepRoleplay(1)" class="touch-btn px-4 py-2 rounded-xl bg-[#B85D3B] hover:bg-[#9E4E30] text-white text-[13.5px] font-bold">다음 대사 ▶</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- 4. TAB 3: CLASSROOM TV OX QUIZ SHOW MODAL -->
-  <div id="quizShowModal" class="hidden fixed inset-0 z-50 bg-[#0F172A] text-white flex flex-col justify-between p-4 sm:p-10 animate-fade overflow-y-auto">
+  <div id="quizShowModal" class="hidden fixed inset-0 z-50 bg-[#14211C] text-[#FAF7F2] flex flex-col justify-between p-5 sm:p-10 animate-fade overflow-y-auto">
     <div class="max-w-4xl w-full mx-auto flex items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-2 text-[14px]">
-        <span class="px-3 py-1 rounded-full bg-[#059669] text-white font-bold">📺 손머리 OX 퀴즈쇼</span>
-        <span id="qsBook" class="font-bold text-[#6EE7B7]">책 제목</span>
-        <span id="qsAuthor" class="text-[#CBD5E1]">· 출제자</span>
+      <div class="flex flex-wrap items-center gap-2.5 text-[15px]">
+        <span class="px-3.5 py-1 rounded-full bg-[#2F6F4E] text-white font-bold">📺 손머리 OX 퀴즈쇼</span>
+        <span id="qsBook" class="font-bold text-[#9FD0B5]">책 제목</span>
+        <span id="qsAuthor" class="text-[#CBD5CF]">· 출제자</span>
       </div>
-      <button type="button" onclick="closeModal('quizShowModal')" class="touch-btn px-4 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[13.5px] font-semibold">닫기 (ESC)</button>
+      <button type="button" onclick="closeModal('quizShowModal')" class="touch-btn px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[14px] font-semibold">닫기 (ESC)</button>
     </div>
 
     <div class="max-w-4xl w-full mx-auto my-auto py-6 text-center space-y-6">
-      <div class="rounded-3xl bg-white text-[#1F2937] p-6 sm:p-12 shadow-xl">
-        <p id="qsQuestion" class="font-round font-bold leading-snug break-keep" style="font-size: clamp(1.35rem, 3.8vw, 2.5rem);"></p>
+      <div class="rounded-3xl bg-[#FAF7F2] text-[#1E2B25] p-7 sm:p-12 shadow-xl border border-[#E8DFD3]">
+        <p id="qsQuestion" class="font-editorial font-bold leading-snug" style="font-size: clamp(1.45rem, 3.8vw, 2.55rem);"></p>
       </div>
 
-      <button type="button" id="qsCurtain" onclick="toggleQuizReveal()" class="touch-btn w-full py-5 px-6 rounded-2xl bg-[#FDE047] hover:bg-[#FACC15] text-[#0F172A] font-round text-[18px] sm:text-[24px] font-bold shadow-lg transition">
+      <button type="button" id="qsCurtain" onclick="toggleQuizReveal()" class="touch-btn w-full py-5 px-6 rounded-2xl bg-[#F5D061] hover:bg-[#EBC24C] text-[#14211C] font-editorial text-[19px] sm:text-[24px] font-bold shadow-lg transition">
         🙈 정답 및 증거 쪽수 공개하기 (스페이스바)
       </button>
 
-      <div id="qsReveal" onclick="toggleQuizReveal()" class="hidden cursor-pointer rounded-3xl bg-[#064E3B] border-2 border-[#34D399] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12 animate-fade">
+      <div id="qsReveal" onclick="toggleQuizReveal()" class="hidden cursor-pointer rounded-3xl bg-[#1E3B2F] border-2 border-[#9FD0B5] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12 animate-fade">
         <div>
-          <span class="block text-[13px] font-semibold text-[#A7F3D0] mb-1">정답</span>
-          <span id="qsAnswer" class="font-round text-5xl sm:text-6xl font-bold text-[#FDE047]">⭕ O</span>
+          <span class="block text-[14px] font-semibold text-[#9FD0B5] mb-1">정답</span>
+          <span id="qsAnswer" class="font-editorial text-5xl sm:text-6xl font-bold text-[#F5D061]">⭕ O</span>
         </div>
-        <div class="h-px w-20 sm:h-16 sm:w-px bg-[#34D399]/50"></div>
-        <div class="text-center sm:text-left space-y-1">
-          <span class="block text-[13px] font-semibold text-[#A7F3D0]">증거 책 쪽수</span>
-          <p id="qsPage" class="font-round text-2xl sm:text-3xl font-bold text-white"></p>
-          <p id="qsNote" class="text-[15px] text-[#E2E8F0]"></p>
+        <div class="h-px w-20 sm:h-16 sm:w-px bg-[#9FD0B5]/50"></div>
+        <div class="text-center sm:text-left space-y-1.5">
+          <span class="block text-[14px] font-semibold text-[#9FD0B5]">증거 책 쪽수</span>
+          <p id="qsPage" class="font-editorial text-2xl sm:text-3xl font-bold text-white"></p>
+          <p id="qsNote" class="text-[16px] text-[#E6F0EC]"></p>
         </div>
       </div>
     </div>
 
-    <div class="max-w-4xl w-full mx-auto text-center text-[13px] text-[#94A3B8]">
+    <div class="max-w-4xl w-full mx-auto text-center text-[13.5px] text-[#A9B8B0]">
       스페이스바 또는 정답 영역을 클릭해 정답을 가리고 공개할 수 있습니다.
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#0F172A] text-white text-[13px] font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap max-w-[92vw] truncate">
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-[#1E2B25] text-[#FAF7F2] text-[14px] font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap max-w-[92vw] truncate">
     알림
   </div>
 
@@ -847,6 +905,18 @@
     function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
+    /* -------------------- TV / MONITOR FONT SCALE TOGGLE (가+) -------------------- */
+    function toggleTvScale() {
+      const root = document.documentElement;
+      const isLarge = root.classList.toggle('tv-scale');
+      const btn = document.getElementById('tvScaleBtn');
+      btn.textContent = isLarge ? '가-' : '가+';
+      btn.classList.toggle('bg-[#2E5A4C]', isLarge);
+      btn.classList.toggle('text-white', isLarge);
+      btn.classList.toggle('border-[#2E5A4C]', isLarge);
+      showToast(isLarge ? '큰 화면용 글자 크기로 전환되었습니다.' : '기본 글자 크기로 돌아왔습니다.');
+    }
+
     /* -------------------- RULES MODAL FONT SCALING -------------------- */
     let rulesFontRem = window.innerWidth >= 768 ? 1.4 : 1.15;
     function applyRulesFont() {
@@ -855,7 +925,7 @@
       });
     }
     function scaleRulesFont(delta) {
-      rulesFontRem = Math.max(0.95, Math.min(2.1, +(rulesFontRem + delta).toFixed(2)));
+      rulesFontRem = Math.max(0.95, Math.min(2.15, +(rulesFontRem + delta).toFixed(2)));
       applyRulesFont();
     }
 
@@ -1021,14 +1091,14 @@
         const rv = `https://map.kakao.com/link/roadview/${p.lat},${p.lng}`;
         const earth = `https://earth.google.com/web/search/${enc}`;
         return `
-          <div class="p-2.5 sm:p-3 rounded-xl bg-[#FCFBF7] border border-[#E5E7EB] hover:border-[#38BDF8] flex flex-col justify-between gap-2 transition">
+          <div class="p-3 sm:p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E8DFD3] hover:border-[#A7C7BC] flex flex-col justify-between gap-2.5 transition">
             <button type="button" onclick="pickPlace('${p.name}')" class="text-left group w-full">
-              <span class="block text-[13.5px] sm:text-[14px] font-bold text-[#1F2937] group-hover:text-[#0284C7] transition truncate">${p.name}</span>
-              <span class="block text-[11.5px] text-[#6B7280] truncate">${p.sub}</span>
+              <span class="block font-editorial text-[15px] font-bold text-[#1E2B25] group-hover:text-[#2E5A4C] transition truncate">${p.name}</span>
+              <span class="block text-[12.5px] text-[#6F7A74] truncate mt-0.5">${p.sub}</span>
             </button>
-            <div class="flex items-center gap-1.5 pt-1.5 border-t border-[#E5E7EB]/70">
-              <a href="${rv}" target="_blank" rel="noopener noreferrer" onclick="pickPlace('${p.name}')" class="flex-1 text-center py-1 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#FCD34D] text-[#B45309] text-[11.5px] font-semibold transition">로드뷰 ↗</a>
-              <a href="${earth}" target="_blank" rel="noopener noreferrer" onclick="pickPlace('${p.name}')" class="flex-1 text-center py-1 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#6EE7B7] text-[#047857] text-[11.5px] font-semibold transition">어스 ↗</a>
+            <div class="flex items-center gap-1.5 pt-2 border-t border-[#E8DFD3]">
+              <a href="${rv}" target="_blank" rel="noopener noreferrer" onclick="pickPlace('${p.name}')" class="flex-1 text-center py-1.5 rounded-xl bg-white border border-[#E8DFD3] hover:border-[#E6CE9A] text-[#8E621C] text-[12.5px] font-semibold transition">로드뷰 ↗</a>
+              <a href="${earth}" target="_blank" rel="noopener noreferrer" onclick="pickPlace('${p.name}')" class="flex-1 text-center py-1.5 rounded-xl bg-white border border-[#E8DFD3] hover:border-[#A7C7BC] text-[#2E5A4C] text-[12.5px] font-semibold transition">어스 ↗</a>
             </div>
           </div>
         `;
@@ -1130,20 +1200,20 @@
       const charB = document.getElementById('t2CharB').value.trim() || '오른쪽 인물';
 
       document.getElementById('t2Rows').innerHTML = t2Msgs.map((m, i) => `
-        <div class="p-3 rounded-xl bg-[#FCFBF7] border border-[#E5E7EB] space-y-2">
+        <div class="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E8DFD3] space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5">
-              <span class="text-[12px] font-bold text-[#6B7280]">대화 ${i + 1}</span>
-              <div class="inline-flex rounded-lg bg-white border border-[#E5E7EB] p-0.5 text-[12px]">
-                <button type="button" onclick="setT2Side(${i},'A')" class="px-2.5 py-1 rounded-md font-semibold transition ${m.side === 'A' ? 'bg-[#1F2937] text-white' : 'text-[#6B7280]'}">${esc(charA)}</button>
-                <button type="button" onclick="setT2Side(${i},'B')" class="px-2.5 py-1 rounded-md font-semibold transition ${m.side === 'B' ? 'bg-[#D97706] text-white' : 'text-[#6B7280]'}">${esc(charB)}</button>
+            <div class="flex items-center gap-2">
+              <span class="text-[13px] font-bold text-[#6F7A74]">대화 ${i + 1}</span>
+              <div class="inline-flex rounded-xl bg-white border border-[#E8DFD3] p-0.5 text-[13px]">
+                <button type="button" onclick="setT2Side(${i},'A')" class="px-3 py-1 rounded-lg font-semibold transition ${m.side === 'A' ? 'bg-[#1E2B25] text-white' : 'text-[#6F7A74]'}">${esc(charA)}</button>
+                <button type="button" onclick="setT2Side(${i},'B')" class="px-3 py-1 rounded-lg font-semibold transition ${m.side === 'B' ? 'bg-[#B85D3B] text-white' : 'text-[#6F7A74]'}">${esc(charB)}</button>
               </div>
             </div>
-            <button type="button" onclick="toggleT2Unread(${i})" class="px-3 py-1 rounded-full text-[12px] font-bold border transition ${m.unread ? 'bg-[#FEE500] border-[#F59E0B] text-[#78350F] shadow-2xs' : 'bg-white border-[#D1D5DB] text-[#6B7280] hover:bg-[#F9FAFB]'}">
+            <button type="button" onclick="toggleT2Unread(${i})" class="px-3.5 py-1 rounded-full text-[12.5px] font-bold border transition ${m.unread ? 'bg-[#FEE500] border-[#E0B900] text-[#5C3D00] shadow-2xs' : 'bg-white border-[#DDD2C3] text-[#6F7A74] hover:bg-[#F3EDE3]'}">
               1 안읽음
             </button>
           </div>
-          <input id="t2In${i}" type="text" value="${esc(m.text)}" oninput="t2Msgs[${i}].text=this.value; renderTab2Preview();" placeholder="대화 ${i + 1} 말풍선 대사 입력" class="field w-full px-3 py-2" />
+          <input id="t2In${i}" type="text" value="${esc(m.text)}" oninput="t2Msgs[${i}].text=this.value; renderTab2Preview();" placeholder="대화 ${i + 1} 말풍선 대사 입력" class="field w-full px-3.5 py-2" />
         </div>
       `).join('');
     }
@@ -1171,23 +1241,23 @@
       document.getElementById('t2PrevMeta').textContent = [book ? `📖 ${book}` : '', author].filter(Boolean).join(' · ');
 
       document.getElementById('t2PreviewBody').innerHTML = t2Msgs.map((m, i) => {
-        const txt = esc(m.text) || `<span class="text-[#9CA3AF]">대화 ${i + 1} 입력</span>`;
+        const txt = esc(m.text) || `<span class="text-[#8E9AA3]">대화 ${i + 1} 입력</span>`;
         if (m.side === 'A') {
           return `
             <div class="flex flex-col items-start max-w-[88%]">
-              <span class="text-[11.5px] font-semibold text-[#374151] mb-0.5">${esc(charA)}</span>
+              <span class="text-[12.5px] font-semibold text-[#3C4A54] mb-1">${esc(charA)}</span>
               <div class="flex items-end gap-1.5">
-                <div class="chat-left px-3.5 py-2 text-[14px] text-[#1F2937] break-keep">${txt}</div>
-                ${m.unread ? '<span class="text-[12px] font-extrabold text-[#D97706] leading-none pb-0.5">1</span>' : ''}
+                <div class="chat-left px-4 py-2.5 text-[15px] text-[#1E2B25]">${txt}</div>
+                ${m.unread ? '<span class="text-[13px] font-extrabold text-[#B85D3B] leading-none pb-0.5">1</span>' : ''}
               </div>
             </div>`;
         }
         return `
           <div class="flex flex-col items-end">
-            <span class="text-[11.5px] font-semibold text-[#374151] mb-0.5">${esc(charB)}</span>
+            <span class="text-[12.5px] font-semibold text-[#3C4A54] mb-1">${esc(charB)}</span>
             <div class="flex items-end justify-end gap-1.5 max-w-[88%]">
-              ${m.unread ? '<span class="text-[12px] font-extrabold text-[#D97706] leading-none pb-0.5">1</span>' : ''}
-              <div class="chat-right px-3.5 py-2 text-[14px] text-[#1F2937] break-keep">${txt}</div>
+              ${m.unread ? '<span class="text-[13px] font-extrabold text-[#B85D3B] leading-none pb-0.5">1</span>' : ''}
+              <div class="chat-right px-4 py-2.5 text-[15px] text-[#1E2B25]">${txt}</div>
             </div>
           </div>`;
       }).join('');
@@ -1240,19 +1310,19 @@
         if (m.side === 'A') {
           return `
             <div class="flex flex-col items-start max-w-[88%] animate-fade">
-              <span class="text-[13.5px] font-bold text-[#374151] mb-1">${esc(charA)}</span>
+              <span class="text-[14px] font-bold text-[#3C4A54] mb-1">${esc(charA)}</span>
               <div class="flex items-end gap-2">
-                <div class="chat-left px-4 py-3 text-[17px] sm:text-[21px] font-semibold text-[#1F2937] break-keep">${txt}</div>
-                ${m.unread ? '<span class="text-[15px] font-extrabold text-[#D97706] pb-1">1</span>' : ''}
+                <div class="chat-left px-5 py-3.5 text-[18px] sm:text-[22px] font-semibold text-[#1E2B25]">${txt}</div>
+                ${m.unread ? '<span class="text-[16px] font-extrabold text-[#B85D3B] pb-1">1</span>' : ''}
               </div>
             </div>`;
         }
         return `
           <div class="flex flex-col items-end animate-fade">
-            <span class="text-[13.5px] font-bold text-[#374151] mb-1">${esc(charB)}</span>
+            <span class="text-[14px] font-bold text-[#3C4A54] mb-1">${esc(charB)}</span>
             <div class="flex items-end gap-2 max-w-[88%]">
-              ${m.unread ? '<span class="text-[15px] font-extrabold text-[#D97706] pb-1">1</span>' : ''}
-              <div class="chat-right px-4 py-3 text-[17px] sm:text-[21px] font-semibold text-[#1F2937] break-keep">${txt}</div>
+              ${m.unread ? '<span class="text-[16px] font-extrabold text-[#B85D3B] pb-1">1</span>' : ''}
+              <div class="chat-right px-5 py-3.5 text-[18px] sm:text-[22px] font-semibold text-[#1E2B25]">${txt}</div>
             </div>
           </div>`;
       }).join('');
@@ -1266,22 +1336,22 @@
     function setT3Answer(ans) {
       t3Ans = ans;
       document.getElementById('t3BtnO').className = ans === 'O'
-        ? 'touch-btn rounded-xl border-2 border-[#059669] bg-[#ECFDF5] text-[#059669] text-[16px] font-bold transition'
-        : 'touch-btn rounded-xl border-2 border-[#D1D5DB] bg-white text-[#6B7280] text-[16px] font-bold transition';
+        ? 'touch-btn rounded-2xl border-2 border-[#2F6F4E] bg-[#E7F4EC] text-[#2F6F4E] text-[17px] font-bold transition'
+        : 'touch-btn rounded-2xl border-2 border-[#DDD2C3] bg-white text-[#6F7A74] text-[17px] font-bold transition';
       document.getElementById('t3BtnX').className = ans === 'X'
-        ? 'touch-btn rounded-xl border-2 border-[#DC2626] bg-[#FEF2F2] text-[#DC2626] text-[16px] font-bold transition'
-        : 'touch-btn rounded-xl border-2 border-[#D1D5DB] bg-white text-[#6B7280] text-[16px] font-bold transition';
+        ? 'touch-btn rounded-2xl border-2 border-[#B85D3B] bg-[#F9EAE3] text-[#B85D3B] text-[17px] font-bold transition'
+        : 'touch-btn rounded-2xl border-2 border-[#DDD2C3] bg-white text-[#6F7A74] text-[17px] font-bold transition';
       renderTab3Preview();
     }
 
     function setT3PreviewMode(hide) {
       t3HidePrev = hide;
       document.getElementById('t3PrevHideBtn').className = hide
-        ? 'px-2.5 py-1 rounded-md bg-white text-[#1F2937] font-semibold shadow-2xs transition'
-        : 'px-2.5 py-1 rounded-md text-[#6B7280] font-medium transition';
+        ? 'px-3 py-1 rounded-lg bg-white text-[#1E2B25] font-semibold shadow-2xs transition'
+        : 'px-3 py-1 rounded-lg text-[#6F7A74] font-medium transition';
       document.getElementById('t3PrevShowBtn').className = !hide
-        ? 'px-2.5 py-1 rounded-md bg-white text-[#1F2937] font-semibold shadow-2xs transition'
-        : 'px-2.5 py-1 rounded-md text-[#6B7280] font-medium transition';
+        ? 'px-3 py-1 rounded-lg bg-white text-[#1E2B25] font-semibold shadow-2xs transition'
+        : 'px-3 py-1 rounded-lg text-[#6F7A74] font-medium transition';
       renderTab3Preview();
     }
 
@@ -1297,10 +1367,10 @@
       document.getElementById('t3PrevQ').textContent = q;
       const ft = document.getElementById('t3PrevFooter');
       if (t3HidePrev) {
-        ft.className = 'rounded-xl bg-[#FFFBEB] border border-[#FCD34D] px-4 py-2.5 text-center text-[13.5px] font-bold text-[#B45309]';
+        ft.className = 'rounded-xl bg-[#FBF3E2] border border-[#E6CE9A] px-4 py-3 text-center text-[14.5px] font-bold text-[#8E621C]';
         ft.innerHTML = '❓ 정답은 무엇일까요? (증거 쪽수를 찾아보세요!)';
       } else {
-        ft.className = 'rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] px-4 py-2.5 text-center text-[13.5px] font-bold text-[#047857]';
+        ft.className = 'rounded-xl bg-[#E7F4EC] border border-[#9FD0B5] px-4 py-3 text-center text-[14.5px] font-bold text-[#2F6F4E]';
         ft.innerHTML = `정답: ${t3Ans === 'O' ? '⭕ O' : '❌ X'} · 증거: ${esc(page)}${note ? ` (${esc(note)})` : ''}`;
       }
     }
@@ -1383,15 +1453,15 @@
 
     function renderTab4Pills() {
       document.getElementById('t4GenrePills').innerHTML = GENRES.map((g) => `
-        <button type="button" onclick="t4Genre='${g.id}'; renderTab4Pills(); updateTab4Output();" class="px-3 py-1.5 rounded-full text-[12.5px] font-semibold border transition ${g.id === t4Genre ? 'bg-[#F5F3FF] border-[#A78BFA] text-[#6D28D9]' : 'bg-white border-[#E5E7EB] text-[#4B5563]'}">${g.label}</button>
+        <button type="button" onclick="t4Genre='${g.id}'; renderTab4Pills(); updateTab4Output();" class="px-3.5 py-2 rounded-full text-[13.5px] font-semibold border transition ${g.id === t4Genre ? 'bg-[#F3ECF5] border-[#CBB5D1] text-[#6B4E71]' : 'bg-white border-[#E8DFD3] text-[#4B5751] hover:bg-[#FAF7F2]'}">${g.label}</button>
       `).join('');
 
       document.getElementById('t4VocalPills').innerHTML = VOCALS.map((v) => `
-        <button type="button" onclick="t4Vocal='${v.id}'; renderTab4Pills(); updateTab4Output();" class="px-3 py-1.5 rounded-full text-[12.5px] font-semibold border transition ${v.id === t4Vocal ? 'bg-[#F5F3FF] border-[#A78BFA] text-[#6D28D9]' : 'bg-white border-[#E5E7EB] text-[#4B5563]'}">${v.label}</button>
+        <button type="button" onclick="t4Vocal='${v.id}'; renderTab4Pills(); updateTab4Output();" class="px-3.5 py-2 rounded-full text-[13.5px] font-semibold border transition ${v.id === t4Vocal ? 'bg-[#F3ECF5] border-[#CBB5D1] text-[#6B4E71]' : 'bg-white border-[#E8DFD3] text-[#4B5751] hover:bg-[#FAF7F2]'}">${v.label}</button>
       `).join('');
 
       document.getElementById('t4TempoPills').innerHTML = TEMPOS.map((t) => `
-        <button type="button" onclick="t4Tempo='${t.id}'; renderTab4Pills(); updateTab4Output();" class="px-3 py-1.5 rounded-full text-[12.5px] font-semibold border transition ${t.id === t4Tempo ? 'bg-[#F5F3FF] border-[#A78BFA] text-[#6D28D9]' : 'bg-white border-[#E5E7EB] text-[#4B5563]'}">${t.label}</button>
+        <button type="button" onclick="t4Tempo='${t.id}'; renderTab4Pills(); updateTab4Output();" class="px-3.5 py-2 rounded-full text-[13.5px] font-semibold border transition ${t.id === t4Tempo ? 'bg-[#F3ECF5] border-[#CBB5D1] text-[#6B4E71]' : 'bg-white border-[#E8DFD3] text-[#4B5751] hover:bg-[#FAF7F2]'}">${t.label}</button>
       `).join('');
     }
 
@@ -1429,7 +1499,7 @@
         <p>${esc(l2)}</p>
         <p>${esc(l3)}</p>
         <p>${esc(l4)}</p>
-        <p class="pt-2 mt-2 border-t border-[#EDE9FE] font-bold text-[#6D28D9]">♪ ${esc(ch)}</p>
+        <p class="pt-2.5 mt-2.5 border-t border-[#E6D9EA] font-editorial font-bold text-[#6B4E71]">♪ ${esc(ch)}</p>
       `;
 
       document.getElementById('t4StyleOut').textContent = `${g.tag}, ${v.tag}, ${t.tag}`;
@@ -1473,9 +1543,9 @@
       }
     });
 
-    /* ==================== PURE CANVAS 2D HIGH-DPI PNG EXPORTERS ==================== */
-    const F_TITLE = "'NanumSquareRound', 'Pretendard Variable', sans-serif";
-    const F_BODY = "'Pretendard Variable', 'Pretendard', 'Noto Sans KR', sans-serif";
+    /* ==================== PURE CANVAS 2D HIGH-DPI PNG EXPORTERS (1600x900) ==================== */
+    const F_TITLE = "'Gowun Batang', Georgia, serif";
+    const F_BODY = "'Pretendard', -apple-system, sans-serif";
 
     function rr(ctx, x, y, w, h, r, fill, stroke, lw = 2) {
       ctx.beginPath();
@@ -1523,17 +1593,17 @@
       const c = document.createElement('canvas');
       c.width = 1600; c.height = 900;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#FCFBF7';
+      ctx.fillStyle = '#FAF7F2';
       ctx.fillRect(0, 0, 1600, 900);
 
-      rr(ctx, 48, 36, 1504, 92, 20, accentBg, accentBorder, 2);
+      rr(ctx, 48, 36, 1504, 92, 22, accentBg, accentBorder, 2);
       ctx.fillStyle = accentInk;
       ctx.font = `700 34px ${F_TITLE}`;
       ctx.fillText(title, 80, 94);
 
-      ctx.fillStyle = '#6B7280';
+      ctx.fillStyle = '#6F7A74';
       ctx.font = `500 18px ${F_BODY}`;
-      ctx.fillText('10분 에듀테크 독서 활동실 · 종이책 25분 · 디지털 10분 · 마무리 대화 5분', 1005, 874);
+      ctx.fillText('10분 에듀테크 독서 활동실 · 종이책 25분 · 디지털 10분 · 마무리 대화 5분', 990, 874);
       return { c, ctx };
     }
 
@@ -1546,28 +1616,28 @@
     }
 
     async function exportTab1PNG() {
-      const { c, ctx } = await makeCanvas('🗺️ ① 로드뷰 책 속 탐방', '#F0F9FF', '#7DD3FC', '#0284C7');
+      const { c, ctx } = await makeCanvas('🗺️ ① 로드뷰 책 속 탐방', '#E6F0EC', '#A7C7BC', '#2E5A4C');
       const place = document.getElementById('t1Place').value.trim() || '-';
       const book = document.getElementById('t1Book').value.trim() || '-';
       const name = document.getElementById('t1Name').value.trim() || '-';
       const ref = document.getElementById('t1Reflection').value.trim() || '한 줄 소감';
 
       [['탐방 장소', place, 48, 520], ['책 제목', book, 588, 520], ['이름 / 번호', name, 1128, 424]].forEach(([k, v, x, w]) => {
-        rr(ctx, x, 152, w, 74, 16, '#FFFFFF', '#E5E7EB');
-        ctx.fillStyle = '#6B7280'; ctx.font = `500 17px ${F_BODY}`; ctx.fillText(k, x + 20, 180);
-        ctx.fillStyle = '#1F2937'; ctx.font = `700 22px ${F_BODY}`; ctx.fillText(v.slice(0, 24), x + 20, 210);
+        rr(ctx, x, 152, w, 76, 18, '#FFFFFF', '#E8DFD3');
+        ctx.fillStyle = '#6F7A74'; ctx.font = `500 17px ${F_BODY}`; ctx.fillText(k, x + 22, 181);
+        ctx.fillStyle = '#1E2B25'; ctx.font = `700 22px ${F_BODY}`; ctx.fillText(v.slice(0, 24), x + 22, 212);
       });
 
-      rr(ctx, 48, 248, 900, 586, 20, '#FFFFFF', '#E5E7EB');
-      rr(ctx, 972, 248, 580, 586, 20, '#FFFFFF', '#E5E7EB');
-      ctx.fillStyle = '#0284C7'; ctx.font = `700 24px ${F_TITLE}`; ctx.fillText('한 줄 소감', 1004, 298);
-      ctx.fillStyle = '#1F2937'; ctx.font = `500 26px ${F_BODY}`;
-      wrapKR(ctx, ref, 1004, 356, 516, 46, 9);
+      rr(ctx, 48, 250, 900, 584, 22, '#FFFFFF', '#E8DFD3');
+      rr(ctx, 972, 250, 580, 584, 22, '#FFFFFF', '#E8DFD3');
+      ctx.fillStyle = '#2E5A4C'; ctx.font = `700 24px ${F_TITLE}`; ctx.fillText('한 줄 소감', 1004, 302);
+      ctx.fillStyle = '#1E2B25'; ctx.font = `500 26px ${F_BODY}`;
+      wrapKR(ctx, ref, 1004, 360, 516, 46, 9);
 
       if (t1ImgData) {
         const img = new Image();
         img.onload = () => {
-          const bx = 72, by = 272, bw = 852, bh = 538;
+          const bx = 72, by = 274, bw = 852, bh = 536;
           const r = Math.min(bw / img.width, bh / img.height);
           const dw = img.width * r, dh = img.height * r;
           ctx.drawImage(img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
@@ -1576,43 +1646,43 @@
         img.onerror = () => downloadCanvas(c, '독서활동실_01_로드뷰탐방.png');
         img.src = t1ImgData;
       } else {
-        ctx.fillStyle = '#9CA3AF'; ctx.font = `500 22px ${F_BODY}`;
+        ctx.fillStyle = '#9EA7A2'; ctx.font = `500 22px ${F_BODY}`;
         ctx.fillText('장면 사진', 450, 550);
         downloadCanvas(c, '독서활동실_01_로드뷰탐방.png');
       }
     }
 
     async function exportTab2PNG() {
-      const { c, ctx } = await makeCanvas('💬 ② 책 속 인물 단톡방 4마디', '#FFFBEB', '#FCD34D', '#B45309');
+      const { c, ctx } = await makeCanvas('💬 ② 책 속 인물 단톡방 4마디', '#F9EAE3', '#E7B7A2', '#B85D3B');
       const book = document.getElementById('t2Book').value.trim() || '-';
       const room = document.getElementById('t2Room').value.trim() || '책 속 인물 단톡방';
       const charA = document.getElementById('t2CharA').value.trim() || '왼쪽 인물';
       const charB = document.getElementById('t2CharB').value.trim() || '오른쪽 인물';
       const author = document.getElementById('t2Author').value.trim() || '-';
 
-      rr(ctx, 48, 152, 420, 682, 20, '#FFFFFF', '#E5E7EB');
+      rr(ctx, 48, 152, 420, 682, 22, '#FFFFFF', '#E8DFD3');
       [['책 제목', book], ['단톡방 이름', room], ['등장인물', `${charA} · ${charB}`], ['작성자', author]].forEach(([k, v], i) => {
         const y = 204 + i * 150;
-        ctx.fillStyle = '#6B7280'; ctx.font = `500 18px ${F_BODY}`; ctx.fillText(k, 76, y);
-        rr(ctx, 76, y + 12, 364, 62, 12, '#FCFBF7', '#E5E7EB');
-        ctx.fillStyle = '#1F2937'; ctx.font = `700 22px ${F_BODY}`; ctx.fillText(v.slice(0, 18), 94, y + 50);
+        ctx.fillStyle = '#6F7A74'; ctx.font = `500 18px ${F_BODY}`; ctx.fillText(k, 76, y);
+        rr(ctx, 76, y + 12, 364, 62, 14, '#FAF7F2', '#E8DFD3');
+        ctx.fillStyle = '#1E2B25'; ctx.font = `700 22px ${F_BODY}`; ctx.fillText(v.slice(0, 18), 94, y + 50);
       });
 
-      rr(ctx, 492, 152, 1060, 682, 20, '#E8F1F8', '#CBD5E1');
+      rr(ctx, 492, 152, 1060, 682, 22, '#DCE6EE', '#C9D6E2');
       t2Msgs.forEach((m, i) => {
         const y = 196 + i * 152;
         if (m.side === 'A') {
-          ctx.fillStyle = '#374151'; ctx.font = `700 18px ${F_BODY}`; ctx.fillText(charA, 532, y);
-          rr(ctx, 532, y + 10, 700, 96, 16, '#FFFFFF', '#E5E7EB');
-          if (m.unread) { ctx.fillStyle = '#D97706'; ctx.font = `700 22px ${F_BODY}`; ctx.fillText('1', 1246, y + 98); }
-          ctx.fillStyle = '#1F2937'; ctx.font = `500 22px ${F_BODY}`;
+          ctx.fillStyle = '#3C4A54'; ctx.font = `700 18px ${F_BODY}`; ctx.fillText(charA, 532, y);
+          rr(ctx, 532, y + 10, 700, 96, 18, '#FFFFFF', '#D9E2EA');
+          if (m.unread) { ctx.fillStyle = '#B85D3B'; ctx.font = `700 22px ${F_BODY}`; ctx.fillText('1', 1246, y + 98); }
+          ctx.fillStyle = '#1E2B25'; ctx.font = `500 22px ${F_BODY}`;
           wrapKR(ctx, m.text, 556, y + 48, 650, 32, 2);
         } else {
-          ctx.fillStyle = '#374151'; ctx.font = `700 18px ${F_BODY}`;
+          ctx.fillStyle = '#3C4A54'; ctx.font = `700 18px ${F_BODY}`;
           ctx.fillText(charB, 1512 - ctx.measureText(charB).width, y);
-          rr(ctx, 812, y + 10, 700, 96, 16, '#FEE500', '#FACC15');
-          if (m.unread) { ctx.fillStyle = '#D97706'; ctx.font = `700 22px ${F_BODY}`; ctx.fillText('1', 784, y + 98); }
-          ctx.fillStyle = '#1F2937'; ctx.font = `500 22px ${F_BODY}`;
+          rr(ctx, 812, y + 10, 700, 96, 18, '#FEE500', '#F2D100');
+          if (m.unread) { ctx.fillStyle = '#B85D3B'; ctx.font = `700 22px ${F_BODY}`; ctx.fillText('1', 784, y + 98); }
+          ctx.fillStyle = '#1E2B25'; ctx.font = `500 22px ${F_BODY}`;
           wrapKR(ctx, m.text, 836, y + 48, 650, 32, 2);
         }
       });
@@ -1621,41 +1691,41 @@
 
     async function exportTab3PNG(hideAnswer) {
       const title = hideAnswer ? '⭕ ③ 내가 출제자! 책 퀴즈쇼 (문제 카드)' : '⭕ ③ 내가 출제자! 책 퀴즈쇼 (정답 포함)';
-      const { c, ctx } = await makeCanvas(title, '#ECFDF5', '#6EE7B7', '#047857');
+      const { c, ctx } = await makeCanvas(title, '#E7F4EC', '#9FD0B5', '#2F6F4E');
       const book = document.getElementById('t3Book').value.trim() || '-';
       const author = document.getElementById('t3Author').value.trim() || '출제자';
       const q = document.getElementById('t3Question').value.trim() || 'OX 퀴즈 문제';
       const page = document.getElementById('t3Page').value.trim() || '-';
       const note = document.getElementById('t3Note').value.trim();
 
-      rr(ctx, 48, 152, 740, 72, 16, '#FFFFFF', '#E5E7EB');
-      ctx.fillStyle = '#6B7280'; ctx.font = `500 17px ${F_BODY}`; ctx.fillText('책 제목', 72, 180);
-      ctx.fillStyle = '#1F2937'; ctx.font = `700 22px ${F_BODY}`; ctx.fillText(book, 72, 210);
+      rr(ctx, 48, 152, 740, 74, 18, '#FFFFFF', '#E8DFD3');
+      ctx.fillStyle = '#6F7A74'; ctx.font = `500 17px ${F_BODY}`; ctx.fillText('책 제목', 74, 181);
+      ctx.fillStyle = '#1E2B25'; ctx.font = `700 22px ${F_BODY}`; ctx.fillText(book, 74, 211);
 
-      rr(ctx, 812, 152, 740, 72, 16, '#FFFFFF', '#E5E7EB');
-      ctx.fillStyle = '#6B7280'; ctx.font = `500 17px ${F_BODY}`; ctx.fillText('출제자', 836, 180);
-      ctx.fillStyle = '#1F2937'; ctx.font = `700 22px ${F_BODY}`; ctx.fillText(author, 836, 210);
+      rr(ctx, 812, 152, 740, 74, 18, '#FFFFFF', '#E8DFD3');
+      ctx.fillStyle = '#6F7A74'; ctx.font = `500 17px ${F_BODY}`; ctx.fillText('출제자', 838, 181);
+      ctx.fillStyle = '#1E2B25'; ctx.font = `700 22px ${F_BODY}`; ctx.fillText(author, 838, 211);
 
-      rr(ctx, 48, 248, 1504, 376, 20, '#FFFFFF', '#E5E7EB');
-      ctx.fillStyle = '#047857'; ctx.font = `700 22px ${F_TITLE}`; ctx.fillText('OX 문제', 84, 296);
-      ctx.fillStyle = '#1F2937'; ctx.font = `700 38px ${F_TITLE}`;
-      wrapKR(ctx, q, 84, 372, 1430, 56, 4);
+      rr(ctx, 48, 250, 1504, 374, 22, '#FFFFFF', '#E8DFD3');
+      ctx.fillStyle = '#2F6F4E'; ctx.font = `700 22px ${F_TITLE}`; ctx.fillText('OX 문제', 84, 298);
+      ctx.fillStyle = '#1E2B25'; ctx.font = `700 38px ${F_TITLE}`;
+      wrapKR(ctx, q, 84, 374, 1430, 56, 4);
 
       if (hideAnswer) {
-        rr(ctx, 48, 650, 1504, 184, 20, '#FFFBEB', '#FCD34D', 2.5);
-        ctx.fillStyle = '#B45309'; ctx.font = `700 34px ${F_TITLE}`;
+        rr(ctx, 48, 650, 1504, 184, 22, '#FBF3E2', '#E6CE9A', 2.5);
+        ctx.fillStyle = '#8E621C'; ctx.font = `700 34px ${F_TITLE}`;
         const msg = '❓ 정답은 무엇일까요? (증거 책 쪽수를 찾아보세요!)';
         ctx.fillText(msg, (1600 - ctx.measureText(msg).width) / 2, 754);
         downloadCanvas(c, '독서활동실_03_퀴즈문제_정답숨김.png');
       } else {
-        rr(ctx, 48, 650, 360, 184, 20, '#ECFDF5', '#6EE7B7', 2.5);
-        ctx.fillStyle = '#047857'; ctx.font = `600 19px ${F_BODY}`; ctx.fillText('정답', 84, 692);
-        ctx.fillStyle = t3Ans === 'O' ? '#059669' : '#DC2626';
+        rr(ctx, 48, 650, 360, 184, 22, '#E7F4EC', '#9FD0B5', 2.5);
+        ctx.fillStyle = '#2F6F4E'; ctx.font = `600 19px ${F_BODY}`; ctx.fillText('정답', 84, 692);
+        ctx.fillStyle = t3Ans === 'O' ? '#2F6F4E' : '#B85D3B';
         ctx.font = `700 64px ${F_TITLE}`; ctx.fillText(t3Ans === 'O' ? '⭕ O' : '❌ X', 84, 788);
 
-        rr(ctx, 432, 650, 1120, 184, 20, '#FFFFFF', '#E5E7EB');
-        ctx.fillStyle = '#6B7280'; ctx.font = `600 19px ${F_BODY}`; ctx.fillText('증거 책 쪽수 및 해설', 468, 692);
-        ctx.fillStyle = '#1F2937'; ctx.font = `700 28px ${F_BODY}`;
+        rr(ctx, 432, 650, 1120, 184, 22, '#FFFFFF', '#E8DFD3');
+        ctx.fillStyle = '#6F7A74'; ctx.font = `600 19px ${F_BODY}`; ctx.fillText('증거 책 쪽수 및 해설', 468, 692);
+        ctx.fillStyle = '#1E2B25'; ctx.font = `700 28px ${F_BODY}`;
         wrapKR(ctx, note ? `${page} — ${note}` : page, 468, 748, 1050, 40, 2);
         downloadCanvas(c, '독서활동실_03_퀴즈전체_정답포함.png');
       }
@@ -1666,10 +1736,10 @@
       const cls = document.getElementById('t4Class').value.trim() || '우리 반';
       const g = GENRES.find((x) => x.id === t4Genre) || GENRES[0];
       const v = VOCALS.find((x) => x.id === t4Vocal) || VOCALS[0];
-      const { c, ctx } = await makeCanvas(`🎵 《${book}》 주제가 — ${cls}`, '#F5F3FF', '#C4B5FD', '#6D28D9');
+      const { c, ctx } = await makeCanvas(`🎵 《${book}》 주제가 — ${cls}`, '#F3ECF5', '#CBB5D1', '#6B4E71');
 
-      rr(ctx, 48, 152, 1504, 58, 14, '#FFFFFF', '#E5E7EB');
-      ctx.fillStyle = '#6B7280'; ctx.font = `600 19px ${F_BODY}`;
+      rr(ctx, 48, 152, 1504, 58, 16, '#FFFFFF', '#E8DFD3');
+      ctx.fillStyle = '#6F7A74'; ctx.font = `600 19px ${F_BODY}`;
       ctx.fillText(`장르: ${g.label}   |   보컬: ${v.label}`, 76, 188);
 
       const rows = [
@@ -1682,10 +1752,10 @@
 
       rows.forEach(([k, v], i) => {
         const y = 230 + i * 120;
-        rr(ctx, 48, y, 1504, 104, 16, i === 4 ? '#F5F3FF' : '#FFFFFF', i === 4 ? '#C4B5FD' : '#E5E7EB');
-        ctx.fillStyle = i === 4 ? '#6D28D9' : '#6B7280';
+        rr(ctx, 48, y, 1504, 104, 18, i === 4 ? '#F3ECF5' : '#FFFFFF', i === 4 ? '#CBB5D1' : '#E8DFD3');
+        ctx.fillStyle = i === 4 ? '#6B4E71' : '#6F7A74';
         ctx.font = `700 18px ${F_BODY}`; ctx.fillText(k, 76, y + 36);
-        ctx.fillStyle = '#1F2937'; ctx.font = `700 26px ${F_TITLE}`;
+        ctx.fillStyle = '#1E2B25'; ctx.font = `700 26px ${F_TITLE}`;
         wrapKR(ctx, v, 76, y + 76, 1440, 34, 1);
       });
       downloadCanvas(c, `독서활동실_04_가사포스터_${book}.png`);
