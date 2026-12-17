@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>희망 책방 · 10분 에듀테크 독서 활동실</title>
+
+  <!-- 희망 책방 미니멀 SVG 파비콘 -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23FAF7F0' stroke='%23E6DFD3' stroke-width='2'/%3E%3Cpath d='M9 32C9 26.5 15.5 24.5 24 28C32.5 24.5 39 26.5 39 32V36C32.5 33 27.5 34 24 36.5C20.5 34 15.5 33 9 36V32Z' fill='%23FFFFFF' stroke='%232A2520' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M24 28V36.5' stroke='%232A2520' stroke-width='1.6'/%3E%3Cpath d='M24 27V19' stroke='%232D5A4C' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M24 22C19.5 20.5 18.8 16 22.8 16C24.2 16.4 24.3 19.6 24 22Z' fill='%232D5A4C'/%3E%3Cpath d='M24 23C28.5 21.5 29.2 17 25.2 17C23.8 17.4 23.7 20.6 24 23Z' fill='%235B8C7B'/%3E%3Cpath d='M24 7.5L25.4 10.9L29 11.3L26.3 13.7L27.1 17.2L24 15.3L20.9 17.2L21.7 13.7L19 11.3L22.6 10.9L24 7.5Z' fill='%23D4962A'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Pretendard (Clean Korean UI & Body) + Gowun Batang (Literary Editorial Headings) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-paper: #FAF7F0;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F4EFE6;
+      --border-hairline: #E6DFD3;
+      --ink-primary: #2A2520;
+      --ink-secondary: #6D645B;
+      --accent-sage: #2D5A4C;
+      --accent-sage-soft: #EBF2EF;
+      --accent-terracotta: #C4653B;
+      --accent-terracotta-soft: #F9EFEA;
+      --accent-ochre: #D4962A;
+      --accent-ochre-soft: #FBF4E4;
+      --accent-slate: #3B5F75;
+      --accent-slate-soft: #EDF3F6;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      /* Ultra-subtle warm linen paper grain */
+      background-image:
+        radial-gradient(rgba(109, 100, 91, 0.055) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(250, 247, 240, 0) 240px);
+      background-size: 24px 24px, 100% 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-kr {
+      font-family: 'Gowun Batang', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Editorial surface card */
+    .editorial-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(42, 37, 32, 0.03);
+    }
+
+    /* Refined input focus */
+    .editorial-input {
+      background-color: #FCFBF8;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .editorial-input:focus {
+      background-color: #FFFFFF;
+      border-color: var(--accent-sage);
+      box-shadow: 0 0 0 3px rgba(45, 90, 76, 0.08);
+      outline: none;
+    }
+
+    /* Book-index tab button */
+    .index-tab {
+      position: relative;
+      background-color: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      transition: all 0.2s ease;
+    }
+    .index-tab:hover {
+      background-color: #FFFFFF;
+      border-color: #D2C8B8;
+    }
+    .index-tab.is-active {
+      background-color: #FFFFFF;
+      border-color: var(--accent-sage);
+      box-shadow: 0 4px 14px rgba(45, 90, 76, 0.08);
+    }
+    .index-tab.is-active::after {
+      content: '';
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: -1px;
+      height: 2.5px;
+      background-color: var(--accent-sage);
+      border-radius: 999px;
+    }
+
+    /* Messenger speech bubbles (Tab 2) */
+    .chat-bubble-left {
+      background-color: #FFFFFF;
+      border: 1px solid #D3DEE6;
+      border-radius: 16px;
+      border-top-left-radius: 4px;
+    }
+    .chat-bubble-right {
+      background-color: #FCECA8;
+      border: 1px solid #EBD67D;
+      border-radius: 16px;
+      border-top-right-radius: 4px;
+    }
+
+    /* Subtle fade-in & sparkle */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.24s ease-out forwards;
+    }
+
+    @keyframes gentleSparkle {
+      0% { transform: translateY(0) scale(0.75); opacity: 0.95; }
+      100% { transform: translateY(-64px) scale(1.15); opacity: 0; }
+    }
+    .sparkle-item {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: gentleSparkle 0.95s ease-out forwards;
+    }
+
+    /* Clean scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #D8CFC0; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #BFB4A2; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#EBF2EF] selection:text-[#2D5A4C]">
+
+  <!-- ==================== HEADER & TOP UTILITY BAR ==================== -->
+  <header class="sticky top-0 z-30 bg-[#FAF7F0]/92 backdrop-blur-md border-b border-[#E6DFD3]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Emblem & Literary Title -->
+        <div class="flex items-center gap-3">
+          <svg width="38" height="38" viewBox="0 0 48 48" fill="none" class="shrink-0" aria-label="희망 책방 엠블럼">
+            <rect x="1" y="1" width="46" height="46" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+            <!-- Open Book -->
+            <path d="M9.5 32C9.5 26.8 15.8 24.8 24 28.2C32.2 24.8 38.5 26.8 38.5 32V36C32.2 33.2 27.4 34 24 36.5C20.6 34 15.8 33.2 9.5 36V32Z" fill="#FAF7F0" stroke="#2A2520" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M24 28.2V36.5" stroke="#2A2520" stroke-width="1.4"/>
+            <!-- Sage Sprout -->
+            <path d="M24 27.2V19.5" stroke="#2D5A4C" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M24 22.4C19.6 21 19 16.4 22.8 16.4C24.2 16.8 24.3 19.8 24 22.4Z" fill="#2D5A4C"/>
+            <path d="M24 23.4C28.4 22 29 17.4 25.2 17.4C23.8 17.8 23.7 20.8 24 23.4Z" fill="#5B8C7B"/>
+            <!-- Warm Golden Star -->
+            <path d="M24 7.5L25.4 10.9L29 11.3L26.3 13.7L27.1 17.2L24 15.3L20.9 17.2L21.7 13.7L19 11.3L22.6 10.9L24 7.5Z" fill="#D4962A"/>
+          </svg>
+          <div>
+            <div class="flex items-baseline gap-2">
+              <span class="font-serif-kr text-xl sm:text-2xl font-bold text-[#2A2520] leading-none">희망 책방</span>
+              <span class="hidden sm:inline-block text-xs font-medium text-[#6D645B] border-l border-[#D8CFC0] pl-2">10분 에듀테크 독서 활동실</span>
+            </div>
+            <p class="text-[11px] text-[#6D645B] sm:hidden mt-0.5">10분 에듀테크 독서 활동실</p>
+          </div>
+        </div>
+
+        <!-- Right Utility Controls: Timer + Rules + Toolbox Dropdown -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Classroom Timer Pill -->
+          <div class="flex items-center gap-1.5 bg-white border border-[#E6DFD3] rounded-full px-3 py-1.5 shadow-[0_1px_4px_rgba(42,37,32,0.04)]">
+            <span id="timerDisplay" class="font-mono text-sm sm:text-base font-bold tabular-nums text-[#2A2520] px-1">10:00</span>
+            <div class="hidden md:flex items-center gap-1 border-l border-[#EFE9DE] pl-1.5">
+              <button type="button" onclick="setTimer(300)" class="px-2 py-0.5 rounded-full text-xs font-medium text-[#6D645B] hover:bg-[#F4EFE6] hover:text-[#2A2520] transition">5분</button>
+              <button type="button" onclick="setTimer(600)" class="px-2 py-0.5 rounded-full text-xs font-medium text-[#6D645B] hover:bg-[#F4EFE6] hover:text-[#2A2520] transition">10분</button>
+              <button type="button" onclick="addOneMinute()" class="px-2 py-0.5 rounded-full text-xs font-medium text-[#2D5A4C] hover:bg-[#EBF2EF] transition">+1분</button>
+            </div>
+            <div class="flex items-center gap-1 border-l border-[#EFE9DE] pl-1.5">
+              <button type="button" id="timerToggleBtn" onclick="toggleTimer()" class="px-2.5 py-1 rounded-full bg-[#2D5A4C] hover:bg-[#23483D] text-white text-xs font-semibold transition">시작</button>
+              <button type="button" onclick="resetTimer()" class="w-6 h-6 rounded-full text-[#6D645B] hover:bg-[#F4EFE6] text-xs font-semibold transition flex items-center justify-center" title="타이머 초기화">↺</button>
+              <button type="button" onclick="showEyesOverlay()" class="px-2 py-1 rounded-full text-xs font-medium text-[#C4653B] hover:bg-[#F9EFEA] transition" title="화면 덮고 선생님 눈">화면 덮기</button>
+            </div>
+          </div>
+
+          <!-- Classroom Agreements Button -->
+          <button type="button" onclick="openRulesModal()" class="px-3.5 py-2 rounded-full bg-white hover:bg-[#F4EFE6] border border-[#E6DFD3] text-[#2A2520] text-xs sm:text-sm font-medium transition">
+            수업 약속
+          </button>
+
+          <!-- Toolbox Dropdown -->
+          <div class="relative" id="toolboxWrapper">
+            <button type="button" id="toolboxBtn" onclick="toggleToolbox()" class="px-3.5 py-2 rounded-full bg-white hover:bg-[#F4EFE6] border border-[#E6DFD3] text-[#2A2520] text-xs sm:text-sm font-medium transition flex items-center gap-1">
+              <span>도구함</span>
+              <span class="text-[10px] text-[#6D645B]">▾</span>
+            </button>
+            <div id="toolboxMenu" class="hidden absolute right-0 mt-2 w-48 bg-white border border-[#E6DFD3] rounded-2xl shadow-lg py-1.5 z-40 animate-fade-up">
+              <div class="px-3.5 py-1.5 text-[11px] font-semibold text-[#6D645B] border-b border-[#F4EFE6]">수업 연계 도구 바로가기</div>
+              <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3.5 py-2 text-sm text-[#2A2520] hover:bg-[#FAF7F0] transition"><span>캔바 (Canva)</span><span class="text-xs text-[#6D645B]">↗</span></a>
+              <a href="https://suno.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3.5 py-2 text-sm text-[#2A2520] hover:bg-[#FAF7F0] transition"><span>수노 AI (Suno)</span><span class="text-xs text-[#6D645B]">↗</span></a>
+              <a href="https://map.kakao.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3.5 py-2 text-sm text-[#2A2520] hover:bg-[#FAF7F0] transition"><span>카카오맵</span><span class="text-xs text-[#6D645B]">↗</span></a>
+              <a href="https://earth.google.com/web/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3.5 py-2 text-sm text-[#2A2520] hover:bg-[#FAF7F0] transition"><span>구글 어스</span><span class="text-xs text-[#6D645B]">↗</span></a>
+              <a href="https://www.tkbell.co.kr/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3.5 py-2 text-sm text-[#2A2520] hover:bg-[#FAF7F0] transition"><span>띵커벨</span><span class="text-xs text-[#6D645B]">↗</span></a>
+              <a href="https://padlet.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3.5 py-2 text-sm text-[#2A2520] hover:bg-[#FAF7F0] transition"><span>패들렛</span><span class="text-xs text-[#6D645B]">↗</span></a>
+              <a href="https://read365.edunet.net/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3.5 py-2 text-sm text-[#2A2520] hover:bg-[#FAF7F0] transition"><span>독서로 (read365)</span><span class="text-xs text-[#6D645B]">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Timer Quick Presets -->
+      <div class="flex md:hidden items-center gap-1.5 mt-2 pt-2 border-t border-[#EFE9DE]">
+        <span class="text-[11px] text-[#6D645B] mr-1">타이머:</span>
+        <button type="button" onclick="setTimer(300)" class="px-2.5 py-0.5 rounded-full bg-white border border-[#E6DFD3] text-xs text-[#2A2520]">5분</button>
+        <button type="button" onclick="setTimer(600)" class="px-2.5 py-0.5 rounded-full bg-white border border-[#E6DFD3] text-xs text-[#2A2520]">10분</button>
+        <button type="button" onclick="addOneMinute()" class="px-2.5 py-0.5 rounded-full bg-[#EBF2EF] text-xs font-medium text-[#2D5A4C]">+1분</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 4 REFINED BOOK-INDEX TABS ==================== -->
+  <nav class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-2" aria-label="에듀테크 독서 활동 선택">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+      <button type="button" id="tabBtn1" onclick="switchTab(1)" class="index-tab is-active px-4 py-3 text-left">
+        <span class="block text-[11px] font-semibold tracking-wider text-[#3B5F75] mb-0.5">01 · 읽기 전·중</span>
+        <span class="font-serif-kr text-sm sm:text-base font-bold text-[#2A2520] block truncate">로드뷰 5분 탐방</span>
+      </button>
+      <button type="button" id="tabBtn2" onclick="switchTab(2)" class="index-tab px-4 py-3 text-left">
+        <span class="block text-[11px] font-semibold tracking-wider text-[#C4653B] mb-0.5">02 · 읽은 직후</span>
+        <span class="font-serif-kr text-sm sm:text-base font-bold text-[#2A2520] block truncate">인물 단톡방 4마디</span>
+      </button>
+      <button type="button" id="tabBtn3" onclick="switchTab(3)" class="index-tab px-4 py-3 text-left">
+        <span class="block text-[11px] font-semibold tracking-wider text-[#2D5A4C] mb-0.5">03 · 깊이 다시 읽기</span>
+        <span class="font-serif-kr text-sm sm:text-base font-bold text-[#2A2520] block truncate">내가 출제자! 퀴즈쇼</span>
+      </button>
+      <button type="button" id="tabBtn4" onclick="switchTab(4)" class="index-tab px-4 py-3 text-left">
+        <span class="block text-[11px] font-semibold tracking-wider text-[#D4962A] mb-0.5">04 · 감상·AI 활용</span>
+        <span class="font-serif-kr text-sm sm:text-base font-bold text-[#2A2520] block truncate">우리 반 책 주제가(OST)</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 flex-1">
+
+    <!-- ============================================================ -->
+    <!-- TAB 01: 로드뷰 5분 책 속 탐방                                  -->
+    <!-- ============================================================ -->
+    <section id="page1" class="activity-page space-y-5 animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-1">
+        <div>
+          <h1 class="font-serif-kr text-2xl sm:text-3xl font-bold text-[#2A2520]">01. 로드뷰 5분 책 속 탐방</h1>
+          <p class="text-sm text-[#6D645B] mt-1">책 속 장소를 카카오맵 로드뷰와 구글 어스로 먼저 걸어 보고, 주인공 눈높이 장면과 한 줄 소감을 남겨요.</p>
+        </div>
+        <span class="text-xs font-medium text-[#3B5F75] bg-[#EDF3F6] px-3 py-1 rounded-full self-start sm:self-auto">로그인 0초 · 종이책 읽기 전 5분</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: 12 Curated Landmarks & Direct Search -->
+        <div class="lg:col-span-6 editorial-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-serif-kr text-lg font-bold text-[#2A2520]">탐방 장소 고르기</h2>
+            <div class="flex flex-wrap gap-1">
+              <button type="button" onclick="filterLandmarks('all')" id="cat_all" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#2A2520] text-white transition">전체</button>
+              <button type="button" onclick="filterLandmarks('social')" id="cat_social" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#F4EFE6] text-[#6D645B] hover:text-[#2A2520] transition">사회·역사</button>
+              <button type="button" onclick="filterLandmarks('science')" id="cat_science" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#F4EFE6] text-[#6D645B] hover:text-[#2A2520] transition">과학·생태</button>
+              <button type="button" onclick="filterLandmarks('world')" id="cat_world" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#F4EFE6] text-[#6D645B] hover:text-[#2A2520] transition">세계</button>
+            </div>
+          </div>
+
+          <!-- Direct Search -->
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="customPlaceInput" type="text" oninput="updateCustomSearchLinks(this.value)" placeholder="책 속 장소 직접 검색... (예: 불국사, 한라산)" class="editorial-input flex-1 px-3.5 py-2 text-sm text-[#2A2520]" />
+            <div class="flex gap-1.5 shrink-0">
+              <a id="customKakaoLink" href="https://map.kakao.com/link/search/%EB%B6%88%EA%B5%AD%EC%82%AC" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-[#FBF4E4] hover:bg-[#F5E7C6] text-[#7A5411] text-xs font-semibold transition flex items-center">카카오맵 ↗</a>
+              <a id="customEarthLink" href="https://earth.google.com/web/search/%EB%B6%88%EA%B5%AD%EC%82%AC" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-[#EBF2EF] hover:bg-[#DCE9E3] text-[#2D5A4C] text-xs font-semibold transition flex items-center">구글 어스 ↗</a>
+            </div>
+          </div>
+
+          <!-- 12 Landmarks Compact List -->
+          <div id="landmarksGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Right: Exploration Recording Card -->
+        <div class="lg:col-span-6 editorial-card p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#F4EFE6] pb-3">
+            <h2 class="font-serif-kr text-lg font-bold text-[#2A2520]">탐방 기록 카드</h2>
+            <span class="text-xs text-[#6D645B]">캡처 후 Ctrl+V 바로 붙여넣기</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-[#6D645B] mb-1">번호·이름</label>
+              <input id="p1Name" type="text" oninput="saveDraft()" placeholder="예: 5번 김하늘" class="editorial-input w-full px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#6D645B] mb-1">책 제목</label>
+              <input id="p1Book" type="text" oninput="saveDraft()" placeholder="예: 정조의 꿈, 화성" class="editorial-input w-full px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#6D645B] mb-1">탐방한 장소</label>
+              <input id="p1Place" type="text" oninput="saveDraft()" placeholder="장소 선택 또는 입력" class="editorial-input w-full px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <!-- Screenshot Dropzone -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold text-[#6D645B]">주인공 눈높이 로드뷰 캡처</label>
+              <div class="flex gap-2">
+                <button type="button" onclick="document.getElementById('p1FileInput').click()" class="text-xs font-medium text-[#3B5F75] hover:underline">파일 선택</button>
+                <button type="button" onclick="clearRoadviewImage()" class="text-xs font-medium text-[#6D645B] hover:text-[#C4653B]">지우기</button>
+              </div>
+            </div>
+            <div id="p1Dropzone" onclick="document.getElementById('p1FileInput').click()" class="relative min-h-[210px] rounded-2xl border border-dashed border-[#CFC6B8] hover:border-[#2D5A4C] bg-[#FAF7F0] flex flex-col items-center justify-center p-4 cursor-pointer transition overflow-hidden">
+              <input id="p1FileInput" type="file" accept="image/*" class="hidden" onchange="handleRoadviewFile(this.files[0])" />
+              <div id="p1Placeholder" class="text-center space-y-1.5 pointer-events-none">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" class="mx-auto text-[#6D645B]"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10" r="1.5" fill="currentColor"/><path d="M5 17L10 12L14 16L17 13L19 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <p class="text-sm font-medium text-[#2A2520]">클릭하거나 사진을 끌어다 놓으세요</p>
+                <p class="text-xs text-[#6D645B]">로드뷰 화면 캡처 후 <kbd class="px-1.5 py-0.5 rounded bg-white border border-[#E6DFD3] text-[11px] font-semibold">Ctrl+V</kbd> 붙여넣기 지원</p>
+              </div>
+              <img id="p1PreviewImg" alt="로드뷰 캡처 미리보기" class="hidden w-full max-h-[260px] object-contain rounded-xl" />
+            </div>
+          </div>
+
+          <!-- Reflection Textarea -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold text-[#6D645B]">내가 여기 서 있다면? (한 줄 소감)</label>
+              <span id="p1CharCount" class="text-[11px] text-[#6D645B]">0자</span>
+            </div>
+            <textarea id="p1Reflection" rows="3" oninput="document.getElementById('p1CharCount').textContent=this.value.length+'자'; saveDraft();" placeholder="예: 성벽 위에서 내려다보니 생각보다 훨씬 높고 넓었어요. 주인공이 여기서 느꼈을 두근거림이 전해지는 것 같아요." class="editorial-input w-full px-3.5 py-2.5 text-sm leading-relaxed resize-none"></textarea>
+          </div>
+
+          <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-[#F4EFE6]">
+            <button type="button" onclick="copyRoadviewText()" class="px-4 py-2.5 rounded-xl bg-[#F4EFE6] hover:bg-[#EAE3D6] text-[#2A2520] text-sm font-medium transition">텍스트 복사</button>
+            <button type="button" onclick="exportRoadviewPNG()" class="px-5 py-2.5 rounded-xl bg-[#2D5A4C] hover:bg-[#23483D] text-white text-sm font-semibold transition">16:9 활동지 PNG 저장</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 02: 책 속 인물 단톡방 4마디                                -->
+    <!-- ============================================================ -->
+    <section id="page2" class="activity-page hidden space-y-5 animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-1">
+        <div>
+          <h1 class="font-serif-kr text-2xl sm:text-3xl font-bold text-[#2A2520]">02. 책 속 인물 단톡방 4마디</h1>
+          <p class="text-sm text-[#6D645B] mt-1">오늘 읽은 사건이 끝난 날 밤 10시, 책 속 두 인물이 주고받았을 속마음을 말풍선 4칸에 담아 보아요.</p>
+        </div>
+        <span class="text-xs font-medium text-[#C4653B] bg-[#F9EFEA] px-3 py-1 rounded-full self-start sm:self-auto">읽은 직후 10분 · 역할극 발표 지원</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: Settings Panel -->
+        <div class="lg:col-span-5 editorial-card p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#F4EFE6] pb-3">
+            <h2 class="font-serif-kr text-lg font-bold text-[#2A2520]">대화 설정</h2>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="loadChatExample()" class="px-3 py-1.5 rounded-lg bg-[#FBF4E4] hover:bg-[#F5E7C6] text-[#7A5411] text-xs font-semibold transition">흥부와 놀부 예시</button>
+              <button type="button" onclick="resetChat()" class="px-2.5 py-1.5 rounded-lg bg-[#F4EFE6] hover:bg-[#EAE3D6] text-[#6D645B] text-xs font-medium transition">비우기</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-[#6D645B] mb-1">번호·이름</label>
+              <input id="p2Name" type="text" oninput="saveDraft()" placeholder="예: 12번 이서연" class="editorial-input w-full px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#6D645B] mb-1">책 제목</label>
+              <input id="p2Book" type="text" oninput="saveDraft()" placeholder="예: 흥부와 놀부" class="editorial-input w-full px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <!-- Character 1 -->
+          <div class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#E6DFD3] space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-semibold text-[#2A2520]">인물 ① (왼쪽 말풍선)</label>
+              <input id="p2Char1" type="text" value="놀부" oninput="updateChatUI(); saveDraft();" class="editorial-input w-32 px-2.5 py-1 text-sm font-semibold text-right" />
+            </div>
+            <div id="avatarPicker1" class="grid grid-cols-4 gap-2"></div>
+          </div>
+
+          <!-- Character 2 -->
+          <div class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#E6DFD3] space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-semibold text-[#2A2520]">인물 ② (오른쪽 말풍선)</label>
+              <input id="p2Char2" type="text" value="흥부" oninput="updateChatUI(); saveDraft();" class="editorial-input w-32 px-2.5 py-1 text-sm font-semibold text-right" />
+            </div>
+            <div id="avatarPicker2" class="grid grid-cols-4 gap-2"></div>
+          </div>
+
+          <!-- Unread '1' Toggle -->
+          <label class="flex items-center justify-between p-3 rounded-xl bg-[#FAF7F0] border border-[#E6DFD3] cursor-pointer">
+            <span class="text-xs font-semibold text-[#2A2520]">마지막 말풍선 '안 읽음 1' 표시</span>
+            <input id="p2UnreadToggle" type="checkbox" checked onchange="toggleUnreadBadge(); saveDraft();" class="w-4 h-4 accent-[#2D5A4C] rounded" />
+          </label>
+
+          <!-- Quick Emoji Stamps -->
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold text-[#6D645B]">말풍선 클릭 후 이모지 넣기</span>
+            <div class="grid grid-cols-8 gap-1">
+              <button type="button" onclick="insertEmoji('😡')" class="py-1.5 rounded-lg bg-[#FAF7F0] hover:bg-[#F4EFE6] border border-[#E6DFD3] text-base transition">😡</button>
+              <button type="button" onclick="insertEmoji('😥')" class="py-1.5 rounded-lg bg-[#FAF7F0] hover:bg-[#F4EFE6] border border-[#E6DFD3] text-base transition">😥</button>
+              <button type="button" onclick="insertEmoji('😂')" class="py-1.5 rounded-lg bg-[#FAF7F0] hover:bg-[#F4EFE6] border border-[#E6DFD3] text-base transition">😂</button>
+              <button type="button" onclick="insertEmoji('😮')" class="py-1.5 rounded-lg bg-[#FAF7F0] hover:bg-[#F4EFE6] border border-[#E6DFD3] text-base transition">😮</button>
+              <button type="button" onclick="insertEmoji('❤️')" class="py-1.5 rounded-lg bg-[#FAF7F0] hover:bg-[#F4EFE6] border border-[#E6DFD3] text-base transition">❤️</button>
+              <button type="button" onclick="insertEmoji('🙏')" class="py-1.5 rounded-lg bg-[#FAF7F0] hover:bg-[#F4EFE6] border border-[#E6DFD3] text-base transition">🙏</button>
+              <button type="button" onclick="insertEmoji('🤔')" class="py-1.5 rounded-lg bg-[#FAF7F0] hover:bg-[#F4EFE6] border border-[#E6DFD3] text-base transition">🤔</button>
+              <button type="button" onclick="insertEmoji('✨')" class="py-1.5 rounded-lg bg-[#FAF7F0] hover:bg-[#F4EFE6] border border-[#E6DFD3] text-base transition">✨</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Night 10 PM Messenger Canvas -->
+        <div class="lg:col-span-7 flex flex-col gap-3">
+          <div class="rounded-2xl overflow-hidden border border-[#C6D4DF] bg-[#DAE4EC] shadow-sm">
+            <div class="bg-[#C8D6E2] px-5 py-3 flex items-center justify-between border-b border-[#B9C9D6]">
+              <span class="font-serif-kr font-bold text-[#243440]">밤 10시 단톡방</span>
+              <span class="text-xs font-medium text-[#3B5F75] bg-white/70 px-2.5 py-0.5 rounded-full">참여자 2명</span>
+            </div>
+
+            <div class="p-4 sm:p-6 space-y-4">
+              <!-- Bubble 1 (Left) -->
+              <div class="flex items-start gap-2.5 max-w-[90%]">
+                <div id="p2AvatarSlot1" class="w-10 h-10 rounded-full bg-white border border-[#C6D4DF] flex items-center justify-center shrink-0 overflow-hidden"></div>
+                <div class="flex-1">
+                  <div id="p2Label1" class="text-xs font-semibold text-[#2F4454] mb-1">놀부</div>
+                  <textarea id="p2Msg1" rows="2" onfocus="activeChatInput=this" oninput="saveDraft()" placeholder="첫 번째 대사를 적어 보세요..." class="chat-bubble-left w-full px-3.5 py-2.5 text-sm sm:text-base text-[#2A2520] outline-none focus:ring-2 focus:ring-[#3B5F75]/30 resize-none"></textarea>
+                </div>
+              </div>
+
+              <!-- Bubble 2 (Right) -->
+              <div class="flex justify-end">
+                <div class="w-full max-w-[85%] flex flex-col items-end">
+                  <div id="p2Label2" class="text-xs font-semibold text-[#2F4454] mb-1">흥부</div>
+                  <textarea id="p2Msg2" rows="2" onfocus="activeChatInput=this" oninput="saveDraft()" placeholder="두 번째 대사를 적어 보세요..." class="chat-bubble-right w-full px-3.5 py-2.5 text-sm sm:text-base text-[#2A2520] outline-none focus:ring-2 focus:ring-[#D4962A]/40 resize-none"></textarea>
+                </div>
+              </div>
+
+              <!-- Bubble 3 (Left) -->
+              <div class="flex items-start gap-2.5 max-w-[90%]">
+                <div id="p2AvatarSlot3" class="w-10 h-10 rounded-full bg-white border border-[#C6D4DF] flex items-center justify-center shrink-0 overflow-hidden"></div>
+                <div class="flex-1">
+                  <div id="p2Label3" class="text-xs font-semibold text-[#2F4454] mb-1">놀부</div>
+                  <textarea id="p2Msg3" rows="2" onfocus="activeChatInput=this" oninput="saveDraft()" placeholder="세 번째 대사를 적어 보세요..." class="chat-bubble-left w-full px-3.5 py-2.5 text-sm sm:text-base text-[#2A2520] outline-none focus:ring-2 focus:ring-[#3B5F75]/30 resize-none"></textarea>
+                </div>
+              </div>
+
+              <!-- Bubble 4 (Right + Unread 1) -->
+              <div class="flex justify-end">
+                <div class="w-full max-w-[88%] flex flex-col items-end">
+                  <div id="p2Label4" class="text-xs font-semibold text-[#2F4454] mb-1">흥부</div>
+                  <div class="w-full flex items-end justify-end gap-2">
+                    <span id="p2UnreadBadge" class="text-xs font-bold text-[#C4653B] mb-1.5">1</span>
+                    <textarea id="p2Msg4" rows="2" onfocus="activeChatInput=this" oninput="saveDraft()" placeholder="네 번째 대사를 적어 보세요..." class="chat-bubble-right flex-1 px-3.5 py-2.5 text-sm sm:text-base text-[#2A2520] outline-none focus:ring-2 focus:ring-[#D4962A]/40 resize-none"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap justify-end gap-2">
+            <button type="button" onclick="openRoleplayModal()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-[#F4EFE6] border border-[#E6DFD3] text-[#2A2520] text-sm font-semibold transition">
+              🎭 역할극 발표 모드
+            </button>
+            <button type="button" onclick="exportChatPNG()" class="px-5 py-2.5 rounded-xl bg-[#2D5A4C] hover:bg-[#23483D] text-white text-sm font-semibold transition">
+              16:9 활동지 PNG 저장
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 03: 내가 출제자! 5분 책 퀴즈쇼                              -->
+    <!-- ============================================================ -->
+    <section id="page3" class="activity-page hidden space-y-5 animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-1">
+        <div>
+          <h1 class="font-serif-kr text-2xl sm:text-3xl font-bold text-[#2A2520]">03. 내가 출제자! 5분 책 퀴즈쇼</h1>
+          <p class="text-sm text-[#6D645B] mt-1">종이책에서 증거 쪽수를 찾아 OX 퀴즈 1문제를 출제하고, 교실 TV에서 다 함께 풀어 보아요.</p>
+        </div>
+        <!-- Mode Switcher Pill -->
+        <div class="inline-flex bg-white p-1 rounded-full border border-[#E6DFD3] self-start sm:self-auto">
+          <button type="button" id="quizModeBtnA" onclick="switchQuizMode('create')" class="px-4 py-1.5 rounded-full bg-[#2D5A4C] text-white text-xs sm:text-sm font-semibold transition">✍️ 학생 출제 모드</button>
+          <button type="button" id="quizModeBtnB" onclick="switchQuizMode('show')" class="px-4 py-1.5 rounded-full text-[#6D645B] hover:text-[#2A2520] text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+            <span>📺 교실 TV 퀴즈쇼</span>
+            <span id="quizCountBadge" class="px-1.5 py-0.2 rounded-full bg-[#F4EFE6] text-[#2A2520] text-[11px] font-bold">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode A: Student Question Creator -->
+      <div id="quizCreateView" class="space-y-5">
+        <div class="editorial-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#F4EFE6] pb-3">
+            <h2 class="font-serif-kr text-lg font-bold text-[#2A2520]">OX 퀴즈 출제 카드</h2>
+            <button type="button" onclick="fillQuizExample()" class="px-3 py-1.5 rounded-lg bg-[#FBF4E4] hover:bg-[#F5E7C6] text-[#7A5411] text-xs font-semibold transition">예시 문제 채우기</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#6D645B] mb-1">출제자 (번호·이름)</label>
+              <input id="p3Author" type="text" placeholder="예: 5번 박지훈" class="editorial-input w-full px-3.5 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#6D645B] mb-1">책 제목</label>
+              <input id="p3Book" type="text" placeholder="예: 만복이네 떡집" class="editorial-input w-full px-3.5 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-[#6D645B] mb-1">우리 반이 제일 헷갈릴 OX 퀴즈 1문제</label>
+            <textarea id="p3Question" rows="3" placeholder="예: 만복이가 신비한 떡집에서 맨 처음 먹은 떡은 '꿀떡'이다." class="editorial-input w-full px-3.5 py-2.5 text-sm sm:text-base resize-none"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-[#6D645B] mb-1.5">정답 선택</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="ansBtnO" onclick="selectQuizAnswer('O')" class="py-2.5 rounded-xl border-2 border-[#2D5A4C] bg-[#EBF2EF] text-[#2D5A4C] font-serif-kr text-xl font-bold transition">O</button>
+                <button type="button" id="ansBtnX" onclick="selectQuizAnswer('X')" class="py-2.5 rounded-xl border border-[#E6DFD3] bg-white text-[#6D645B] font-serif-kr text-xl font-bold transition">X</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#C4653B] mb-1.5">증거 책 쪽수 및 내용 (필수)</label>
+              <input id="p3PageRef" type="text" placeholder="예: 34쪽 (처음 먹은 떡은 쑥떡)" class="editorial-input w-full px-3.5 py-2.5 text-sm" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-[#F4EFE6]">
+            <button type="button" onclick="exportQuizPNG()" class="px-4 py-2.5 rounded-xl bg-[#F4EFE6] hover:bg-[#EAE3D6] text-[#2A2520] text-sm font-medium transition">16:9 활동지 PNG 저장</button>
+            <button type="button" onclick="addQuizToList()" class="px-5 py-2.5 rounded-xl bg-[#2D5A4C] hover:bg-[#23483D] text-white text-sm font-semibold transition">퀴즈쇼 목록에 추가</button>
+          </div>
+        </div>
+
+        <!-- Added Questions List -->
+        <div class="editorial-card p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-serif-kr text-base font-bold text-[#2A2520]">등록된 퀴즈 목록</h3>
+            <button type="button" onclick="switchQuizMode('show')" class="text-xs font-semibold text-[#2D5A4C] hover:underline">교실 TV 퀴즈쇼 열기 →</button>
+          </div>
+          <div id="quizListContainer" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Mode B: Classroom TV Quiz Show -->
+      <div id="quizShowView" class="hidden">
+        <div class="editorial-card p-6 sm:p-10 text-center space-y-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <span id="showQuizProgress" class="px-3.5 py-1 rounded-full bg-[#2A2520] text-white font-semibold">1 / 1</span>
+            <div class="flex items-center gap-2 text-[#6D645B] font-medium">
+              <span id="showQuizBook" class="px-3 py-1 rounded-full bg-[#FAF7F0] border border-[#E6DFD3] text-[#2A2520]">책 제목</span>
+              <span id="showQuizAuthor" class="px-3 py-1 rounded-full bg-[#FAF7F0] border border-[#E6DFD3]">출제자</span>
+            </div>
+          </div>
+
+          <div class="py-10 px-6 rounded-2xl bg-[#FAF7F0] border border-[#E6DFD3] min-h-[180px] flex flex-col items-center justify-center gap-6">
+            <p id="showQuizQuestion" class="font-serif-kr text-2xl sm:text-4xl font-bold text-[#2A2520] leading-snug break-keep max-w-3xl"></p>
+            <div class="flex items-center justify-center gap-6">
+              <span class="w-16 h-16 rounded-full bg-white border-2 border-[#2D5A4C] text-[#2D5A4C] font-serif-kr text-3xl font-bold flex items-center justify-center">O</span>
+              <span class="w-16 h-16 rounded-full bg-white border-2 border-[#C4653B] text-[#C4653B] font-serif-kr text-3xl font-bold flex items-center justify-center">X</span>
+            </div>
+          </div>
+
+          <!-- Spoiler-Proof Reveal -->
+          <div id="showAnswerHidden">
+            <button type="button" onclick="revealQuizAnswer()" class="px-8 py-4 rounded-2xl bg-[#2D5A4C] hover:bg-[#23483D] text-white font-serif-kr text-lg sm:text-xl font-bold shadow-sm transition">
+              정답 및 증거 책 쪽수 공개
+            </button>
+          </div>
+
+          <div id="showAnswerRevealed" class="hidden animate-fade-up rounded-2xl bg-[#EBF2EF] border border-[#C6DDD4] p-6 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12">
+            <div>
+              <span class="block text-xs font-semibold text-[#2D5A4C] mb-1">정답</span>
+              <span id="showQuizAnswerVal" class="font-serif-kr text-5xl font-bold text-[#2D5A4C]">O</span>
+            </div>
+            <div class="h-px w-16 sm:h-12 sm:w-px bg-[#C6DDD4]"></div>
+            <div class="text-center sm:text-left">
+              <span class="block text-xs font-semibold text-[#C4653B] mb-1">증거 책 쪽수 및 내용</span>
+              <span id="showQuizPageVal" class="font-serif-kr text-2xl sm:text-3xl font-bold text-[#2A2520]">34쪽</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-[#F4EFE6]">
+            <button type="button" onclick="prevQuiz()" class="px-5 py-2.5 rounded-xl bg-[#F4EFE6] hover:bg-[#EAE3D6] text-[#2A2520] text-sm font-semibold transition">← 이전 문제</button>
+            <button type="button" onclick="nextQuiz()" class="px-5 py-2.5 rounded-xl bg-[#2A2520] hover:bg-[#3F3831] text-white text-sm font-semibold transition">다음 문제 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 04: 우리 반 책 주제가(OST) 만들기                           -->
+    <!-- ============================================================ -->
+    <section id="page4" class="activity-page hidden space-y-5 animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-1">
+        <div>
+          <h1 class="font-serif-kr text-2xl sm:text-3xl font-bold text-[#2A2520]">04. 우리 반 책 주제가(OST) 만들기</h1>
+          <p class="text-sm text-[#6D645B] mt-1">학생은 AI에 접속하지 않고, 선생님이 교실 TV에서 아이들의 가사 4줄로 30초 만에 노래를 완성해요.</p>
+        </div>
+        <button type="button" onclick="loadOSTExample()" class="px-3.5 py-1.5 rounded-full bg-[#FBF4E4] hover:bg-[#F5E7C6] text-[#7A5411] text-xs font-semibold transition self-start sm:self-auto">예시 가사 채우기</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: Step 1 Lyrics -->
+        <div class="lg:col-span-6 editorial-card p-5 space-y-4">
+          <div class="border-b border-[#F4EFE6] pb-3">
+            <h2 class="font-serif-kr text-lg font-bold text-[#2A2520]">1단계 · 우리 반 가사 4줄 모으기</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-[#6D645B] mb-1">책 제목</label>
+              <input id="p4Book" type="text" oninput="updateSunoPreview(); saveDraft();" placeholder="예: 만복이네 떡집" class="editorial-input w-full px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#6D645B] mb-1">주인공의 마음 낱말</label>
+              <input id="p4Keywords" type="text" oninput="updateSunoPreview(); saveDraft();" placeholder="예: 용기, 우정, 두근두근" class="editorial-input w-full px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#2D5A4C] mb-1">1줄 · 주인공이 처한 상황</label>
+              <input id="p4Line1" type="text" oninput="updateSunoPreview(); saveDraft();" placeholder="예: 심술궂은 말만 하던 외로운 우리 만복이" class="editorial-input w-full px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#C4653B] mb-1">2줄 · 가장 힘들었던 순간</label>
+              <input id="p4Line2" type="text" oninput="updateSunoPreview(); saveDraft();" placeholder="예: 친구들이 멀어질 때 마음속엔 비가 내렸지" class="editorial-input w-full px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#D4962A] mb-1">3줄 · 용기를 낸 장면</label>
+              <input id="p4Line3" type="text" oninput="updateSunoPreview(); saveDraft();" placeholder="예: 떡집에서 배운 착한 일 하나씩 용기 내어 해 보니" class="editorial-input w-full px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#3B5F75] mb-1">4줄 · 주인공에게 해 주고 싶은 말</label>
+              <input id="p4Line4" type="text" oninput="updateSunoPreview(); saveDraft();" placeholder="예: 만복아 이제 진짜 웃음이 네 곁에 활짝 피어날 거야" class="editorial-input w-full px-3.5 py-2.5 text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Step 2 Genre + Suno Helper + Step 3 Review -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="editorial-card p-5 space-y-3">
+            <h2 class="font-serif-kr text-lg font-bold text-[#2A2520]">2단계 · 분위기 고르기 & 수노(Suno) 도우미</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" id="mood_hiphop" onclick="selectMood('hiphop')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-[#2D5A4C] bg-[#2D5A4C] text-white transition">신나는 힙합</button>
+              <button type="button" id="mood_ballad" onclick="selectMood('ballad')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-[#E6DFD3] bg-[#FAF7F0] text-[#6D645B] hover:text-[#2A2520] transition">잔잔한 발라드</button>
+              <button type="button" id="mood_kids" onclick="selectMood('kids')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-[#E6DFD3] bg-[#FAF7F0] text-[#6D645B] hover:text-[#2A2520] transition">경쾌한 동요</button>
+              <button type="button" id="mood_cinematic" onclick="selectMood('cinematic')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-[#E6DFD3] bg-[#FAF7F0] text-[#6D645B] hover:text-[#2A2520] transition">웅장한 영화음악</button>
+              <button type="button" id="mood_acoustic" onclick="selectMood('acoustic')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-[#E6DFD3] bg-[#FAF7F0] text-[#6D645B] hover:text-[#2A2520] transition">따뜻한 어쿠스틱</button>
+            </div>
+
+            <!-- Suno Custom Mode Box -->
+            <div class="p-4 rounded-xl bg-[#FAF7F0] border border-[#E6DFD3] space-y-3">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-semibold text-[#6D645B]">Lyrics (가사)</span>
+                  <button type="button" onclick="copySunoLyrics()" class="text-xs font-semibold text-[#2D5A4C] hover:underline">가사 복사</button>
+                </div>
+                <pre id="sunoLyricsPreview" class="p-3 rounded-lg bg-white border border-[#E6DFD3] text-xs text-[#2A2520] whitespace-pre-wrap font-sans max-h-32 overflow-y-auto"></pre>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-semibold text-[#6D645B]">Style of Music (스타일 프롬프트)</span>
+                  <button type="button" onclick="copySunoStyle()" class="text-xs font-semibold text-[#2D5A4C] hover:underline">스타일 복사</button>
+                </div>
+                <div id="sunoStylePreview" class="p-2.5 rounded-lg bg-white border border-[#E6DFD3] text-xs font-mono text-[#6D645B]"></div>
+              </div>
+              <a href="https://suno.com" target="_blank" rel="noopener noreferrer" class="block w-full py-2.5 rounded-xl bg-[#2A2520] hover:bg-[#3E3730] text-white text-center text-sm font-semibold transition">
+                수노(Suno) 바로 열기 ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Step 3: Review & Export -->
+          <div class="editorial-card p-5 space-y-3">
+            <h2 class="font-serif-kr text-lg font-bold text-[#2A2520]">3단계 · 노래 듣고 한 줄 비평</h2>
+            <textarea id="p4Review" rows="3" oninput="saveDraft()" placeholder="예: 노래가 따뜻해서 내일 아침 독서 시간 BGM으로 딱 어울려요! 3줄 가사가 주인공 마음과 정말 잘 맞아요." class="editorial-input w-full px-3.5 py-2.5 text-sm leading-relaxed resize-none"></textarea>
+            <div class="flex justify-end">
+              <button type="button" onclick="exportOSTPNG()" class="px-5 py-2.5 rounded-xl bg-[#2D5A4C] hover:bg-[#23483D] text-white text-sm font-semibold transition">16:9 활동지 PNG 저장</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MINIMALIST EDITORIAL FOOTER ==================== -->
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 pb-10 mt-6">
+    <div class="border-t border-[#E6DFD3] pt-6 flex flex-col items-center text-center gap-2">
+      <div class="flex items-center gap-2">
+        <svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="2"/>
+          <path d="M9.5 32C9.5 26.8 15.8 24.8 24 28.2C32.2 24.8 38.5 26.8 38.5 32V36C32.2 33.2 27.4 34 24 36.5C20.6 34 15.8 33.2 9.5 36V32Z" fill="#FAF7F0" stroke="#2A2520" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M24 27V19.5" stroke="#2D5A4C" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M24 22.4C19.6 21 19 16.4 22.8 16.4C24.2 16.8 24.3 19.8 24 22.4Z" fill="#2D5A4C"/>
+          <path d="M24 23.4C28.4 22 29 17.4 25.2 17.4C23.8 17.8 23.7 20.8 24 23.4Z" fill="#5B8C7B"/>
+          <path d="M24 7.5L25.4 10.9L29 11.3L26.3 13.7L27.1 17.2L24 15.3L20.9 17.2L21.7 13.7L19 11.3L22.6 10.9L24 7.5Z" fill="#D4962A"/>
+        </svg>
+        <p class="font-serif-kr text-sm font-bold text-[#2A2520]">
+          © 희망 책방 · 10분 에듀테크 독서 활동실 <span class="text-[#CFC6B8] mx-1">|</span> 제작: <span class="text-[#2D5A4C]">희망쌤</span>
+        </p>
+      </div>
+      <p class="text-xs text-[#6D645B]">
+        상업적 용도 외 교육 목적 무료 사용 및 자유 배포 가능 · 로그인 없이 브라우저에서 안전하게 작동합니다.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== CALM FULL-SCREEN CUE ("화면 덮고 선생님 눈!") ==================== -->
+  <div id="eyesOverlay" class="hidden fixed inset-0 z-50 bg-[#FAF7F0]/98 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center animate-fade-up">
+    <div class="max-w-lg space-y-6">
+      <!-- Minimalist Editorial Book & Owl SVG -->
+      <svg width="128" height="108" viewBox="0 0 128 108" fill="none" class="mx-auto">
+        <circle cx="64" cy="54" r="48" fill="#EBF2EF"/>
+        <!-- Minimalist Owl -->
+        <ellipse cx="64" cy="56" rx="22" ry="25" fill="#FFFFFF" stroke="#2A2520" stroke-width="1.8"/>
+        <circle cx="55.5" cy="48" r="6.5" fill="#FAF7F0" stroke="#2A2520" stroke-width="1.6"/>
+        <circle cx="72.5" cy="48" r="6.5" fill="#FAF7F0" stroke="#2A2520" stroke-width="1.6"/>
+        <circle cx="56.5" cy="48" r="2.2" fill="#2A2520"/>
+        <circle cx="71.5" cy="48" r="2.2" fill="#2A2520"/>
+        <path d="M61.5 53L64 57.5L66.5 53H61.5Z" fill="#D4962A"/>
+        <!-- Closed Book / Tablet resting calmly -->
+        <rect x="34" y="79" width="60" height="12" rx="4" fill="#2D5A4C" stroke="#2A2520" stroke-width="1.6"/>
+        <line x1="42" y1="85" x2="86" y2="85" stroke="#FAF7F0" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="space-y-2">
+        <h2 class="font-serif-kr text-3xl sm:text-5xl font-bold text-[#2A2520]">화면 덮고 선생님 눈!</h2>
+        <p class="text-base sm:text-lg text-[#6D645B] leading-relaxed">
+          이제 기기를 살포시 덮고, 친구들과 얼굴을 마주 보며<br class="hidden sm:inline" /> 5분 동안 따뜻한 책 이야기를 나누어 보아요.
+        </p>
+      </div>
+      <button type="button" onclick="hideEyesOverlay()" class="px-7 py-3 rounded-full bg-[#2D5A4C] hover:bg-[#23483D] text-white text-sm sm:text-base font-semibold transition">
+        화면으로 돌아가기
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 3 CLASSROOM AGREEMENTS MODAL ==================== -->
+  <div id="rulesModal" class="hidden fixed inset-0 z-40 bg-[#2A2520]/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="editorial-card max-w-md w-full p-6 space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between border-b border-[#F4EFE6] pb-3">
+        <h3 class="font-serif-kr text-xl font-bold text-[#2A2520]">우리 반 에듀테크 독서 약속 3가지</h3>
+        <button type="button" onclick="closeRulesModal()" class="w-8 h-8 rounded-full hover:bg-[#F4EFE6] text-[#6D645B] font-semibold">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#E6DFD3]">
+          <p class="font-serif-kr font-bold text-[#2D5A4C] text-base">① 10분 타이머 & 화면 덮기</p>
+          <p class="text-[#6D645B] mt-1">종이책 25분(중심) + 기기 10분(보조) 뒤, 타이머가 울리면 화면을 덮고 5분간 얼굴을 보며 이야기 나눠요.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#E6DFD3]">
+          <p class="font-serif-kr font-bold text-[#3B5F75] text-base">② 로그인 0초 & 태블릿 도우미</p>
+          <p class="text-[#6D645B] mt-1">복잡한 로그인 없이 바로 시작하고, 기기 배부·충전·접속 지원은 1인 1역 태블릿 도우미가 함께해요.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#E6DFD3]">
+          <p class="font-serif-kr font-bold text-[#C4653B] text-base">③ 실명 참여 & 따뜻한 한 줄</p>
+          <p class="text-[#6D645B] mt-1">모든 활동에 번호·이름을 적고, 친구의 생각을 존중하는 따뜻한 공감 한 줄을 남겨요.</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeRulesModal()" class="w-full py-2.5 rounded-xl bg-[#2A2520] hover:bg-[#3F3831] text-white text-sm font-semibold transition">확인했어요</button>
+    </div>
+  </div>
+
+  <!-- ==================== ROLEPLAY PRESENTATION OVERLAY ==================== -->
+  <div id="roleplayModal" class="hidden fixed inset-0 z-50 bg-[#2A2520]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#DAE4EC] rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-white/60 animate-fade-up">
+      <div class="bg-[#C8D6E2] px-6 py-4 flex items-center justify-between border-b border-[#B9C9D6]">
+        <div>
+          <h3 id="rpTitle" class="font-serif-kr text-xl font-bold text-[#243440]">역할극 발표 모드</h3>
+          <p class="text-xs text-[#3B5F75] mt-0.5">클릭, 스페이스바, 또는 → 키로 한 마디씩 공개해 보세요.</p>
+        </div>
+        <button type="button" onclick="closeRoleplayModal()" class="px-3.5 py-1.5 rounded-lg bg-white text-[#2A2520] text-xs font-semibold">닫기 ✕</button>
+      </div>
+      <div id="rpBody" onclick="revealNextRoleplayStep()" class="p-6 sm:p-8 space-y-4 min-h-[320px] max-h-[65vh] overflow-y-auto cursor-pointer"></div>
+      <div class="bg-white px-6 py-3.5 flex items-center justify-between border-t border-[#C8D6E2]">
+        <span id="rpStepInfo" class="text-xs font-medium text-[#6D645B]">1 / 4 공개됨</span>
+        <div class="flex gap-2">
+          <button type="button" id="rpNextBtn" onclick="revealNextRoleplayStep()" class="px-4 py-2 rounded-xl bg-[#2D5A4C] hover:bg-[#23483D] text-white text-xs sm:text-sm font-semibold transition">다음 한 마디 공개</button>
+          <button type="button" onclick="revealAllRoleplaySteps()" class="px-3.5 py-2 rounded-xl bg-[#F4EFE6] text-[#2A2520] text-xs font-medium transition">모두 보기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#2A2520] text-[#FAF7F0] text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-300">
+    알림
+  </div>
+
+  <!-- ==================== VANILLA JAVASCRIPT ==================== -->
+  <script>
+    /* -------------------- UTILITIES: TOAST & CLIPBOARD -------------------- */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg || '복사되었습니다.');
+      } catch (e) {
+        showToast('복사에 실패했습니다.');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* -------------------- HEADER DROPDOWN & MODALS -------------------- */
+    function toggleToolbox() {
+      document.getElementById('toolboxMenu').classList.toggle('hidden');
+    }
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('toolboxWrapper');
+      const menu = document.getElementById('toolboxMenu');
+      if (wrap && menu && !wrap.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    function openRulesModal() { document.getElementById('rulesModal').classList.remove('hidden'); }
+    function closeRulesModal() { document.getElementById('rulesModal').classList.add('hidden'); }
+    function showEyesOverlay() { document.getElementById('eyesOverlay').classList.remove('hidden'); }
+    function hideEyesOverlay() { document.getElementById('eyesOverlay').classList.add('hidden'); }
+
+    /* -------------------- CLASSROOM TIMER & WEB AUDIO CHIME -------------------- */
+    let remainingSeconds = 600;
+    let timerInterval = null;
+    let isRunning = false;
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const s = String(remainingSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function setTimer(sec) {
+      clearInterval(timerInterval);
+      isRunning = false;
+      remainingSeconds = sec;
+      document.getElementById('timerToggleBtn').textContent = '시작';
+      updateTimerDisplay();
+      showToast(`타이머를 ${sec / 60}분으로 맞췄습니다.`);
+    }
+
+    function addOneMinute() {
+      remainingSeconds += 60;
+      updateTimerDisplay();
+      showToast('타이머에 1분을 추가했습니다.');
+    }
+
+    function toggleTimer() {
+      if (isRunning) {
+        clearInterval(timerInterval);
+        isRunning = false;
+        document.getElementById('timerToggleBtn').textContent = '계속';
+      } else {
+        if (remainingSeconds <= 0) remainingSeconds = 600;
+        isRunning = true;
+        document.getElementById('timerToggleBtn').textContent = '일시정지';
+        timerInterval = setInterval(() => {
+          remainingSeconds--;
+          updateTimerDisplay();
+          if (remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            isRunning = false;
+            document.getElementById('timerToggleBtn').textContent = '시작';
+            playGentleChime([523.25, 659.25, 783.99, 1046.5]);
+            showEyesOverlay();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      remainingSeconds = 600;
+      document.getElementById('timerToggleBtn').textContent = '시작';
+      updateTimerDisplay();
+    }
+
+    function playGentleChime(notes) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.13);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.13);
+          gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + idx * 0.13 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.13 + 0.48);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.13);
+          osc.stop(ctx.currentTime + idx * 0.13 + 0.52);
+        });
+      } catch (e) {}
+    }
+
+    /* -------------------- TAB NAVIGATION -------------------- */
+    function switchTab(num) {
+      for (let i = 1; i <= 4; i++) {
+        const page = document.getElementById(`page${i}`);
+        const btn = document.getElementById(`tabBtn${i}`);
+        if (!page || !btn) continue;
+        if (i === num) {
+          page.classList.remove('hidden');
+          btn.classList.add('is-active');
+        } else {
+          page.classList.add('hidden');
+          btn.classList.remove('is-active');
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -------------------- TAB 1: 12 ELEMENTARY LANDMARKS -------------------- */
+    const LANDMARKS = [
+      { category: 'social', tag: '사회·역사', name: '경복궁', region: '서울 종로구', lat: 37.5788408, lng: 126.9770162, query: '경복궁 근정전' },
+      { category: 'social', tag: '사회·역사', name: '수원 화성', region: '경기 수원시', lat: 37.290784, lng: 127.011906, query: '수원 화성 장안문' },
+      { category: 'social', tag: '사회·역사', name: '경주 첨성대', region: '경북 경주시', lat: 35.834731, lng: 129.219022, query: '경주 첨성대' },
+      { category: 'social', tag: '사회·역사', name: '안동 하회마을', region: '경북 안동시', lat: 36.539036, lng: 128.518061, query: '안동 하회마을' },
+      { category: 'social', tag: '사회·역사', name: '독도', region: '경북 울릉군', lat: 37.240649, lng: 131.867019, query: '독도' },
+      { category: 'science', tag: '과학·생태', name: '제주 성산일출봉', region: '제주 서귀포시', lat: 33.458056, lng: 126.9425, query: '제주 성산일출봉' },
+      { category: 'science', tag: '과학·생태', name: '순천만 갯벌', region: '전남 순천시', lat: 34.885652, lng: 127.509666, query: '순천만습지' },
+      { category: 'science', tag: '과학·생태', name: '제주 주상절리대', region: '제주 서귀포시', lat: 33.237538, lng: 126.425164, query: '제주 대포 주상절리대' },
+      { category: 'science', tag: '과학·생태', name: '창녕 우포늪', region: '경남 창녕군', lat: 35.554095, lng: 128.414824, query: '창녕 우포늪' },
+      { category: 'science', tag: '과학·생태', name: '단양 도담삼봉', region: '충북 단양군', lat: 37.001083, lng: 128.34425, query: '단양 도담삼봉' },
+      { category: 'world', tag: '세계', name: '그랜드캐니언', region: '미국 애리조나', lat: 36.0544445, lng: -112.1401108, query: 'Grand Canyon South Rim' },
+      { category: 'world', tag: '세계', name: '파리 에펠탑', region: '프랑스 파리', lat: 48.8583701, lng: 2.2944813, query: 'Eiffel Tower Paris' }
+    ];
+
+    let currentLandmarkCat = 'all';
+    let roadviewImageDataUrl = null;
+
+    function filterLandmarks(cat) {
+      currentLandmarkCat = cat;
+      ['all', 'social', 'science', 'world'].forEach((c) => {
+        const el = document.getElementById(`cat_${c}`);
+        if (!el) return;
+        if (c === cat) {
+          el.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-[#2A2520] text-white transition';
+        } else {
+          el.className = 'px-2.5 py-1 rounded-full text-xs font-medium bg-[#F4EFE6] text-[#6D645B] hover:text-[#2A2520] transition';
+        }
+      });
+      renderLandmarks();
+    }
+
+    function selectLandmarkPlace(name) {
+      document.getElementById('p1Place').value = name;
+      saveDraft();
+      showToast(`'${name}' 장소가 기록 카드에 담겼습니다.`);
+    }
+
+    function renderLandmarks() {
+      const grid = document.getElementById('landmarksGrid');
+      const list = currentLandmarkCat === 'all'
+        ? LANDMARKS
+        : LANDMARKS.filter((item) => item.category === currentLandmarkCat);
+
+      grid.innerHTML = list.map((item) => {
+        const encQ = encodeURIComponent(item.query);
+        const isWorld = item.category === 'world';
+        const kakaoUrl = `https://map.kakao.com/link/roadview/${item.lat},${item.lng}`;
+        const earthUrl = `https://earth.google.com/web/search/${encQ}`;
+        const streetUrl = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${item.lat},${item.lng}`;
+        const tagClass = item.category === 'social'
+          ? 'text-[#3B5F75] bg-[#EDF3F6]'
+          : item.category === 'science'
+          ? 'text-[#2D5A4C] bg-[#EBF2EF]'
+          : 'text-[#C4653B] bg-[#F9EFEA]';
+
+        return `
+          <div class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#E6DFD3] hover:border-[#C5BBA9] flex flex-col justify-between gap-2.5 transition">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${tagClass}">${item.tag}</span>
+                <span class="text-[11px] text-[#6D645B]">${item.region}</span>
+              </div>
+              <button type="button" onclick="selectLandmarkPlace('${item.name}')" class="text-left font-serif-kr font-bold text-base text-[#2A2520] hover:text-[#2D5A4C] transition">
+                ${item.name}
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[#EAE3D6]">
+              ${
+                !isWorld
+                  ? `<a href="${kakaoUrl}" target="_blank" rel="noopener noreferrer" onclick="selectLandmarkPlace('${item.name}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#FBF4E4] border border-[#E6DFD3] text-[#7A5411] text-xs font-semibold transition">카카오 로드뷰 ↗</a>`
+                  : `<a href="${streetUrl}" target="_blank" rel="noopener noreferrer" onclick="selectLandmarkPlace('${item.name}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#EDF3F6] border border-[#E6DFD3] text-[#3B5F75] text-xs font-semibold transition">스트리트뷰 ↗</a>`
+              }
+              <a href="${earthUrl}" target="_blank" rel="noopener noreferrer" onclick="selectLandmarkPlace('${item.name}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#EBF2EF] border border-[#E6DFD3] text-[#2D5A4C] text-xs font-semibold transition">구글 어스 ↗</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateCustomSearchLinks(raw) {
+      const q = (raw || '').trim() || '불국사';
+      const enc = encodeURIComponent(q);
+      document.getElementById('customKakaoLink').href = `https://map.kakao.com/link/search/${enc}`;
+      document.getElementById('customEarthLink').href = `https://earth.google.com/web/search/${enc}`;
+      if ((raw || '').trim()) {
+        document.getElementById('p1Place').value = raw.trim();
+        saveDraft();
+      }
+    }
+
+    function handleRoadviewFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('이미지 파일만 올릴 수 있습니다.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        roadviewImageDataUrl = ev.target.result;
+        const img = document.getElementById('p1PreviewImg');
+        img.src = roadviewImageDataUrl;
+        img.classList.remove('hidden');
+        document.getElementById('p1Placeholder').classList.add('hidden');
+        showToast('로드뷰 캡처 사진이 들어갔습니다.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearRoadviewImage() {
+      roadviewImageDataUrl = null;
+      const img = document.getElementById('p1PreviewImg');
+      img.src = '';
+      img.classList.add('hidden');
+      document.getElementById('p1Placeholder').classList.remove('hidden');
+      document.getElementById('p1FileInput').value = '';
+    }
+
+    function copyRoadviewText() {
+      const name = document.getElementById('p1Name').value.trim();
+      const book = document.getElementById('p1Book').value.trim();
+      const place = document.getElementById('p1Place').value.trim();
+      const ref = document.getElementById('p1Reflection').value.trim();
+      copyText(`[로드뷰 5분 탐방]\n- 작성자: ${name}\n- 책 제목: ${book}\n- 탐방 장소: ${place}\n- 한 줄 소감: ${ref}`, '탐방 소감 텍스트가 복사되었습니다.');
+    }
+
+    function initRoadviewDropzone() {
+      const dz = document.getElementById('p1Dropzone');
+      dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('border-[#2D5A4C]', 'bg-[#EBF2EF]'); });
+      dz.addEventListener('dragleave', () => { dz.classList.remove('border-[#2D5A4C]', 'bg-[#EBF2EF]'); });
+      dz.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dz.classList.remove('border-[#2D5A4C]', 'bg-[#EBF2EF]');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleRoadviewFile(e.dataTransfer.files[0]);
+      });
+
+      window.addEventListener('paste', (e) => {
+        if (document.getElementById('page1').classList.contains('hidden')) return;
+        const items = (e.clipboardData || window.clipboardData)?.items;
+        if (!items) return;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type.indexOf('image') !== -1) {
+            handleRoadviewFile(items[i].getAsFile());
+            e.preventDefault();
+            break;
+          }
+        }
+      });
+    }
+
+    /* -------------------- TAB 2: CHARACTER CHAT 4 BUBBLES -------------------- */
+    const AVATARS = [
+      { id: 'boy', label: '소년', svg: `<svg viewBox="0 0 36 36" width="28" height="28"><circle cx="18" cy="18" r="16" fill="#EDF3F6"/><circle cx="18" cy="19" r="9.5" fill="#FDE4CE" stroke="#2A2520" stroke-width="1.4"/><path d="M9 17C10 10 26 10 27 17C23 14 13 14 9 17Z" fill="#3A322C"/><circle cx="15" cy="19" r="1.2" fill="#2A2520"/><circle cx="21" cy="19" r="1.2" fill="#2A2520"/><path d="M15.5 23Q18 25 20.5 23" stroke="#2A2520" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>` },
+      { id: 'girl', label: '소녀', svg: `<svg viewBox="0 0 36 36" width="28" height="28"><circle cx="18" cy="18" r="16" fill="#F9EFEA"/><circle cx="18" cy="19" r="9.5" fill="#FDE4CE" stroke="#2A2520" stroke-width="1.4"/><path d="M8 20C8 10 28 10 28 20C26 14.5 22.5 13 18 13C13.5 13 10 14.5 8 20Z" fill="#4A3A30"/><circle cx="15" cy="19" r="1.2" fill="#2A2520"/><circle cx="21" cy="19" r="1.2" fill="#2A2520"/><path d="M15.5 23Q18 25 20.5 23" stroke="#C4653B" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>` },
+      { id: 'elder', label: '어른·임금', svg: `<svg viewBox="0 0 36 36" width="28" height="28"><circle cx="18" cy="18" r="16" fill="#FBF4E4"/><circle cx="18" cy="20" r="9" fill="#FDE4CE" stroke="#2A2520" stroke-width="1.4"/><path d="M10.5 14L13 9.5L18 12L23 9.5L25.5 14H10.5Z" fill="#D4962A" stroke="#2A2520" stroke-width="1.2" stroke-linejoin="round"/><circle cx="15" cy="19.5" r="1.2" fill="#2A2520"/><circle cx="21" cy="19.5" r="1.2" fill="#2A2520"/><path d="M15 24Q18 22.8 21 24" stroke="#4A3A30" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>` },
+      { id: 'animal', label: '동물 친구', svg: `<svg viewBox="0 0 36 36" width="28" height="28"><circle cx="18" cy="18" r="16" fill="#EBF2EF"/><circle cx="12" cy="13" r="3.5" fill="#C9A27E" stroke="#2A2520" stroke-width="1.3"/><circle cx="24" cy="13" r="3.5" fill="#C9A27E" stroke="#2A2520" stroke-width="1.3"/><circle cx="18" cy="20" r="8.5" fill="#C9A27E" stroke="#2A2520" stroke-width="1.4"/><ellipse cx="18" cy="22.2" rx="3.8" ry="2.8" fill="#FAF7F0"/><circle cx="15" cy="18.8" r="1.1" fill="#2A2520"/><circle cx="21" cy="18.8" r="1.1" fill="#2A2520"/><circle cx="18" cy="21.3" r="1.2" fill="#2A2520"/></svg>` }
+    ];
+
+    let selectedAvatar1 = 'elder';
+    let selectedAvatar2 = 'boy';
+    let activeChatInput = null;
+    let rpVisibleCount = 1;
+
+    function getAvatar(id) { return AVATARS.find((a) => a.id === id) || AVATARS[0]; }
+
+    function selectAvatar(slot, id) {
+      if (slot === 1) selectedAvatar1 = id;
+      else selectedAvatar2 = id;
+      renderAvatarPickers();
+      updateChatUI();
+      saveDraft();
+    }
+
+    function renderAvatarPickers() {
+      [1, 2].forEach((slot) => {
+        const box = document.getElementById(`avatarPicker${slot}`);
+        const cur = slot === 1 ? selectedAvatar1 : selectedAvatar2;
+        box.innerHTML = AVATARS.map((av) => `
+          <button type="button" onclick="selectAvatar(${slot}, '${av.id}')" title="${av.label}" class="p-1.5 rounded-xl flex items-center justify-center transition ${av.id === cur ? 'bg-white border-2 border-[#2D5A4C]' : 'bg-white/60 border border-[#E6DFD3] hover:bg-white'}">
+            ${av.svg}
+          </button>
+        `).join('');
+      });
+    }
+
+    function updateChatUI() {
+      const c1 = document.getElementById('p2Char1').value.trim() || '인물 ①';
+      const c2 = document.getElementById('p2Char2').value.trim() || '인물 ②';
+      document.getElementById('p2Label1').textContent = c1;
+      document.getElementById('p2Label2').textContent = c2;
+      document.getElementById('p2Label3').textContent = c1;
+      document.getElementById('p2Label4').textContent = c2;
+      const av1 = getAvatar(selectedAvatar1).svg;
+      document.getElementById('p2AvatarSlot1').innerHTML = av1;
+      document.getElementById('p2AvatarSlot3').innerHTML = av1;
+    }
+
+    function toggleUnreadBadge() {
+      const show = document.getElementById('p2UnreadToggle').checked;
+      document.getElementById('p2UnreadBadge').classList.toggle('hidden', !show);
+    }
+
+    function insertEmoji(emoji) {
+      const target = activeChatInput || document.getElementById('p2Msg1');
+      const s = target.selectionStart || target.value.length;
+      const e = target.selectionEnd || target.value.length;
+      target.value = target.value.slice(0, s) + emoji + target.value.slice(e);
+      target.focus();
+      target.setSelectionRange(s + emoji.length, s + emoji.length);
+      saveDraft();
+    }
+
+    function loadChatExample() {
+      document.getElementById('p2Book').value = '흥부와 놀부';
+      document.getElementById('p2Char1').value = '놀부';
+      document.getElementById('p2Char2').value = '흥부';
+      selectedAvatar1 = 'elder';
+      selectedAvatar2 = 'boy';
+      document.getElementById('p2Msg1').value = '야, 제비 다리 고쳐 주고 보물 받았다며? 나도 당장 따라 해 봐야겠다 😡';
+      document.getElementById('p2Msg2').value = '형님, 일부러 제비를 다치게 하시면 절대 안 돼요... 😥';
+      document.getElementById('p2Msg3').value = '잔소리 말고 제비 둥지 어디 있는지 좌표나 빨리 찍어 줘!';
+      document.getElementById('p2Msg4').value = '형님, 욕심부리시다 큰일 나십니다... 제발 멈추세요 🙏';
+      document.getElementById('p2UnreadToggle').checked = true;
+      renderAvatarPickers();
+      updateChatUI();
+      toggleUnreadBadge();
+      saveDraft();
+      showToast('《흥부와 놀부》 예시 대화를 불러왔습니다.');
+    }
+
+    function resetChat() {
+      ['p2Msg1', 'p2Msg2', 'p2Msg3', 'p2Msg4'].forEach((id) => { document.getElementById(id).value = ''; });
+      saveDraft();
+      showToast('말풍선을 비웠습니다.');
+    }
+
+    function openRoleplayModal() {
+      rpVisibleCount = 1;
+      const book = document.getElementById('p2Book').value.trim() || '책 속 이야기';
+      const c1 = document.getElementById('p2Char1').value.trim() || '인물 ①';
+      const c2 = document.getElementById('p2Char2').value.trim() || '인물 ②';
+      document.getElementById('rpTitle').textContent = `《${book}》 ${c1} · ${c2} 역할극 발표`;
+      renderRoleplayBody();
+      document.getElementById('roleplayModal').classList.remove('hidden');
+    }
+
+    function renderRoleplayBody() {
+      const c1 = document.getElementById('p2Char1').value.trim() || '인물 ①';
+      const c2 = document.getElementById('p2Char2').value.trim() || '인물 ②';
+      const av1 = getAvatar(selectedAvatar1).svg;
+      const unread = document.getElementById('p2UnreadToggle').checked;
+      const msgs = [
+        { side: 'left', who: c1, text: document.getElementById('p2Msg1').value.trim() || '(첫 번째 대사)' },
+        { side: 'right', who: c2, text: document.getElementById('p2Msg2').value.trim() || '(두 번째 대사)' },
+        { side: 'left', who: c1, text: document.getElementById('p2Msg3').value.trim() || '(세 번째 대사)' },
+        { side: 'right', who: c2, text: document.getElementById('p2Msg4').value.trim() || '(네 번째 대사)', unread }
+      ];
+
+      document.getElementById('rpBody').innerHTML = msgs.slice(0, rpVisibleCount).map((m) => {
+        if (m.side === 'left') {
+          return `
+            <div class="flex items-start gap-3 max-w-[88%] animate-fade-up">
+              <div class="w-11 h-11 rounded-full bg-white border border-[#C6D4DF] flex items-center justify-center shrink-0">${av1}</div>
+              <div>
+                <div class="text-sm font-semibold text-[#2F4454] mb-1">${escapeHtml(m.who)}</div>
+                <div class="chat-bubble-left px-5 py-3.5 text-lg sm:text-xl font-medium text-[#2A2520] break-keep">${escapeHtml(m.text)}</div>
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="flex justify-end animate-fade-up">
+            <div class="max-w-[88%] flex flex-col items-end">
+              <div class="text-sm font-semibold text-[#2F4454] mb-1">${escapeHtml(m.who)}</div>
+              <div class="flex items-end gap-2">
+                ${m.unread ? '<span class="text-sm font-bold text-[#C4653B] mb-1.5">1</span>' : ''}
+                <div class="chat-bubble-right px-5 py-3.5 text-lg sm:text-xl font-medium text-[#2A2520] break-keep">${escapeHtml(m.text)}</div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('rpStepInfo').textContent = `${rpVisibleCount} / 4 공개됨`;
+      document.getElementById('rpNextBtn').textContent = rpVisibleCount >= 4 ? '처음부터 다시 보기' : '다음 한 마디 공개';
+    }
+
+    function revealNextRoleplayStep() {
+      rpVisibleCount = rpVisibleCount >= 4 ? 1 : rpVisibleCount + 1;
+      renderRoleplayBody();
+    }
+    function revealAllRoleplaySteps() { rpVisibleCount = 4; renderRoleplayBody(); }
+    function closeRoleplayModal() { document.getElementById('roleplayModal').classList.add('hidden'); }
+
+    window.addEventListener('keydown', (e) => {
+      const rpModal = document.getElementById('roleplayModal');
+      if (rpModal && !rpModal.classList.contains('hidden')) {
+        if (e.code === 'Space' || e.code === 'ArrowRight') {
+          e.preventDefault();
+          revealNextRoleplayStep();
+        } else if (e.code === 'Escape') {
+          closeRoleplayModal();
+        }
+      }
+    });
+
+    /* -------------------- TAB 3: OX QUIZ SHOW -------------------- */
+    let quizList = [];
+    let currentQuizAnswer = 'O';
+    let currentShowIndex = 0;
+
+    function switchQuizMode(mode) {
+      const createV = document.getElementById('quizCreateView');
+      const showV = document.getElementById('quizShowView');
+      const btnA = document.getElementById('quizModeBtnA');
+      const btnB = document.getElementById('quizModeBtnB');
+
+      if (mode === 'show') {
+        if (quizList.length === 0) {
+          showToast('먼저 퀴즈를 1문제 이상 추가해 주세요.');
+          return;
+        }
+        createV.classList.add('hidden');
+        showV.classList.remove('hidden');
+        btnB.className = 'px-4 py-1.5 rounded-full bg-[#2D5A4C] text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5';
+        btnA.className = 'px-4 py-1.5 rounded-full text-[#6D645B] hover:text-[#2A2520] text-xs sm:text-sm font-semibold transition';
+        if (currentShowIndex >= quizList.length) currentShowIndex = 0;
+        renderQuizShow();
+      } else {
+        showV.classList.add('hidden');
+        createV.classList.remove('hidden');
+        btnA.className = 'px-4 py-1.5 rounded-full bg-[#2D5A4C] text-white text-xs sm:text-sm font-semibold transition';
+        btnB.className = 'px-4 py-1.5 rounded-full text-[#6D645B] hover:text-[#2A2520] text-xs sm:text-sm font-semibold transition flex items-center gap-1.5';
+      }
+    }
+
+    function selectQuizAnswer(ans) {
+      currentQuizAnswer = ans;
+      const btnO = document.getElementById('ansBtnO');
+      const btnX = document.getElementById('ansBtnX');
+      if (ans === 'O') {
+        btnO.className = 'py-2.5 rounded-xl border-2 border-[#2D5A4C] bg-[#EBF2EF] text-[#2D5A4C] font-serif-kr text-xl font-bold transition';
+        btnX.className = 'py-2.5 rounded-xl border border-[#E6DFD3] bg-white text-[#6D645B] font-serif-kr text-xl font-bold transition';
+      } else {
+        btnX.className = 'py-2.5 rounded-xl border-2 border-[#C4653B] bg-[#F9EFEA] text-[#C4653B] font-serif-kr text-xl font-bold transition';
+        btnO.className = 'py-2.5 rounded-xl border border-[#E6DFD3] bg-white text-[#6D645B] font-serif-kr text-xl font-bold transition';
+      }
+    }
+
+    function fillQuizExample() {
+      document.getElementById('p3Author').value = '5번 박지훈';
+      document.getElementById('p3Book').value = '만복이네 떡집';
+      document.getElementById('p3Question').value = "만복이가 신비한 떡집에서 맨 처음 먹은 떡은 '꿀떡'이다.";
+      selectQuizAnswer('X');
+      document.getElementById('p3PageRef').value = '34쪽 (처음 먹은 떡은 쑥떡)';
+      showToast('예시 OX 문제를 채웠습니다.');
+    }
+
+    function addQuizToList() {
+      const author = document.getElementById('p3Author').value.trim() || '출제자';
+      const book = document.getElementById('p3Book').value.trim() || '우리 반 책';
+      const question = document.getElementById('p3Question').value.trim();
+      const pageRef = document.getElementById('p3PageRef').value.trim();
+
+      if (!question) { showToast('퀴즈 문제를 입력해 주세요.'); return; }
+      if (!pageRef) { showToast('증거 책 쪽수를 꼭 적어 주세요.'); return; }
+
+      quizList.push({ author, book, question, answer: currentQuizAnswer, pageRef });
+      saveQuizzes();
+      renderQuizList();
+      document.getElementById('p3Question').value = '';
+      document.getElementById('p3PageRef').value = '';
+      showToast('퀴즈쇼 목록에 추가되었습니다.');
+    }
+
+    function deleteQuiz(idx) {
+      quizList.splice(idx, 1);
+      saveQuizzes();
+      renderQuizList();
+    }
+
+    function saveQuizzes() {
+      try { localStorage.setItem('hope_bookstore_quizzes_v2', JSON.stringify(quizList)); } catch (e) {}
+      document.getElementById('quizCountBadge').textContent = String(quizList.length);
+    }
+
+    function loadQuizzes() {
+      try {
+        const raw = localStorage.getItem('hope_bookstore_quizzes_v2');
+        if (raw) quizList = JSON.parse(raw);
+      } catch (e) { quizList = []; }
+      document.getElementById('quizCountBadge').textContent = String(quizList.length);
+      renderQuizList();
+    }
+
+    function renderQuizList() {
+      const box = document.getElementById('quizListContainer');
+      if (quizList.length === 0) {
+        box.innerHTML = `<p class="text-center py-6 text-sm text-[#6D645B] bg-[#FAF7F0] rounded-xl border border-dashed border-[#E6DFD3]">아직 등록된 퀴즈가 없습니다. 위에서 문제를 추가해 보세요.</p>`;
+        return;
+      }
+      box.innerHTML = quizList.map((q, idx) => `
+        <div class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#E6DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs text-[#6D645B]">
+              <span class="px-2 py-0.5 rounded-full bg-[#2A2520] text-white font-semibold">Q${idx + 1}</span>
+              <span class="font-semibold text-[#2A2520]">${escapeHtml(q.book)}</span>
+              <span>· ${escapeHtml(q.author)}</span>
+            </div>
+            <p class="text-sm font-medium text-[#2A2520]">${escapeHtml(q.question)}</p>
+            <p class="text-xs text-[#6D645B]">정답: <strong class="text-[#2D5A4C]">${escapeHtml(q.answer)}</strong> · 증거: <strong class="text-[#C4653B]">${escapeHtml(q.pageRef)}</strong></p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="currentShowIndex=${idx}; switchQuizMode('show');" class="px-3 py-1.5 rounded-lg bg-white border border-[#E6DFD3] hover:border-[#2D5A4C] text-[#2D5A4C] text-xs font-semibold transition">띄우기</button>
+            <button type="button" onclick="deleteQuiz(${idx})" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#E6DFD3] hover:text-[#C4653B] text-[#6D645B] text-xs transition">삭제</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderQuizShow() {
+      const q = quizList[currentShowIndex];
+      if (!q) return;
+      document.getElementById('showQuizProgress').textContent = `${currentShowIndex + 1} / ${quizList.length}`;
+      document.getElementById('showQuizBook').textContent = q.book;
+      document.getElementById('showQuizAuthor').textContent = `출제자 · ${q.author}`;
+      document.getElementById('showQuizQuestion').textContent = q.question;
+      document.getElementById('showQuizAnswerVal').textContent = q.answer;
+      document.getElementById('showQuizPageVal').textContent = q.pageRef;
+      document.getElementById('showAnswerHidden').classList.remove('hidden');
+      document.getElementById('showAnswerRevealed').classList.add('hidden');
+    }
+
+    function revealQuizAnswer() {
+      document.getElementById('showAnswerHidden').classList.add('hidden');
+      document.getElementById('showAnswerRevealed').classList.remove('hidden');
+      playGentleChime([587.33, 739.99, 880.0, 1174.66]);
+      const symbols = ['✦', '✧', '⋆'];
+      for (let i = 0; i < 10; i++) {
+        const s = document.createElement('span');
+        s.className = 'sparkle-item text-xl text-[#D4962A]';
+        s.textContent = symbols[i % symbols.length];
+        s.style.left = `${25 + Math.random() * 50}vw`;
+        s.style.top = `${50 + Math.random() * 20}vh`;
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1000);
+      }
+    }
+
+    function prevQuiz() {
+      if (!quizList.length) return;
+      currentShowIndex = (currentShowIndex - 1 + quizList.length) % quizList.length;
+      renderQuizShow();
+    }
+    function nextQuiz() {
+      if (!quizList.length) return;
+      currentShowIndex = (currentShowIndex + 1) % quizList.length;
+      renderQuizShow();
+    }
+
+    /* -------------------- TAB 4: BOOK OST (SUNO) -------------------- */
+    let selectedMood = 'hiphop';
+    const MOOD_PRESETS = {
+      hiphop: { label: '신나는 힙합', style: 'Upbeat Kids K-HipHop, bright groove, playful Korean elementary choir rap and catchy chorus, warm positive energy, 110 BPM' },
+      ballad: { label: '잔잔한 발라드', style: 'Warm Korean Acoustic Piano Ballad, soft strings, clear emotional vocal, heartwarming storybook OST mood, 76 BPM' },
+      kids: { label: '경쾌한 동요', style: 'Cheerful Korean Children Song, acoustic guitar, xylophone, light clapping rhythm, bright elementary school choir, 118 BPM' },
+      cinematic: { label: '웅장한 영화음악', style: 'Magical Adventure Animation OST, cinematic orchestra, soaring strings and brass, inspiring Korean vocal chorus' },
+      acoustic: { label: '따뜻한 어쿠스틱', style: 'Cozy Korean Indie Acoustic Folk, fingerpicked guitar, soft shaker, warm intimate vocal, indie bookstore afternoon vibe, 92 BPM' }
+    };
+
+    function selectMood(mood) {
+      selectedMood = MOOD_PRESETS[mood] ? mood : 'hiphop';
+      Object.keys(MOOD_PRESETS).forEach((k) => {
+        const el = document.getElementById(`mood_${k}`);
+        if (!el) return;
+        if (k === selectedMood) {
+          el.className = 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-[#2D5A4C] bg-[#2D5A4C] text-white transition';
+        } else {
+          el.className = 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-[#E6DFD3] bg-[#FAF7F0] text-[#6D645B] hover:text-[#2A2520] transition';
+        }
+      });
+      updateSunoPreview();
+      saveDraft();
+    }
+
+    function buildSunoLyrics() {
+      const book = document.getElementById('p4Book').value.trim() || '우리 반 책 이야기';
+      const l1 = document.getElementById('p4Line1').value.trim() || '(1줄: 주인공이 처한 상황)';
+      const l2 = document.getElementById('p4Line2').value.trim() || '(2줄: 가장 힘들었던 순간)';
+      const l3 = document.getElementById('p4Line3').value.trim() || '(3줄: 용기를 낸 장면)';
+      const l4 = document.getElementById('p4Line4').value.trim() || '(4줄: 주인공에게 해 주고 싶은 말)';
+      return `[Title: ${book} 주제가]\n\n[Verse]\n${l1}\n${l2}\n\n[Chorus]\n${l3}\n${l4}\n\n[Outro]\n우리 반이 함께 읽은 ${book}, 오래 기억할게`;
+    }
+
+    function updateSunoPreview() {
+      document.getElementById('sunoLyricsPreview').textContent = buildSunoLyrics();
+      document.getElementById('sunoStylePreview').textContent = MOOD_PRESETS[selectedMood].style;
+    }
+
+    function copySunoLyrics() { copyText(buildSunoLyrics(), '수노(Suno)용 가사가 복사되었습니다.'); }
+    function copySunoStyle() { copyText(MOOD_PRESETS[selectedMood].style, '수노(Suno)용 스타일 프롬프트가 복사되었습니다.'); }
+
+    function loadOSTExample() {
+      document.getElementById('p4Book').value = '만복이네 떡집';
+      document.getElementById('p4Keywords').value = '용기, 우정, 두근두근';
+      document.getElementById('p4Line1').value = '심술궂은 말만 하던 외로운 우리 만복이';
+      document.getElementById('p4Line2').value = '친구들이 멀어질 때 마음속엔 비가 내렸지';
+      document.getElementById('p4Line3').value = '떡집에서 배운 착한 일 하나씩 용기 내어 해 보니';
+      document.getElementById('p4Line4').value = '만복아 이제 진짜 웃음이 네 곁에 활짝 피어날 거야';
+      document.getElementById('p4Review').value = '따뜻하고 경쾌해서 내일 아침 1일 1독서 시작 음악으로 딱 어울려요!';
+      selectMood('acoustic');
+      showToast('예시 가사를 채웠습니다.');
+    }
+
+    /* -------------------- LOCAL DRAFT PERSISTENCE -------------------- */
+    const DRAFT_IDS = [
+      'p1Name', 'p1Book', 'p1Place', 'p1Reflection',
+      'p2Name', 'p2Book', 'p2Char1', 'p2Char2', 'p2Msg1', 'p2Msg2', 'p2Msg3', 'p2Msg4',
+      'p4Book', 'p4Keywords', 'p4Line1', 'p4Line2', 'p4Line3', 'p4Line4', 'p4Review'
+    ];
+
+    function saveDraft() {
+      try {
+        const payload = {
+          fields: {},
+          selectedAvatar1,
+          selectedAvatar2,
+          unread: document.getElementById('p2UnreadToggle').checked,
+          selectedMood
+        };
+        DRAFT_IDS.forEach((id) => { payload.fields[id] = document.getElementById(id).value; });
+        localStorage.setItem('hope_bookstore_draft_v2', JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem('hope_bookstore_draft_v2');
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.fields) {
+          DRAFT_IDS.forEach((id) => {
+            if (typeof data.fields[id] === 'string') document.getElementById(id).value = data.fields[id];
+          });
+        }
+        if (data.selectedAvatar1) selectedAvatar1 = data.selectedAvatar1;
+        if (data.selectedAvatar2) selectedAvatar2 = data.selectedAvatar2;
+        if (typeof data.unread === 'boolean') document.getElementById('p2UnreadToggle').checked = data.unread;
+        if (data.selectedMood && MOOD_PRESETS[data.selectedMood]) selectedMood = data.selectedMood;
+        document.getElementById('p1CharCount').textContent = `${document.getElementById('p1Reflection').value.length}자`;
+      } catch (e) {}
+    }
+
+    /* -------------------- 16:9 EDITORIAL PNG EXPORTERS (1600x900) -------------------- */
+    function drawRoundRect(ctx, x, y, w, h, r, fill, stroke, lw = 1.5) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+    }
+
+    function drawWrapped(ctx, text, x, y, maxW, lh, maxLines) {
+      const paras = String(text || '').split('\n');
+      let cy = y, count = 0;
+      for (const p of paras) {
+        let line = '';
+        for (const ch of p.split('')) {
+          const test = line + ch;
+          if (ctx.measureText(test).width > maxW && line) {
+            ctx.fillText(line, x, cy);
+            line = ch; cy += lh; count++;
+            if (maxLines && count >= maxLines) return;
+          } else {
+            line = test;
+          }
+        }
+        if (line) {
+          ctx.fillText(line, x, cy);
+          cy += lh; count++;
+          if (maxLines && count >= maxLines) return;
+        }
+      }
+    }
+
+    function createEditorialCanvas(stepTag, titleText, accentColor) {
+      const c = document.createElement('canvas');
+      c.width = 1600;
+      c.height = 900;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#FAF7F0';
+      ctx.fillRect(0, 0, 1600, 900);
+      // Top thin accent bar
+      ctx.fillStyle = accentColor;
+      ctx.fillRect(0, 0, 1600, 8);
+      // Header text
+      ctx.fillStyle = accentColor;
+      ctx.font = '600 20px "Pretendard", sans-serif';
+      ctx.fillText(stepTag, 56, 62);
+      ctx.fillStyle = '#2A2520';
+      ctx.font = 'bold 40px "Gowun Batang", serif';
+      ctx.fillText(titleText, 56, 112);
+      // Hairline divider
+      ctx.strokeStyle = '#E6DFD3';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(56, 134);
+      ctx.lineTo(1544, 134);
+      ctx.stroke();
+      // Subtle attribution
+      ctx.fillStyle = '#8C8277';
+      ctx.font = '500 17px "Pretendard", sans-serif';
+      ctx.fillText('희망 책방 · 제작 희망쌤', 1368, 876);
+      return { c, ctx };
+    }
+
+    function saveCanvasPNG(canvas, filename) {
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast(`'${filename}' 저장이 완료되었습니다.`);
+    }
+
+    function exportRoadviewPNG() {
+      const { c, ctx } = createEditorialCanvas('01 · 읽기 전·중 5분 활동', '로드뷰 5분 책 속 탐방', '#3B5F75');
+      const meta = [
+        ['번호·이름', document.getElementById('p1Name').value || '-', 56, 460],
+        ['책 제목', document.getElementById('p1Book').value || '-', 538, 490],
+        ['탐방한 장소', document.getElementById('p1Place').value || '-', 1050, 494]
+      ];
+      meta.forEach(([k, v, x, w]) => {
+        drawRoundRect(ctx, x, 156, w, 72, 14, '#FFFFFF', '#E6DFD3');
+        ctx.fillStyle = '#6D645B'; ctx.font = '600 18px "Pretendard", sans-serif';
+        ctx.fillText(k, x + 20, 184);
+        ctx.fillStyle = '#2A2520'; ctx.font = '600 23px "Pretendard", sans-serif';
+        ctx.fillText(v.slice(0, 22), x + 20, 214);
+      });
+
+      drawRoundRect(ctx, 56, 250, 910, 594, 18, '#FFFFFF', '#E6DFD3');
+      ctx.fillStyle = '#3B5F75'; ctx.font = 'bold 22px "Gowun Batang", serif';
+      ctx.fillText('주인공 눈높이 로드뷰 캡처', 84, 294);
+
+      drawRoundRect(ctx, 990, 250, 554, 594, 18, '#FFFFFF', '#E6DFD3');
+      ctx.fillStyle = '#2D5A4C'; ctx.font = 'bold 22px "Gowun Batang", serif';
+      ctx.fillText('내가 여기 서 있다면? (한 줄 소감)', 1018, 294);
+      ctx.fillStyle = '#2A2520'; ctx.font = '500 26px "Pretendard", sans-serif';
+      drawWrapped(ctx, document.getElementById('p1Reflection').value || '소감을 적어 보세요.', 1018, 356, 498, 44, 10);
+
+      if (roadviewImageDataUrl) {
+        const img = new Image();
+        img.onload = () => {
+          const bx = 84, by = 320, bw = 854, bh = 496;
+          const r = Math.min(bw / img.width, bh / img.height);
+          const dw = img.width * r, dh = img.height * r;
+          ctx.drawImage(img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+          saveCanvasPNG(c, '희망책방_01_로드뷰탐방.png');
+        };
+        img.onerror = () => saveCanvasPNG(c, '희망책방_01_로드뷰탐방.png');
+        img.src = roadviewImageDataUrl;
+      } else {
+        ctx.fillStyle = '#9A9086'; ctx.font = '500 24px "Pretendard", sans-serif';
+        ctx.fillText('로드뷰 캡처 사진 자리', 400, 575);
+        saveCanvasPNG(c, '희망책방_01_로드뷰탐방.png');
+      }
+    }
+
+    function exportChatPNG() {
+      const { c, ctx } = createEditorialCanvas('02 · 읽은 직후 10분 활동', '책 속 인물 단톡방 4마디', '#C4653B');
+      const c1 = document.getElementById('p2Char1').value || '인물 ①';
+      const c2 = document.getElementById('p2Char2').value || '인물 ②';
+      const unread = document.getElementById('p2UnreadToggle').checked;
+
+      drawRoundRect(ctx, 56, 158, 440, 686, 18, '#FFFFFF', '#E6DFD3');
+      [['번호·이름', document.getElementById('p2Name').value || '-'],
+       ['책 제목', document.getElementById('p2Book').value || '-'],
+       ['인물 ① (왼쪽)', c1],
+       ['인물 ② (오른쪽)', c2]].forEach(([k, v], i) => {
+        const y = 212 + i * 150;
+        ctx.fillStyle = '#6D645B'; ctx.font = '600 20px "Pretendard", sans-serif';
+        ctx.fillText(k, 88, y);
+        drawRoundRect(ctx, 88, y + 16, 376, 68, 12, '#FAF7F0', '#E6DFD3');
+        ctx.fillStyle = '#2A2520'; ctx.font = '600 24px "Pretendard", sans-serif';
+        ctx.fillText(v.slice(0, 18), 108, y + 58);
+      });
+
+      drawRoundRect(ctx, 524, 158, 1020, 686, 18, '#DAE4EC', '#C6D4DF');
+      drawRoundRect(ctx, 524, 158, 1020, 64, 18, '#C8D6E2', '#B9C9D6');
+      ctx.fillStyle = '#243440'; ctx.font = 'bold 24px "Gowun Batang", serif';
+      ctx.fillText('밤 10시 단톡방', 556, 198);
+
+      const msgs = [
+        { side: 'left', who: c1, text: document.getElementById('p2Msg1').value || '' },
+        { side: 'right', who: c2, text: document.getElementById('p2Msg2').value || '' },
+        { side: 'left', who: c1, text: document.getElementById('p2Msg3').value || '' },
+        { side: 'right', who: c2, text: document.getElementById('p2Msg4').value || '', unread }
+      ];
+      msgs.forEach((m, i) => {
+        const y = 256 + i * 142;
+        if (m.side === 'left') {
+          ctx.fillStyle = '#2F4454'; ctx.font = '600 18px "Pretendard", sans-serif';
+          ctx.fillText(m.who, 564, y);
+          drawRoundRect(ctx, 564, y + 10, 650, 96, 16, '#FFFFFF', '#D3DEE6');
+          ctx.fillStyle = '#2A2520'; ctx.font = '500 23px "Pretendard", sans-serif';
+          drawWrapped(ctx, m.text, 588, y + 46, 602, 34, 2);
+        } else {
+          ctx.fillStyle = '#2F4454'; ctx.font = '600 18px "Pretendard", sans-serif';
+          ctx.fillText(m.who, 1500 - ctx.measureText(m.who).width, y);
+          drawRoundRect(ctx, 850, y + 10, 650, 96, 16, '#FCECA8', '#EBD67D');
+          if (m.unread) {
+            ctx.fillStyle = '#C4653B'; ctx.font = 'bold 24px "Pretendard", sans-serif';
+            ctx.fillText('1', 822, y + 96);
+          }
+          ctx.fillStyle = '#2A2520'; ctx.font = '500 23px "Pretendard", sans-serif';
+          drawWrapped(ctx, m.text, 874, y + 46, 602, 34, 2);
+        }
+      });
+      saveCanvasPNG(c, '희망책방_02_인물단톡방.png');
+    }
+
+    function exportQuizPNG() {
+      const { c, ctx } = createEditorialCanvas('03 · 깊이 다시 읽기', '내가 출제자! 5분 책 퀴즈쇼', '#2D5A4C');
+      drawRoundRect(ctx, 56, 158, 728, 72, 14, '#FFFFFF', '#E6DFD3');
+      ctx.fillStyle = '#6D645B'; ctx.font = '600 18px "Pretendard", sans-serif';
+      ctx.fillText('출제자', 80, 186);
+      ctx.fillStyle = '#2A2520'; ctx.font = '600 23px "Pretendard", sans-serif';
+      ctx.fillText(document.getElementById('p3Author').value || '-', 80, 216);
+
+      drawRoundRect(ctx, 816, 158, 728, 72, 14, '#FFFFFF', '#E6DFD3');
+      ctx.fillStyle = '#6D645B'; ctx.font = '600 18px "Pretendard", sans-serif';
+      ctx.fillText('책 제목', 840, 186);
+      ctx.fillStyle = '#2A2520'; ctx.font = '600 23px "Pretendard", sans-serif';
+      ctx.fillText(document.getElementById('p3Book').value || '-', 840, 216);
+
+      drawRoundRect(ctx, 56, 254, 1488, 376, 18, '#FFFFFF', '#E6DFD3');
+      ctx.fillStyle = '#2D5A4C'; ctx.font = 'bold 22px "Gowun Batang", serif';
+      ctx.fillText('우리 반이 제일 헷갈릴 OX 퀴즈 1문제', 88, 302);
+      ctx.fillStyle = '#2A2520'; ctx.font = 'bold 34px "Gowun Batang", serif';
+      drawWrapped(ctx, document.getElementById('p3Question').value || '퀴즈 문제를 입력해 보세요.', 88, 376, 1420, 54, 4);
+
+      drawRoundRect(ctx, 56, 654, 420, 190, 18, '#EBF2EF', '#C6DDD4');
+      ctx.fillStyle = '#2D5A4C'; ctx.font = '600 20px "Pretendard", sans-serif';
+      ctx.fillText('정답', 88, 696);
+      ctx.fillStyle = '#2D5A4C'; ctx.font = 'bold 72px "Gowun Batang", serif';
+      ctx.fillText(currentQuizAnswer, 88, 796);
+
+      drawRoundRect(ctx, 504, 654, 1040, 190, 18, '#FFFFFF', '#E6DFD3');
+      ctx.fillStyle = '#C4653B'; ctx.font = '600 20px "Pretendard", sans-serif';
+      ctx.fillText('증거 책 쪽수 및 내용', 536, 696);
+      ctx.fillStyle = '#2A2520'; ctx.font = '600 32px "Pretendard", sans-serif';
+      drawWrapped(ctx, document.getElementById('p3PageRef').value || '-', 536, 756, 976, 44, 2);
+
+      saveCanvasPNG(c, '희망책방_03_책퀴즈쇼.png');
+    }
+
+    function exportOSTPNG() {
+      const { c, ctx } = createEditorialCanvas('04 · 감상 · AI 안전 활용', '우리 반 책 주제가(OST) 기획안', '#D4962A');
+      drawRoundRect(ctx, 56, 158, 728, 72, 14, '#FFFFFF', '#E6DFD3');
+      ctx.fillStyle = '#6D645B'; ctx.font = '600 18px "Pretendard", sans-serif';
+      ctx.fillText('책 제목', 80, 186);
+      ctx.fillStyle = '#2A2520'; ctx.font = '600 23px "Pretendard", sans-serif';
+      ctx.fillText(document.getElementById('p4Book').value || '-', 80, 216);
+
+      drawRoundRect(ctx, 816, 158, 728, 72, 14, '#FFFFFF', '#E6DFD3');
+      ctx.fillStyle = '#6D645B'; ctx.font = '600 18px "Pretendard", sans-serif';
+      ctx.fillText('주인공의 마음 낱말', 840, 186);
+      ctx.fillStyle = '#2A2520'; ctx.font = '600 23px "Pretendard", sans-serif';
+      ctx.fillText(document.getElementById('p4Keywords').value || '-', 840, 216);
+
+      drawRoundRect(ctx, 56, 254, 860, 590, 18, '#FFFFFF', '#E6DFD3');
+      ctx.fillStyle = '#2D5A4C'; ctx.font = 'bold 22px "Gowun Batang", serif';
+      ctx.fillText('1단계 · 우리 반 가사 4줄', 84, 298);
+      const lines = [
+        ['1줄', document.getElementById('p4Line1').value || '-'],
+        ['2줄', document.getElementById('p4Line2').value || '-'],
+        ['3줄', document.getElementById('p4Line3').value || '-'],
+        ['4줄', document.getElementById('p4Line4').value || '-']
+      ];
+      lines.forEach(([num, txt], i) => {
+        const y = 328 + i * 124;
+        drawRoundRect(ctx, 84, y, 804, 102, 14, '#FAF7F0', '#E6DFD3');
+        ctx.fillStyle = '#D4962A'; ctx.font = 'bold 20px "Pretendard", sans-serif';
+        ctx.fillText(num, 106, y + 36);
+        ctx.fillStyle = '#2A2520'; ctx.font = '500 23px "Pretendard", sans-serif';
+        drawWrapped(ctx, txt, 106, y + 72, 760, 32, 2);
+      });
+
+      drawRoundRect(ctx, 944, 254, 600, 210, 18, '#FFFFFF', '#E6DFD3');
+      ctx.fillStyle = '#D4962A'; ctx.font = 'bold 22px "Gowun Batang", serif';
+      ctx.fillText('2단계 · 선택한 노래 분위기', 972, 298);
+      drawRoundRect(ctx, 972, 330, 544, 96, 14, '#EBF2EF', '#C6DDD4');
+      ctx.fillStyle = '#2D5A4C'; ctx.font = 'bold 30px "Gowun Batang", serif';
+      ctx.fillText(MOOD_PRESETS[selectedMood].label, 1004, 388);
+
+      drawRoundRect(ctx, 944, 488, 600, 356, 18, '#FFFFFF', '#E6DFD3');
+      ctx.fillStyle = '#3B5F75'; ctx.font = 'bold 22px "Gowun Batang", serif';
+      ctx.fillText('3단계 · 노래 듣고 한 줄 비평', 972, 532);
+      ctx.fillStyle = '#2A2520'; ctx.font = '500 24px "Pretendard", sans-serif';
+      drawWrapped(ctx, document.getElementById('p4Review').value || '노래를 들은 소감을 적어 보세요.', 972, 588, 544, 42, 5);
+
+      saveCanvasPNG(c, '희망책방_04_우리반책주제가.png');
+    }
+
+    /* -------------------- INITIALIZE -------------------- */
+    window.onload = function () {
+      loadDraft();
+      updateTimerDisplay();
+      renderLandmarks();
+      initRoadviewDropzone();
+      renderAvatarPickers();
+      updateChatUI();
+      toggleUnreadBadge();
+      loadQuizzes();
+      selectMood(selectedMood);
+      updateSunoPreview();
+    };
+  </script>
+</body>
+</html>
